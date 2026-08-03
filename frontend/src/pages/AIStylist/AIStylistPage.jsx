@@ -53,32 +53,47 @@ const SHAADI_TOP_PICKS = [
     isLiked: false,
   },
 ];
-
-// Style Suggestions List (Right Sidebar)
-const STYLE_SUGGESTIONS = [
+const STYLE_QUESTIONS = [
   {
-    id: 1,
-    title: "Minimal & Modern",
-    desc: "Clean silhouettes with soft tones.",
-    image: blazerImg,
+    title: "What's the occasion?",
+    options: [
+      "Wedding",
+      "Reception",
+      "Party",
+      "Office",
+      "Casual",
+      "Festival",
+    ],
   },
   {
-    id: 2,
-    title: "Royal & Traditional",
-    desc: "Timeless ethnic looks for celebrations.",
-    image: sareeImg,
+    title: "Choose your style",
+    options: [
+      "Traditional",
+      "Modern",
+      "Minimal",
+      "Indo-Western",
+      "Elegant",
+    ],
   },
   {
-    id: 3,
-    title: "Elegant & Feminine",
-    desc: "Graceful outfits with delicate details.",
-    image: lehengaImg,
+    title: "Favorite Colors",
+    options: [
+      "Red",
+      "Emerald",
+      "Pastel",
+      "Ivory",
+      "Black",
+      "Surprise Me",
+    ],
   },
   {
-    id: 4,
-    title: "Trendy & Chic",
-    desc: "Contemporary styles that stand out.",
-    image: dressImg,
+    title: "Budget",
+    options: [
+      "Under ₹3000",
+      "₹3k - ₹8k",
+      "₹8k - ₹15k",
+      "Luxury",
+    ],
   },
 ];
 
@@ -93,7 +108,7 @@ export default function AIStylistPage() {
     },
   ]);
   const [inputText, setInputText] = useState("");
-  const [picks, setPicks] = useState(SHAADI_TOP_PICKS);
+  const [selected, setSelected] = useState({});const [picks, setPicks] = useState(SHAADI_TOP_PICKS);
 
   // Toggle Heart Like
   const toggleLike = (id, e) => {
@@ -283,44 +298,7 @@ export default function AIStylistPage() {
             </p>
           </form>
         </main>
-
-        {/* RIGHT SIDEBAR COLUMN: STYLE SUGGESTIONS & UPLOAD REFERENCE */}
-        <aside className="stylistSidebar">
-          {/* STYLE SUGGESTIONS Card */}
-          <div className="suggestionsCard glassCard">
-            <span className="sectionSubhead">
-              <span className="sparkle">✦</span> STYLE SUGGESTIONS
-            </span>
-
-            <div className="suggestionsList">
-              {STYLE_SUGGESTIONS.map((sug) => (
-                <div key={sug.id} className="suggestionRowCard">
-                  <div className="sugThumbWrapper">
-                    <img src={sug.image} alt={sug.title} className="sugThumb" />
-                  </div>
-                  <div className="sugInfo">
-                    <strong>{sug.title}</strong>
-                    <p>{sug.desc}</p>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
-
-          {/* Upload a Reference Card */}
-          <div className="uploadCard glassCard">
-            <div className="uploadDashedBox">
-              <FiUploadCloud className="uploadIcon" />
-            </div>
-
-            <div className="uploadText">
-              <strong>Upload a reference</strong>
-              <p>Share a photo or outfit inspiration.</p>
-            </div>
-          </div>
-        </aside>
-
-      </div>
+       </div>
     </div>
   );
 }

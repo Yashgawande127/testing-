@@ -1,5 +1,8 @@
 import { Routes, Route } from "react-router-dom";
 import Home from "../pages/Home/Home";
+
+import AuthPage from "../pages/Auth/AuthPage";
+
 import AIStylistPage from "../pages/AIStylist/AIStylistPage";
 import TryOnPage from "../pages/TryOn/TryOnPage";
 import NWardrobe from "../pages/Wardrobe/NWardrobe";
@@ -7,7 +10,6 @@ import OutfitsPage from "../pages/Outfits/OutfitsPage";
 import CollectionsPage from "../pages/Collections/CollectionsPage";
 import StyleQuizPage from "../pages/StyleQuiz/StyleQuizPage";
 import ProfilePage from "../pages/Profile/ProfilePage";
-import AuthPage from "../pages/Auth/AuthPage";
 import Dashboard from "../pages/Dashboard/Dashboard";
 import Wishlist from "../pages/Wishlist/Wishlist";
 
