@@ -1,0 +1,23 @@
+function LuxuryRing(){
+
+    return(
+
+        <mesh position={[0,0,-0.6]}>
+
+            <torusGeometry args={[1.7,0.03,30,100]}/>
+
+            <meshStandardMaterial
+
+                color="#e7d0a3"
+
+                emissive="#C8A56B"
+
+                emissiveIntensity={2}
+
+            />
+
+        </mesh>
+
+    );
+
+}

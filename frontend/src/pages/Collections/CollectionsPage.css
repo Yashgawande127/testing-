@@ -1,0 +1,248 @@
+/* ==========================================================================
+   COLLECTIONS PAGE STYLES (CollectionsPage.css)
+   Controls Runway Capsule Releases Grid and 3D Crystal Gem Atelier Card.
+   Stable animation positioning prevents post-motion jump or alignment shift.
+   ========================================================================== */
+
+@import "../Home/Common.css";
+
+/* --------------------------------------------------------------------------
+   1. MAIN PAGE CONTAINER & NAVBAR CLEARANCE
+   Controls page padding, max-width, and top clearance below fixed Navbar.
+   -------------------------------------------------------------------------- */
+.collectionsPage {
+  width: min(1440px, 94%);
+  margin: 0 auto;
+  padding: 105px 0 50px;
+  position: relative;
+  z-index: 1;
+  box-sizing: border-box;
+}
+
+/* Page Header Title, Badge & Subtitle */
+.collectionsPage .pageHeader {
+  text-align: center;
+  margin-bottom: 28px;
+  position: relative;
+  z-index: 2;
+}
+
+.collectionsPage .pageHeader .badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 15px;
+  margin-bottom: 8px;
+  border-radius: 20px;
+  background: rgba(185, 149, 99, 0.12);
+  border: 1px solid rgba(185, 149, 99, 0.28);
+  color: #8b6d46;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.collectionsPage .pageHeader h1 {
+  font-size: clamp(24px, 2.4vw, 34px);
+  font-weight: 700;
+  color: var(--text, #171717);
+  margin-bottom: 6px;
+  line-height: 1.2;
+}
+
+.collectionsPage .pageHeader p {
+  max-width: 640px;
+  margin: 0 auto;
+  color: var(--text-light, #6b6b6b);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+/* --------------------------------------------------------------------------
+   2. COLLECTIONS LAYOUT & MOTION WRAPPER (STABLE AFTER-ANIMATION POSITION)
+   Main vertical flex column holding 3-column Capsule Grid & 3D Atelier Showcase.
+   -------------------------------------------------------------------------- */
+.collectionsLayout {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+/* Glassmorphic Base Override for Collections Page Cards */
+.collectionsPage .glassCard {
+  position: relative !important;
+  top: auto !important;
+  left: auto !important;
+  right: auto !important;
+  bottom: auto !important;
+  width: 100% !important;
+  height: auto !important;
+  min-height: auto !important;
+  max-height: none !important;
+  display: flex !important;
+  flex-direction: column !important;
+  padding: 24px 26px !important;
+  border-radius: 24px !important;
+  background: rgba(255, 255, 255, 0.86) !important;
+  border: 1px solid rgba(255, 255, 255, 0.95) !important;
+  backdrop-filter: blur(24px) !important;
+  -webkit-backdrop-filter: blur(24px) !important;
+  box-shadow: 0 14px 35px rgba(0, 0, 0, 0.05) !important;
+  box-sizing: border-box !important;
+  overflow: hidden !important;
+  transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+}
+
+/* --------------------------------------------------------------------------
+   3. RUNWAY CAPSULE COLLECTIONS GRID
+   Grid holding individual capsule collection cards (Autumn/Winter, Minimalist, Resort).
+   -------------------------------------------------------------------------- */
+.collectionsGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 24px;
+  width: 100%;
+}
+
+/* Individual Collection Capsule Card */
+.collectionCard {
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: space-between !important;
+  gap: 16px !important;
+  padding: 24px 26px !important;
+  cursor: pointer;
+  box-sizing: border-box;
+}
+
+.collectionCard:hover {
+  transform: translateY(-6px) !important;
+  box-shadow: 0 16px 38px rgba(0, 0, 0, 0.08) !important;
+  border-color: rgba(185, 149, 99, 0.35) !important;
+}
+
+/* Card Top Row: Season Badge & Item Count Badge */
+.cardTop {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+/* Season Tag Badge (e.g. "Fall/Winter", "Spring/Summer") */
+.seasonBadge {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--gold-dark, #8b6d46);
+  padding: 4px 12px;
+  border-radius: 12px;
+  background: rgba(185, 149, 99, 0.12);
+  border: 1px solid rgba(185, 149, 99, 0.25);
+}
+
+/* Item Count Badge (e.g. "18 Runway Pieces") */
+.itemsBadge {
+  font-size: 12px;
+  color: var(--text-light, #6b6b6b);
+  font-weight: 500;
+}
+
+/* Collection Title (e.g. "Autumn / Winter 2026 Capsule") */
+.collectionCard h3 {
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--text, #171717);
+  line-height: 1.25;
+}
+
+/* Collection Description Paragraph */
+.collectionCard p {
+  font-size: 13px;
+  color: var(--text-light, #6b6b6b);
+  line-height: 1.6;
+  flex: 1;
+}
+
+/* Card Footer Row: "Explore Capsule" Action Button */
+.cardFooter {
+  padding-top: 14px;
+  border-top: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+/* "Explore Capsule" Button with Arrow Icon */
+.exploreBtn {
+  background: none;
+  border: none;
+  color: var(--text, #171717);
+  font-size: 13px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  transition: gap 0.2s ease, color 0.2s ease;
+}
+
+.exploreBtn:hover {
+  gap: 12px;
+  color: var(--gold-dark, #8b6d46);
+}
+
+/* --------------------------------------------------------------------------
+   4. ATELIER CRAFTSMANSHIP 3D CRYSTAL SHOWCASE CARD
+   Bottom callout card with description (left) & 3D WebGL Crystal Gem (right).
+   -------------------------------------------------------------------------- */
+.crystalShowcase {
+  display: grid !important;
+  grid-template-columns: 1fr 1.1fr;
+  gap: 28px;
+  align-items: center;
+  min-height: 260px;
+  padding: 24px 28px !important;
+}
+
+/* Left Text Column inside Crystal Showcase */
+.crystalText h3 {
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--text, #171717);
+  margin-bottom: 8px;
+}
+
+.crystalText p {
+  font-size: 13px;
+  color: var(--text-light, #6b6b6b);
+  line-height: 1.6;
+}
+
+/* 3D WebGL Crystal Gem Display Container (ThreeCrystal.jsx) */
+.crystalThreeWrapper {
+  height: 240px;
+  width: 100%;
+  position: relative;
+  border-radius: 18px;
+  overflow: hidden;
+  background: radial-gradient(circle at center, rgba(248, 245, 241, 0.85) 0%, rgba(235, 228, 218, 0.55) 100%);
+  border: 1px solid rgba(0, 0, 0, 0.04);
+}
+
+/* --------------------------------------------------------------------------
+   5. RESPONSIVE BREAKPOINTS
+   -------------------------------------------------------------------------- */
+@media (max-width: 900px) {
+  .crystalShowcase {
+    grid-template-columns: 1fr !important;
+  }
+
+  .crystalThreeWrapper {
+    height: 200px;
+  }
+}
+
+@media (max-width: 640px) {
+  .collectionsGrid {
+    grid-template-columns: 1fr;
+  }
+}

@@ -1,0 +1,192 @@
+/* ==========================================================================
+   FEATURE CARDS COMPONENT STYLES (FeatureCards.css)
+   Controls the 4 showcase cards section: "AI Stylist", "Virtual Try On",
+   "My Wardrobe", and "Curated Outfits" with embedded 3D models.
+   Compact top padding ensures tight, elegant spacing below Hero section.
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. FEATURE CARDS SECTION WRAPPER
+   Outer container for the 4 Feature Cards section.
+   Tight padding (10px 7% 40px) reduces excessive whitespace below Hero section.
+   -------------------------------------------------------------------------- */
+.featureSection {
+   padding: 10px 7% 40px;
+   background: transparent;
+   position: relative;
+   z-index: 2;
+   box-sizing: border-box;
+}
+
+/* --------------------------------------------------------------------------
+   2. SECTION HEADER & VIEW BUTTON
+   Header area displaying "Style made just for you +" and "View All" button.
+   -------------------------------------------------------------------------- */
+
+/* Header flex container */
+.sectionHeader {
+   display: flex;
+   justify-content: space-between;
+   align-items: center;
+   margin-bottom: 24px;
+}
+
+/* Section Title: "Style made just for you +" */
+.sectionHeader h2 {
+   font-size: clamp(22px, 2.2vw, 28px);
+   font-weight: 600;
+   color: #1a1917;
+   display: flex;
+   align-items: center;
+   gap: 8px;
+}
+
+/* Plus Symbol Accent "+": Gold color accent next to title */
+.plusSymbol {
+   color: #a88d65;
+   font-weight: 300;
+}
+
+/* "View All" Pill Button: Navigates to collections page */
+.viewBtn {
+   display: flex;
+   align-items: center;
+   gap: 6px;
+   padding: 8px 18px;
+   border: 1px solid rgba(0, 0, 0, 0.1);
+   border-radius: 30px;
+   background: rgba(255, 255, 255, 0.6);
+   backdrop-filter: blur(12px);
+   color: #333;
+   font-size: 13px;
+   font-weight: 500;
+   cursor: pointer;
+   transition: transform 0.3s ease, background 0.3s ease, box-shadow 0.3s ease;
+}
+
+.viewBtn:hover {
+   background: #ffffff;
+   transform: translateY(-2px);
+   box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+}
+
+/* --------------------------------------------------------------------------
+   3. 4-COLUMN FEATURE CARDS GRID & INDIVIDUAL CARDS
+   Grid containing the 4 dark feature showcase cards with 3D canvas side panels.
+   -------------------------------------------------------------------------- */
+
+/* 4-Column Grid Wrapper */
+.featureGrid {
+   display: grid;
+   grid-template-columns: repeat(4, 1fr);
+   gap: 20px;
+   width: 100%;
+}
+
+/* Dark Feature Card Outer Container */
+.featureCard {
+   background: #181715;
+   border: 1px solid rgba(255, 255, 255, 0.08);
+   border-radius: 22px;
+   padding: 24px;
+   display: flex;
+   justify-content: space-between;
+   align-items: flex-start;
+   min-height: 230px;
+   position: relative;
+   overflow: hidden;
+   box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
+   transition: transform 0.35s ease, box-shadow 0.35s ease, border-color 0.35s ease;
+   box-sizing: border-box;
+}
+
+/* Hover effect on Feature Card */
+.featureCard:hover {
+   box-shadow: 0 20px 45px rgba(0, 0, 0, 0.25);
+   border-color: rgba(197, 164, 109, 0.3);
+}
+
+/* Left Text Column inside Card: Holds icon, title, description, and arrow button */
+.cardTextSide {
+   display: flex;
+   flex-direction: column;
+   height: 100%;
+   justify-content: space-between;
+   z-index: 2;
+   width: 55%;
+}
+
+/* Top Feature Icon (Star, User, Tag, Heart) */
+.cardIcon {
+   font-size: 20px;
+   color: #dfc59a;
+   margin-bottom: 14px;
+}
+
+/* Feature Title Text (e.g. "AI Stylist", "Virtual Try On") */
+.cardTextSide h3 {
+   font-size: 18px;
+   font-weight: 600;
+   color: #ffffff;
+   margin-bottom: 6px;
+   line-height: 1.2;
+}
+
+/* Feature Description Paragraph */
+.cardTextSide p {
+   font-size: 12px;
+   color: #9e9c98;
+   line-height: 1.45;
+   margin-bottom: 20px;
+}
+
+/* Circle Chevron Button inside Card */
+.cardArrowBtn {
+   width: 34px;
+   height: 34px;
+   border-radius: 50%;
+   background: rgba(255, 255, 255, 0.1);
+   border: 1px solid rgba(255, 255, 255, 0.15);
+   color: #ffffff;
+   display: flex;
+   justify-content: center;
+   align-items: center;
+   font-size: 16px;
+   cursor: pointer;
+   transition: all 0.3s ease;
+}
+
+.cardArrowBtn:hover {
+   background: #c5a46d;
+   border-color: #c5a46d;
+   color: #181715;
+}
+
+/* Right 3D Model Showcase Container inside Card */
+.cardThreeSide {
+   width: 48%;
+   height: 180px;
+   position: absolute;
+   right: -5px;
+   bottom: 0px;
+   z-index: 1;
+   pointer-events: none;
+}
+
+/* --------------------------------------------------------------------------
+   4. RESPONSIVE BREAKPOINTS
+   -------------------------------------------------------------------------- */
+@media (max-width: 1200px) {
+   .featureGrid {
+      grid-template-columns: repeat(2, 1fr);
+   }
+}
+
+@media (max-width: 768px) {
+   .featureGrid {
+      grid-template-columns: 1fr;
+   }
+   .featureSection {
+      padding: 20px;
+   }
+}

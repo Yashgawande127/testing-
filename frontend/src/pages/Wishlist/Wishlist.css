@@ -1,0 +1,554 @@
+/* ==========================================================================
+   WISHLIST PAGE STYLES (Wishlist.css)
+   Pixel-perfect UI for My Wishlist page, top summary metrics,
+   left sidebar category/collection filters, and 4-column product item grid
+   with Hanger Sign buttons (prices removed).
+   ========================================================================== */
+
+@import "../Home/Common.css";
+
+/* --------------------------------------------------------------------------
+   1. MAIN PAGE CONTAINER & NAVBAR CLEARANCE
+   -------------------------------------------------------------------------- */
+.wishlistPage {
+  width: min(1440px, 94%);
+  margin: 0 auto;
+  padding: 105px 0 60px;
+  position: relative;
+  z-index: 1;
+  box-sizing: border-box;
+}
+
+/* --------------------------------------------------------------------------
+   2. TOP HEADER & METRICS SUMMARY ROW
+   -------------------------------------------------------------------------- */
+.wishlistHeaderRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 28px;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+/* Left Title Group */
+.wishlistTitleGroup h1 {
+  font-size: clamp(28px, 2.8vw, 38px);
+  font-weight: 700;
+  font-family: serif;
+  color: var(--text, #171717);
+  margin-bottom: 4px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.wishlistTitleGroup .titleSparkle {
+  color: var(--gold, #b99563);
+  font-size: 20px;
+  font-weight: 300;
+}
+
+.wishlistTitleGroup p {
+  font-size: 14px;
+  color: var(--text-light, #6b6b6b);
+}
+
+/* Top Right Metrics Summary Glass Card */
+.summaryMetricsCard {
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  gap: 20px !important;
+  padding: 16px 28px !important;
+  border-radius: 24px !important;
+  background: rgba(255, 255, 255, 0.82) !important;
+  border: 1px solid rgba(255, 255, 255, 0.95) !important;
+  backdrop-filter: blur(24px) !important;
+  -webkit-backdrop-filter: blur(24px) !important;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.04) !important;
+}
+
+.metricItem {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.metricIconCircle {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: #ffffff;
+  border: 1px solid rgba(0, 0, 0, 0.06);
+  color: var(--gold-dark, #8b6d46);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
+}
+
+.metricText strong {
+  display: block;
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--text, #171717);
+  line-height: 1.1;
+}
+
+.metricText small {
+  font-size: 11px;
+  color: var(--text-light, #6b6b6b);
+  display: block;
+}
+
+.metricDivider {
+  width: 1px;
+  height: 32px;
+  background: rgba(0, 0, 0, 0.06);
+}
+
+/* --------------------------------------------------------------------------
+   3. MAIN LAYOUT: SIDEBAR (240px) & PRODUCT MAIN (1fr)
+   -------------------------------------------------------------------------- */
+.wishlistLayout {
+  display: grid;
+  grid-template-columns: 240px 1fr;
+  gap: 24px;
+  align-items: start;
+  position: relative;
+  z-index: 2;
+  width: 100%;
+}
+
+/* --------------------------------------------------------------------------
+   4. LEFT SIDEBAR: CATEGORIES & COLLECTIONS
+   -------------------------------------------------------------------------- */
+.wishlistSidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  width: 100%;
+}
+
+/* Sidebar Glass Card Reset */
+.wishlistSidebar .glassCard {
+  position: relative !important;
+  width: 100% !important;
+  height: auto !important;
+  padding: 16px !important;
+  border-radius: 22px !important;
+  background: rgba(255, 255, 255, 0.85) !important;
+  border: 1px solid rgba(255, 255, 255, 0.95) !important;
+  backdrop-filter: blur(20px) !important;
+  -webkit-backdrop-filter: blur(20px) !important;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.04) !important;
+  box-sizing: border-box !important;
+}
+
+/* Category List Items */
+.categoryList {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  width: 100%;
+}
+
+.categoryListItem {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 14px;
+  border-radius: 14px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-light, #6b6b6b);
+  cursor: pointer;
+  transition: var(--transition, 0.35s ease);
+}
+
+.categoryListItem:hover {
+  background: rgba(255, 255, 255, 0.9);
+  color: var(--text, #171717);
+}
+
+.categoryListItem.active {
+  background: #f5eee6;
+  color: var(--text, #171717);
+  font-weight: 600;
+}
+
+.catLeft {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.catLeft svg {
+  color: var(--gold-dark, #8b6d46);
+  flex-shrink: 0;
+}
+
+.catCount {
+  font-size: 12px;
+  color: var(--text-light, #6b6b6b);
+  font-weight: 500;
+}
+
+.categoryListItem.active .catCount {
+  color: var(--gold-dark, #8b6d46);
+  font-weight: 700;
+}
+
+/* Collections Section */
+.collectionsCardHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 10px;
+  margin-bottom: 10px;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.04);
+}
+
+.collectionsCardHeader span {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.6px;
+  color: var(--text-light, #6b6b6b);
+}
+
+.addCollectionBtn {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: #ffffff;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  color: var(--text, #171717);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: var(--transition, 0.35s ease);
+}
+
+.addCollectionBtn:hover {
+  background: var(--gold, #b99563);
+  color: #ffffff;
+  border-color: var(--gold, #b99563);
+}
+
+.collectionsList {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.collectionRowItem {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  cursor: pointer;
+  padding: 4px;
+  border-radius: 10px;
+  transition: var(--transition, 0.35s ease);
+}
+
+.collectionRowItem:hover {
+  background: rgba(255, 255, 255, 0.6);
+}
+
+.colThumb {
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  object-fit: cover;
+  border: 1px solid rgba(0, 0, 0, 0.06);
+}
+
+.colInfo strong {
+  display: block;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text, #171717);
+  line-height: 1.2;
+}
+
+.colInfo small {
+  font-size: 10px;
+  color: var(--text-light, #6b6b6b);
+}
+
+/* --------------------------------------------------------------------------
+   5. RIGHT MAIN SECTION: TOOLBAR & PRODUCT GRID
+   -------------------------------------------------------------------------- */
+.wishlistMain {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  width: 100%;
+}
+
+/* Toolbar Bar */
+.wishlistToolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+}
+
+.sortDropdownWrapper {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: var(--text-light, #6b6b6b);
+}
+
+.sortSelectBtn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+  border-radius: 20px;
+  background: #ffffff;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  font-size: 13px;
+  color: var(--text, #171717);
+  cursor: pointer;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.02);
+}
+
+.toolbarRightActions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.toolbarBtn {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 16px;
+  border-radius: 20px;
+  background: #ffffff;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text, #171717);
+  cursor: pointer;
+  transition: var(--transition, 0.35s ease);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.02);
+}
+
+.toolbarBtn:hover,
+.toolbarBtn.active {
+  border-color: var(--gold, #b99563);
+  color: var(--gold-dark, #8b6d46);
+  background: #fcfaf7;
+}
+
+/* 4-Column Product Items Grid */
+.wishlistGrid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+  width: 100%;
+}
+
+/* Product Card */
+.productCard {
+  position: relative !important;
+  width: 100% !important;
+  height: auto !important;
+  padding: 0 !important;
+  border-radius: 22px !important;
+  background: #ffffff !important;
+  border: 1px solid rgba(0, 0, 0, 0.06) !important;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.04) !important;
+  box-sizing: border-box !important;
+  overflow: hidden !important;
+  transition: transform 0.35s ease, box-shadow 0.35s ease, border-color 0.35s ease !important;
+  display: flex !important;
+  flex-direction: column !important;
+}
+
+.productCard:hover {
+  transform: translateY(-6px) !important;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.08) !important;
+  border-color: rgba(185, 149, 99, 0.25) !important;
+}
+
+.productCard.selected {
+  border-color: var(--gold, #b99563) !important;
+  box-shadow: 0 0 0 2px var(--gold, #b99563) !important;
+}
+
+/* Product Image Container */
+.productImageContainer {
+  position: relative;
+  width: 100%;
+  height: 250px;
+  overflow: hidden;
+  background: #f8f5f1;
+}
+
+.productImg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  transition: transform 0.5s ease;
+}
+
+.productCard:hover .productImg {
+  transform: scale(1.04);
+}
+
+/* Top Right Floating Heart Button */
+.heartFab {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.9);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.95);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  transition: var(--transition, 0.35s ease);
+  z-index: 5;
+}
+
+.heartFab:hover {
+  transform: scale(1.1);
+  background: #ffffff;
+}
+
+/* Product Details Box */
+.productDetails {
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex: 1;
+}
+
+.productTitle {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text, #171717);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Hanger Sign Row (Replaces Price Row) */
+.hangerRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.hangerSignBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px;
+  border-radius: 20px;
+  background: #fdfaf6;
+  border: 1px solid rgba(185, 149, 99, 0.25);
+  color: var(--gold-dark, #8b6d46);
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: var(--transition, 0.35s ease);
+}
+
+.hangerSignBtn:hover {
+  background: var(--gold, #b99563);
+  color: #ffffff;
+  border-color: var(--gold, #b99563);
+  box-shadow: 0 4px 12px rgba(185, 149, 99, 0.25);
+}
+
+.hangerSignBtn svg {
+  flex-shrink: 0;
+}
+
+.moreOptionsBtn {
+  background: none;
+  border: none;
+  color: var(--text-light, #6b6b6b);
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.productMetaFooter {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 8px;
+  border-top: 1px solid rgba(0, 0, 0, 0.04);
+  margin-top: 4px;
+}
+
+.categoryBadge {
+  font-size: 10px;
+  font-weight: 600;
+  color: var(--text-light, #6b6b6b);
+  background: #f4eee7;
+  padding: 3px 10px;
+  border-radius: 10px;
+}
+
+.matchScoreTag {
+  font-size: 10px;
+  font-weight: 600;
+  color: var(--gold-dark, #8b6d46);
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.matchScoreTag .sparkle {
+  color: var(--gold, #b99563);
+}
+
+/* --------------------------------------------------------------------------
+   6. RESPONSIVE BREAKPOINTS
+   -------------------------------------------------------------------------- */
+@media (max-width: 1200px) {
+  .wishlistGrid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (max-width: 900px) {
+  .wishlistLayout {
+    grid-template-columns: 1fr;
+  }
+  .wishlistGrid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 640px) {
+  .wishlistGrid {
+    grid-template-columns: 1fr;
+  }
+  .summaryMetricsCard {
+    flex-direction: column !important;
+    align-items: stretch !important;
+  }
+  .metricDivider {
+    width: 100%;
+    height: 1px;
+  }
+}

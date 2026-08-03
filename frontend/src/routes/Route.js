@@ -1,0 +1,33 @@
+import { Routes, Route } from "react-router-dom";
+import Home from "../pages/Home/Home";
+import AIStylistPage from "../pages/AIStylist/AIStylistPage";
+import TryOnPage from "../pages/TryOn/TryOnPage";
+import NWardrobe from "../pages/Wardrobe/NWardrobe";
+import OutfitsPage from "../pages/Outfits/OutfitsPage";
+import CollectionsPage from "../pages/Collections/CollectionsPage";
+import StyleQuizPage from "../pages/StyleQuiz/StyleQuizPage";
+import ProfilePage from "../pages/Profile/ProfilePage";
+import AuthPage from "../pages/Auth/AuthPage";
+import Dashboard from "../pages/Dashboard/Dashboard";
+import Wishlist from "../pages/Wishlist/Wishlist";
+
+
+export default function AppRoutes() {
+  return (
+    <Routes>
+      <Route path="/" element={<Home />} />
+      <Route path="/dashboard" element={<Dashboard />} />
+      <Route path="/ai-stylist" element={<AIStylistPage />} />
+      <Route path="/try-on" element={<TryOnPage />} />
+      <Route path="/wardrobe" element={<NWardrobe />} />
+      <Route path="/outfits" element={<OutfitsPage />} />
+      <Route path="/collections" element={<CollectionsPage />} />
+      <Route path="/quiz" element={<StyleQuizPage />} />
+      <Route path="/profile" element={<ProfilePage />} />
+      <Route path="/saved-looks" element={<Wishlist />} />
+      <Route path="/wishlist" element={<Wishlist />} />
+      <Route path="/login" element={<AuthPage initialMode="login" />} />
+      <Route path="/signup" element={<AuthPage initialMode="signup" />} />
+    </Routes>
+  );
+}

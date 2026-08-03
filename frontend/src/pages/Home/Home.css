@@ -1,0 +1,1627 @@
+:root {
+   /* =========================
+     COLORS
+  ========================= */
+
+   --bg: #f8f5f1;
+   --surface: rgba(255, 255, 255, 0.72);
+   --surface-solid: #ffffff;
+
+   --text: #171717;
+   --text-light: #6b6b6b;
+
+   --gold: #b99563;
+   --gold-light: #d8bf95;
+   --gold-dark: #8b6d46;
+
+   --border: rgba(255, 255, 255, .72);
+
+   /* =========================
+     SHADOWS
+  ========================= */
+
+   --shadow-sm: 0 10px 25px rgba(0, 0, 0, .05);
+
+   --shadow-md: 0 20px 50px rgba(0, 0, 0, .08);
+
+   --shadow-lg: 0 35px 80px rgba(0, 0, 0, .12);
+
+   /* =========================
+     RADIUS
+  ========================= */
+
+   --radius-sm: 18px;
+   --radius-md: 24px;
+   --radius-lg: 34px;
+
+   /* =========================
+     TRANSITIONS
+  ========================= */
+
+   --transition: .35s ease;
+}
+
+/* ======================================================
+   RESET
+====================================================== */
+
+* {
+   margin: 0;
+   padding: 0;
+   box-sizing: border-box;
+}
+
+html {
+   scroll-behavior: smooth;
+}
+
+body {
+   font-family:
+      "Inter",
+      "Poppins",
+      sans-serif;
+
+   background: var(--bg);
+   color: var(--text);
+
+   overflow-x: hidden;
+
+   -webkit-font-smoothing: antialiased;
+}
+
+img {
+   display: block;
+   max-width: 100%;
+}
+
+button {
+   font-family: inherit;
+   cursor: pointer;
+   border: none;
+   outline: none;
+}
+
+a {
+   color: inherit;
+   text-decoration: none;
+}
+
+ul {
+   list-style: none;
+}
+
+/* ======================================================
+   HOME
+====================================================== */
+
+.home {
+
+   position: relative;
+
+   width: 100%;
+   min-height: 100vh;
+
+   overflow: hidden;
+
+   background:
+      radial-gradient(circle at top left,
+         rgba(228, 208, 178, .35),
+         transparent 38%),
+
+      radial-gradient(circle at top right,
+         rgba(232, 218, 198, .28),
+         transparent 42%),
+
+      linear-gradient(180deg,
+         #fcfbf9 0%,
+         #f8f5f1 55%,
+         #f6f2ed 100%);
+}
+
+/* ======================================================
+   BACKGROUND GLOW
+====================================================== */
+
+.backgroundGlow {
+
+   position: absolute;
+
+   border-radius: 50%;
+
+   filter: blur(120px);
+
+   opacity: .6;
+
+   pointer-events: none;
+}
+
+.glowOne {
+
+   width: 700px;
+   height: 700px;
+
+   left: -260px;
+   top: -160px;
+
+   background: #f2ddbf;
+}
+
+.glowTwo {
+
+   width: 650px;
+   height: 650px;
+
+   right: -200px;
+   top: 80px;
+
+   background: #efe2d0;
+}
+
+/* ======================================================
+   HERO
+====================================================== */
+
+.heroSection {
+
+   width: min(1440px, 94%);
+
+   margin: 0 auto;
+
+   min-height: auto;
+
+   padding: 110px 0 20px;
+
+   display: grid;
+
+   grid-template-columns: 1fr 1.15fr .72fr;
+
+   align-items: center;
+
+   gap: 40px;
+
+   position: relative;
+
+   z-index: 2;
+}
+
+/* ======================================================
+   LEFT
+====================================================== */
+
+.heroLeft {
+
+   display: flex;
+   flex-direction: column;
+   justify-content: center;
+}
+
+.heroLeft h1 {
+
+   font-size: clamp(58px, 5vw, 96px);
+
+   font-weight: 700;
+
+   line-height: .98;
+
+   letter-spacing: -2px;
+
+   color: var(--text);
+
+   margin-bottom: 34px;
+}
+
+.heroLeft h1 span {
+
+   display: block;
+
+   margin-top: 12px;
+
+   font-weight: 300;
+
+   color: var(--gold-dark);
+
+   font-family:
+      "Cormorant Garamond",
+      serif;
+
+   font-style: italic;
+}
+
+.heroLeft p {
+
+   max-width: 430px;
+
+   font-size: 22px;
+
+   line-height: 1.75;
+
+   color: var(--text-light);
+
+   margin-bottom: 42px;
+}
+
+/* ======================================================
+   BUTTONS
+====================================================== */
+
+.heroButtons {
+
+   display: flex;
+   align-items: center;
+   gap: 18px;
+}
+
+.primaryBtn,
+.secondaryBtn {
+
+   height: 62px;
+
+   padding: 0 34px;
+
+   border-radius: 999px;
+
+   display: flex;
+   align-items: center;
+   justify-content: center;
+   gap: 12px;
+
+   font-size: 17px;
+   font-weight: 500;
+
+   transition: var(--transition);
+}
+
+.primaryBtn {
+
+   background: #171717;
+   color: #fff;
+
+   box-shadow:
+      0 16px 35px rgba(0, 0, 0, .18);
+}
+
+.primaryBtn:hover {
+
+   transform: translateY(-4px);
+
+   box-shadow:
+      0 22px 45px rgba(0, 0, 0, .22);
+}
+
+.secondaryBtn {
+
+   background: rgba(255, 255, 255, .8);
+
+   color: var(--text);
+
+   border: 1px solid rgba(0, 0, 0, .05);
+
+   backdrop-filter: blur(18px);
+
+   box-shadow: var(--shadow-sm);
+}
+
+.secondaryBtn:hover {
+
+   transform: translateY(-4px);
+
+   background: #fff;
+
+   box-shadow: var(--shadow-md);
+}
+
+/* ======================================================
+   CENTER LAYOUT
+====================================================== */
+
+.heroCenter {
+
+   position: relative;
+
+   display: flex;
+
+   justify-content: center;
+   align-items: center;
+
+   min-height: 760px;
+}
+
+/* Floating cards wrapper */
+
+.heroCards {
+
+   position: absolute;
+
+   left: -70px;
+
+   top: 50%;
+
+   transform: translateY(-50%);
+
+   display: flex;
+
+   flex-direction: column;
+
+   gap: 26px;
+
+   z-index: 5;
+}
+
+/* ======================================================
+   GLASS CARDS
+====================================================== */
+
+.home .heroCards .glassCard {
+   position: absolute;
+
+   width: 340px;
+   height: 185px;
+
+   padding: 22px 24px;
+
+   border-radius: 28px;
+
+   background: rgba(255, 255, 255, 0.72);
+
+   border: 1px solid rgba(255, 255, 255, 0.85);
+
+   backdrop-filter: blur(26px);
+   -webkit-backdrop-filter: blur(26px);
+
+   box-shadow:
+      0 20px 45px rgba(0, 0, 0, .08),
+      inset 0 1px 1px rgba(255, 255, 255, .75);
+
+   overflow: hidden;
+
+   transition: .35s ease;
+}
+
+.home .heroCards .glassCard:hover {
+
+   transform: translateY(-6px);
+
+   box-shadow:
+      0 28px 60px rgba(0, 0, 0, .12),
+      inset 0 1px 1px rgba(255, 255, 255, .8);
+}
+
+/* ======================================================
+   SCORE CARD
+====================================================== */
+
+.scoreCard {
+
+   left: -60px;
+   top: 110px;
+
+   display: flex;
+   flex-direction: column;
+   justify-content: space-between;
+}
+
+.scoreCard small {
+
+   font-size: 13px;
+
+   text-transform: uppercase;
+
+   letter-spacing: 1px;
+
+   color: #777;
+
+   font-weight: 600;
+}
+
+.scoreCard h2 {
+
+   margin-top: 6px;
+
+   font-size: 54px;
+
+   font-weight: 700;
+
+   line-height: 1;
+
+   color: var(--text);
+}
+
+.scoreGraph {
+
+   width: 100%;
+
+   height: 48px;
+
+   margin-top: 16px;
+
+   color: var(--gold);
+}
+
+.scoreGraph path {
+
+   stroke: currentColor;
+}
+
+/* ======================================================
+   PROFILE CARD
+====================================================== */
+
+.profileCard {
+
+   left: -60px;
+   top: 330px;
+
+   display: flex;
+
+   flex-direction: column;
+
+   justify-content: center;
+
+   align-items: center;
+
+   text-align: center;
+}
+
+.profileCard h3 {
+
+   font-size: 20px;
+
+   font-weight: 600;
+
+   margin-bottom: 12px;
+
+   color: var(--text);
+}
+
+.profileCard p {
+
+   display: flex;
+
+   align-items: center;
+
+   gap: 8px;
+
+   font-size: 14px;
+
+   color: var(--text-light);
+
+   margin-bottom: 20px;
+}
+
+.profileCard p span {
+
+   color: var(--gold);
+
+   font-size: 10px;
+}
+
+/* ======================================================
+   COLOR PALETTE
+====================================================== */
+
+.palette {
+
+   display: flex;
+
+   justify-content: center;
+
+   gap: 10px;
+}
+
+.palette span {
+
+   width: 24px;
+   height: 24px;
+
+   border-radius: 7px;
+
+   border: 1px solid rgba(0, 0, 0, .08);
+
+   box-shadow:
+      inset 0 1px 1px rgba(255, 255, 255, .45);
+}
+
+/* ======================================================
+   COMMON CARD DETAILS
+====================================================== */
+
+.glassCard::before {
+
+   content: "";
+
+   position: absolute;
+
+   inset: 0;
+
+   border-radius: inherit;
+
+   background: linear-gradient(135deg,
+         rgba(255, 255, 255, .45),
+         transparent 55%);
+
+   pointer-events: none;
+}
+
+.glassCard::after {
+
+   content: "";
+
+   position: absolute;
+
+   width: 180px;
+   height: 180px;
+
+   border-radius: 50%;
+
+   right: -80px;
+   top: -80px;
+
+   background: rgba(255, 255, 255, .18);
+
+   filter: blur(18px);
+
+   pointer-events: none;
+}
+
+/* ======================================================
+   FLOATING ANIMATION
+====================================================== */
+
+.floating {
+
+   animation: float 5s ease-in-out infinite;
+}
+
+.floatingSlow {
+
+   animation: floatSlow 8s ease-in-out infinite;
+}
+
+@keyframes float {
+
+   0%,
+   100% {
+
+      transform: translateY(0px);
+   }
+
+   50% {
+
+      transform: translateY(-10px);
+   }
+}
+
+@keyframes floatSlow {
+
+   0%,
+   100% {
+
+      transform: translateY(0px);
+   }
+
+   50% {
+
+      transform: translateY(-16px);
+   }
+}
+
+/* ======================================================
+   FASHION SHOWCASE
+====================================================== */
+
+.fashionShowcase {
+   position: relative;
+
+   width: 100%;
+   height: 720px;
+
+   display: flex;
+   justify-content: center;
+   align-items: flex-end;
+
+   z-index: 2;
+}
+
+/* ==========================================
+   BACK ARCH
+========================================== */
+
+.fashionArch {
+   position: relative;
+
+   width: 470px;
+   height: 620px;
+
+   border-radius: 240px 240px 40px 40px;
+
+   background: linear-gradient(180deg,
+         rgba(255, 255, 255, .95) 0%,
+         rgba(245, 240, 233, .96) 100%);
+
+   border: 1px solid rgba(255, 255, 255, .85);
+
+   box-shadow:
+      inset 0 1px 1px rgba(255, 255, 255, .9),
+      0 30px 70px rgba(0, 0, 0, .08);
+
+   overflow: hidden;
+
+   display: flex;
+   justify-content: center;
+   align-items: flex-end;
+}
+
+.fashionArch::before {
+
+   content: "";
+
+   position: absolute;
+
+   inset: 18px;
+
+   border-radius: 220px 220px 30px 30px;
+
+   border: 1px solid rgba(255, 255, 255, .55);
+
+   pointer-events: none;
+}
+
+.fashionArch::after {
+
+   content: "";
+
+   position: absolute;
+
+   width: 360px;
+   height: 360px;
+
+   top: -120px;
+
+   border-radius: 50%;
+
+   background: rgba(255, 255, 255, .25);
+
+   filter: blur(40px);
+}
+
+/* ==========================================
+   MODEL IMAGE
+========================================== */
+
+.fashionArch img {
+
+   width: 82%;
+
+   height: auto;
+
+   object-fit: contain;
+
+   object-position: center bottom;
+
+   user-select: none;
+   pointer-events: none;
+
+   z-index: 2;
+
+   transition: .5s ease;
+}
+
+.fashionArch:hover img {
+
+   transform:
+      translateY(-6px) scale(1.02);
+}
+
+/* ==========================================
+   PLATFORM
+========================================== */
+
+.platform {
+
+   position: absolute;
+
+   bottom: 30px;
+
+   width: 320px;
+   height: 36px;
+
+   border-radius: 50%;
+
+   background:
+      radial-gradient(ellipse at center,
+         rgba(255, 255, 255, .95),
+         rgba(229, 220, 205, .9));
+
+   box-shadow:
+
+      0 18px 35px rgba(0, 0, 0, .12),
+
+      inset 0 6px 10px rgba(255, 255, 255, .65);
+
+   z-index: 1;
+}
+
+.platform::after {
+
+   content: "";
+
+   position: absolute;
+
+   left: 50%;
+   top: 50%;
+
+   width: 240px;
+   height: 18px;
+
+   transform: translate(-50%, -50%);
+
+   border-radius: 50%;
+
+   background: rgba(255, 255, 255, .4);
+
+   filter: blur(10px);
+}
+
+/* ======================================================
+   RIGHT COLUMN
+====================================================== */
+
+.heroRight {
+
+   display: flex;
+   flex-direction: column;
+
+   gap: 22px;
+
+   justify-content: center;
+}
+
+/* ======================================================
+   FEATURE CARD
+====================================================== */
+
+.featureCard {
+
+   display: flex;
+   align-items: center;
+
+   gap: 18px;
+
+   padding: 20px 22px;
+
+   border-radius: 24px;
+
+   background: rgba(255, 255, 255, .72);
+
+   backdrop-filter: blur(22px);
+   -webkit-backdrop-filter: blur(22px);
+
+   border: 1px solid rgba(255, 255, 255, .82);
+
+   box-shadow:
+
+      0 16px 35px rgba(0, 0, 0, .06);
+
+   cursor: pointer;
+
+   transition: .35s ease;
+}
+
+.featureCard:hover {
+
+   transform:
+      translateX(10px) translateY(-3px);
+
+   background: #fff;
+
+   box-shadow:
+
+      0 26px 55px rgba(0, 0, 0, .10);
+}
+
+/* ==========================================
+   FEATURE ICON
+========================================== */
+
+.featureIcon {
+
+   width: 58px;
+   height: 58px;
+
+   border-radius: 18px;
+
+   display: flex;
+   justify-content: center;
+   align-items: center;
+
+   background: #fff;
+
+   color: var(--gold-dark);
+
+   font-size: 24px;
+
+   flex-shrink: 0;
+
+   box-shadow:
+
+      0 12px 22px rgba(0, 0, 0, .06);
+}
+
+.featureCard:hover .featureIcon {
+
+   transform: scale(1.08);
+
+   transition: .35s ease;
+}
+
+/* ==========================================
+   FEATURE CONTENT
+========================================== */
+
+.featureCard h4 {
+
+   font-size: 18px;
+
+   font-weight: 600;
+
+   color: var(--text);
+
+   margin-bottom: 5px;
+}
+
+.featureCard p {
+
+   font-size: 14px;
+
+   color: var(--text-light);
+
+   line-height: 1.5;
+}
+
+/* ==========================================
+   HERO ENTRY ANIMATION
+========================================== */
+
+.heroLeft,
+.heroCenter,
+.heroRight {
+
+   animation: fadeUp .9s ease both;
+}
+
+@keyframes fadeUp {
+
+   from {
+
+      opacity: 0;
+      transform: translateY(30px);
+   }
+
+   to {
+
+      opacity: 1;
+      transform: translateY(0);
+   }
+}
+
+/* =========================================================
+   RECOMMENDATION SECTION
+========================================================= */
+
+.recommendationSection {
+
+   position: relative;
+
+   width: min(1400px, 92%);
+
+   margin: 120px auto;
+
+   z-index: 2;
+}
+
+/* =========================================================
+   SECTION HEADER
+========================================================= */
+
+.sectionHeading {
+
+   text-align: center;
+
+   margin-bottom: 70px;
+}
+
+.sectionTag {
+
+   display: inline-flex;
+
+   align-items: center;
+   justify-content: center;
+
+   padding: 10px 22px;
+
+   border-radius: 999px;
+
+   background: rgba(255, 255, 255, .72);
+
+   border: 1px solid rgba(255, 255, 255, .8);
+
+   backdrop-filter: blur(20px);
+
+   color: var(--gold-dark);
+
+   font-size: 14px;
+
+   font-weight: 600;
+
+   letter-spacing: .8px;
+
+   text-transform: uppercase;
+
+   margin-bottom: 22px;
+}
+
+.sectionHeading h2 {
+
+   font-size: clamp(42px, 4vw, 66px);
+
+   font-weight: 700;
+
+   line-height: 1.05;
+
+   color: var(--text);
+
+   margin-bottom: 20px;
+}
+
+.sectionHeading h2 span {
+
+   color: var(--gold-dark);
+
+   font-family:
+      "Cormorant Garamond",
+      serif;
+
+   font-style: italic;
+
+   font-weight: 500;
+}
+
+.sectionHeading p {
+
+   max-width: 720px;
+
+   margin: auto;
+
+   color: var(--text-light);
+
+   font-size: 20px;
+
+   line-height: 1.8;
+}
+
+/* =========================================================
+   GRID
+========================================================= */
+
+.recommendationGrid {
+
+   display: grid;
+
+   grid-template-columns:
+      repeat(4, 1fr);
+
+   gap: 28px;
+
+   align-items: stretch;
+}
+
+/* =========================================================
+   CARD
+========================================================= */
+
+.recommendationCard {
+
+   position: relative;
+
+   border-radius: 34px;
+
+   overflow: hidden;
+
+   background: rgba(255, 255, 255, .65);
+
+   backdrop-filter: blur(24px);
+
+   border: 1px solid rgba(255, 255, 255, .75);
+
+   box-shadow:
+
+      0 20px 45px rgba(0, 0, 0, .08);
+
+   transition: .4s ease;
+
+   cursor: pointer;
+}
+
+.recommendationCard:hover {
+
+   transform:
+      translateY(-10px);
+
+   box-shadow:
+
+      0 35px 70px rgba(0, 0, 0, .12);
+}
+
+/* Featured Card */
+
+.recommendationCard.large {
+
+   grid-column: span 2;
+
+   min-height: 520px;
+}
+
+.recommendationCard:not(.large) {
+
+   min-height: 520px;
+}
+
+/* =========================================================
+   IMAGE
+========================================================= */
+
+.cardImage {
+
+   position: relative;
+
+   width: 100%;
+
+   height: 72%;
+
+   overflow: hidden;
+}
+
+.cardImage img {
+
+   width: 100%;
+
+   height: 100%;
+
+   object-fit: cover;
+
+   transition: .6s ease;
+}
+
+.recommendationCard:hover img {
+
+   transform: scale(1.06);
+}
+
+/* Overlay */
+
+.cardImage::after {
+
+   content: "";
+
+   position: absolute;
+
+   inset: 0;
+
+   background:
+
+      linear-gradient(to top,
+
+         rgba(0, 0, 0, .55),
+
+         transparent 55%);
+}
+
+/* =========================================================
+   CONTENT
+========================================================= */
+
+.cardContent {
+
+   position: absolute;
+
+   left: 0;
+   right: 0;
+   bottom: 0;
+
+   padding: 28px;
+
+   color: #fff;
+
+   display: flex;
+
+   justify-content: space-between;
+
+   align-items: flex-end;
+
+   gap: 18px;
+}
+
+.cardCategory {
+
+   display: inline-flex;
+
+   padding: 8px 16px;
+
+   border-radius: 999px;
+
+   background: rgba(255, 255, 255, .18);
+
+   border: 1px solid rgba(255, 255, 255, .25);
+
+   backdrop-filter: blur(18px);
+
+   font-size: 12px;
+
+   text-transform: uppercase;
+
+   letter-spacing: .8px;
+
+   margin-bottom: 16px;
+}
+
+.cardContent h3 {
+
+   font-size: 28px;
+
+   font-weight: 600;
+
+   line-height: 1.2;
+}
+
+/* =========================================================
+   BUTTON
+========================================================= */
+
+.cardContent button {
+
+   flex-shrink: 0;
+
+   width: 56px;
+
+   height: 56px;
+
+   border-radius: 50%;
+
+   background: #fff;
+
+   color: #111;
+
+   border: none;
+
+   font-size: 22px;
+
+   transition: .35s ease;
+}
+
+.cardContent button:hover {
+
+   transform: rotate(-25deg) scale(1.08);
+
+   background: var(--gold);
+
+   color: #fff;
+}
+
+/* =========================================================
+   GLASS SHINE
+========================================================= */
+
+.recommendationCard::before {
+
+   content: "";
+
+   position: absolute;
+
+   inset: 0;
+
+   background:
+
+      linear-gradient(135deg,
+
+         rgba(255, 255, 255, .28),
+
+         transparent 55%);
+
+   pointer-events: none;
+}
+
+/* =========================================================
+   FLOATING HIGHLIGHT
+========================================================= */
+
+.recommendationCard::after {
+
+   content: "";
+
+   position: absolute;
+
+   width: 180px;
+   height: 180px;
+
+   border-radius: 50%;
+
+   top: -80px;
+   right: -80px;
+
+   background: rgba(255, 255, 255, .18);
+
+   filter: blur(26px);
+
+   pointer-events: none;
+}
+
+/* =========================================================
+   FEATURE SECTION
+========================================================= */
+
+.featureSection {
+
+   width: min(1400px, 92%);
+
+   margin: 140px auto;
+
+   position: relative;
+
+   z-index: 2;
+}
+
+/* =========================================================
+   HEADER
+========================================================= */
+
+.featureHeader {
+
+   text-align: center;
+
+   max-width: 760px;
+
+   margin: 0 auto 70px;
+}
+
+.featureHeader h2 {
+
+   font-size: clamp(42px, 4vw, 64px);
+
+   font-weight: 700;
+
+   line-height: 1.08;
+
+   color: var(--text);
+
+   margin-bottom: 18px;
+}
+
+.featureHeader p {
+
+   font-size: 20px;
+
+   line-height: 1.8;
+
+   color: var(--text-light);
+}
+
+/* =========================================================
+   GRID
+========================================================= */
+
+.featureGrid {
+
+   display: grid;
+
+   grid-template-columns: repeat(4, 1fr);
+
+   gap: 28px;
+}
+
+/* =========================================================
+   FEATURE BOX
+========================================================= */
+
+.featureBox {
+
+   position: relative;
+
+   padding: 36px 30px;
+
+   border-radius: 32px;
+
+   background: rgba(255, 255, 255, .72);
+
+   border: 1px solid rgba(255, 255, 255, .85);
+
+   backdrop-filter: blur(22px);
+
+   -webkit-backdrop-filter: blur(22px);
+
+   box-shadow:
+      0 18px 45px rgba(0, 0, 0, .07);
+
+   transition: .4s ease;
+
+   overflow: hidden;
+}
+
+.featureBox:hover {
+
+   transform:
+      translateY(-10px);
+
+   box-shadow:
+      0 32px 65px rgba(0, 0, 0, .12);
+}
+
+.featureBox::before {
+
+   content: "";
+
+   position: absolute;
+
+   inset: 0;
+
+   background:
+      linear-gradient(135deg,
+         rgba(255, 255, 255, .28),
+         transparent 60%);
+
+   pointer-events: none;
+}
+
+/* =========================================================
+   ICON
+========================================================= */
+
+.featureBox svg {
+
+   width: 64px;
+   height: 64px;
+
+   padding: 16px;
+
+   border-radius: 20px;
+
+   background: #fff;
+
+   color: var(--gold-dark);
+
+   box-shadow:
+      0 15px 28px rgba(0, 0, 0, .08);
+
+   margin-bottom: 26px;
+
+   transition: .35s ease;
+}
+
+.featureBox:hover svg {
+
+   transform:
+      rotate(-8deg) scale(1.08);
+
+   color: var(--gold);
+}
+
+/* =========================================================
+   TEXT
+========================================================= */
+
+.featureBox h3 {
+
+   font-size: 24px;
+
+   font-weight: 600;
+
+   color: var(--text);
+
+   margin-bottom: 16px;
+}
+
+.featureBox p {
+
+   color: var(--text-light);
+
+   line-height: 1.8;
+
+   font-size: 16px;
+}
+
+/* =========================================================
+   CTA SECTION
+========================================================= */
+
+.ctaSection {
+
+   width: min(1300px, 92%);
+
+   margin: 160px auto;
+
+   position: relative;
+}
+
+.ctaCard {
+
+   position: relative;
+
+   padding: 90px 80px;
+
+   text-align: center;
+
+   border-radius: 40px;
+
+   overflow: hidden;
+
+   background:
+      linear-gradient(135deg,
+         #171717,
+         #2c2c2c);
+
+   color: #fff;
+
+   box-shadow:
+      0 35px 80px rgba(0, 0, 0, .22);
+}
+
+.ctaCard::before {
+
+   content: "";
+
+   position: absolute;
+
+   width: 550px;
+   height: 550px;
+
+   border-radius: 50%;
+
+   left: -200px;
+   top: -220px;
+
+   background:
+      rgba(255, 255, 255, .05);
+
+   filter: blur(40px);
+}
+
+.ctaCard::after {
+
+   content: "";
+
+   position: absolute;
+
+   width: 450px;
+   height: 450px;
+
+   border-radius: 50%;
+
+   right: -120px;
+   bottom: -220px;
+
+   background:
+      rgba(185, 149, 99, .15);
+
+   filter: blur(50px);
+}
+
+.ctaCard h2 {
+
+   position: relative;
+
+   z-index: 2;
+
+   font-size: clamp(42px, 4vw, 62px);
+
+   line-height: 1.1;
+
+   margin-bottom: 24px;
+}
+
+.ctaCard p {
+
+   position: relative;
+
+   z-index: 2;
+
+   max-width: 700px;
+
+   margin: auto auto 40px;
+
+   color: rgba(255, 255, 255, .82);
+
+   font-size: 19px;
+
+   line-height: 1.8;
+}
+
+.ctaCard .primaryBtn {
+
+   position: relative;
+
+   z-index: 2;
+
+   background: var(--gold);
+
+   color: #fff;
+
+   box-shadow:
+      0 18px 40px rgba(185, 149, 99, .35);
+}
+
+.ctaCard .primaryBtn:hover {
+
+   background: var(--gold-dark);
+
+   transform:
+      translateY(-4px);
+}
+
+/* =========================================================
+   FOOTER
+========================================================= */
+
+.footer {
+
+   width: min(1400px, 92%);
+
+   margin: 120px auto 60px;
+
+   padding-top: 50px;
+
+   border-top: 1px solid rgba(0, 0, 0, .08);
+
+   display: flex;
+
+   justify-content: space-between;
+
+   align-items: center;
+
+   flex-wrap: wrap;
+
+   gap: 30px;
+}
+
+/* Logo */
+
+.footerLogo {
+
+   font-size: 32px;
+
+   font-weight: 700;
+
+   letter-spacing: -1px;
+
+   color: var(--text);
+}
+
+/* Links */
+
+.footerLinks {
+
+   display: flex;
+
+   align-items: center;
+
+   gap: 34px;
+}
+
+.footerLinks a {
+
+   color: var(--text-light);
+
+   font-size: 16px;
+
+   transition: .3s ease;
+}
+
+.footerLinks a:hover {
+
+   color: var(--gold-dark);
+}
+
+.footer p {
+
+   color: var(--text-light);
+
+   font-size: 15px;
+}

@@ -1,0 +1,432 @@
+/* ==========================================================================
+   TRY ON PAGE STYLES (TryOnPage.css)
+   Guarantees 100% content fit inside card backgrounds with zero spillover.
+   ========================================================================== */
+
+@import "../Home/Common.css";
+
+/* Main Page Container */
+.tryOnPage {
+  width: min(1440px, 94%);
+  margin: 0 auto;
+  padding: 110px 0 60px;
+  position: relative;
+  z-index: 1;
+  box-sizing: border-box;
+}
+
+/* Page Header */
+.tryOnPage .pageHeader {
+  text-align: center;
+  margin-bottom: 28px;
+  position: relative;
+  z-index: 2;
+}
+
+.tryOnPage .pageHeader .badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 16px;
+  margin-bottom: 10px;
+  border-radius: 20px;
+  background: rgba(185, 149, 99, 0.12);
+  border: 1px solid rgba(185, 149, 99, 0.28);
+  color: #8b6d46;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.tryOnPage .pageHeader h1 {
+  font-size: clamp(24px, 2.5vw, 34px);
+  font-weight: 700;
+  color: var(--text, #171717);
+  margin-bottom: 8px;
+  line-height: 1.2;
+}
+
+.tryOnPage .pageHeader p {
+  max-width: 660px;
+  margin: 0 auto;
+  color: var(--text-light, #6b6b6b);
+  font-size: 14px;
+  line-height: 1.55;
+}
+
+/* Main Grid Layout: 420px Left Column, Flexible Right Column */
+.tryOnGrid {
+  display: grid;
+  grid-template-columns: 420px 1fr;
+  gap: 28px;
+  align-items: start;
+  position: relative;
+  z-index: 2;
+  width: 100%;
+}
+
+/* Left Controls Column Wrapper */
+.tryOnControls {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  width: 100%;
+  min-width: 0;
+}
+
+/* Glassmorphic Control Card Box - Resets fixed heights so ALL items fit inside card background */
+.tryOnPage .controlCard,
+.tryOnPage .glassCard {
+  position: relative !important;
+  top: auto !important;
+  left: auto !important;
+  right: auto !important;
+  bottom: auto !important;
+  width: 100% !important;
+  height: auto !important;
+  min-height: auto !important;
+  max-height: none !important;
+  display: flex !important;
+  flex-direction: column !important;
+  padding: 22px 24px !important;
+  border-radius: 24px !important;
+  background: rgba(255, 255, 255, 0.88) !important;
+  border: 1px solid rgba(255, 255, 255, 0.95) !important;
+  backdrop-filter: blur(24px) !important;
+  -webkit-backdrop-filter: blur(24px) !important;
+  box-shadow: 0 14px 35px rgba(0, 0, 0, 0.05) !important;
+  box-sizing: border-box !important;
+  overflow: visible !important;
+}
+
+/* Card Section Titles ("Select Outfit to Try On", "Fabric & Shade Customizer") */
+.controlCard h3 {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text, #171717);
+  margin-bottom: 14px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* Outfit Selection List - Holds Options 1, 2, 3, and 4 */
+.outfitList {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: 100%;
+}
+
+/* Individual Outfit Option Card (Ivory Blazer, Evening Gown, Linen Trench, Cashmere Knit) */
+.outfitItem {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 16px;
+  border-radius: 16px;
+  background: #ffffff;
+  border: 1px solid rgba(0, 0, 0, 0.06);
+  cursor: pointer;
+  transition: var(--transition, 0.35s ease);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.02);
+}
+
+.outfitItem:hover,
+.outfitItem.selected {
+  border-color: var(--gold, #b99563);
+  background: #fcfaf7;
+  box-shadow: 0 6px 18px rgba(185, 149, 99, 0.15);
+  transform: translateY(-1px);
+}
+
+.outfitColor {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  border: 1px solid rgba(0, 0, 0, 0.12);
+  flex-shrink: 0;
+}
+
+.outfitInfo {
+  flex: 1;
+  min-width: 0;
+}
+
+.outfitInfo h4 {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text, #171717);
+  margin-bottom: 2px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.outfitInfo small {
+  font-size: 11px;
+  color: var(--text-light, #6b6b6b);
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.checkIcon {
+  color: var(--gold-dark, #8b6d46);
+  font-size: 16px;
+  flex-shrink: 0;
+}
+
+/* Fabric Presets Grid (Linen Silk, Wool, Satin, Cotton) */
+.fabricGrid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+  margin-bottom: 16px;
+  width: 100%;
+}
+
+.fabricChip {
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: #ffffff;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  text-align: left;
+  cursor: pointer;
+  transition: var(--transition, 0.35s ease);
+}
+
+.fabricChip.active {
+  background: #171717;
+  color: var(--gold-light, #d8bf95);
+  border-color: #171717;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.15);
+}
+
+.fabricChip strong {
+  display: block;
+  font-size: 12px;
+  font-weight: 600;
+  margin-bottom: 2px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.fabricChip small {
+  font-size: 10px;
+  opacity: 0.75;
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Custom Color Tint Section - Inside Card 2 */
+.colorPickerSection {
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 1px solid rgba(0, 0, 0, 0.06);
+  width: 100%;
+}
+
+.colorPickerSection small {
+  display: block;
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  color: var(--text-light, #6b6b6b);
+  margin-bottom: 10px;
+}
+
+.swatchRow {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.swatch {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 2px solid transparent;
+  cursor: pointer;
+  transition: transform 0.2s ease, border-color 0.2s ease;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
+}
+
+.swatch.active {
+  border-color: #171717;
+  transform: scale(1.2);
+}
+
+/* Right Stage 3D Studio */
+.tryOnStudio {
+  width: 100%;
+  min-width: 0;
+  display: flex;
+}
+
+.tryOnPage .studioCard {
+  position: relative !important;
+  width: 100% !important;
+  min-height: 620px !important;
+  padding: 24px 26px !important;
+  border-radius: 26px !important;
+  background: rgba(255, 255, 255, 0.88) !important;
+  border: 1px solid rgba(255, 255, 255, 0.95) !important;
+  backdrop-filter: blur(24px) !important;
+  -webkit-backdrop-filter: blur(24px) !important;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.06) !important;
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: space-between !important;
+  box-sizing: border-box !important;
+}
+
+.studioTopBar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 14px;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+  z-index: 5;
+  position: relative;
+}
+
+.studioTopBar h3 {
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--text, #171717);
+  margin-bottom: 2px;
+}
+
+.studioTopBar p {
+  font-size: 12px;
+  color: var(--text-light, #6b6b6b);
+}
+
+.arToggleBtn {
+  padding: 8px 16px;
+  border-radius: 18px;
+  background: #171717;
+  color: var(--gold-light, #d8bf95);
+  border: none;
+  font-size: 12px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  transition: var(--transition, 0.35s ease);
+}
+
+.arToggleBtn.active {
+  background: var(--gold, #b99563);
+  color: #ffffff;
+}
+
+/* 3D WebGL Canvas Display Box */
+.studioCanvasContainer {
+  position: relative;
+  flex: 1;
+  min-height: 400px;
+  width: 100%;
+  margin: 14px 0;
+  border-radius: 18px;
+  overflow: hidden;
+  background: radial-gradient(circle at center, rgba(248, 245, 241, 0.85) 0%, rgba(235, 228, 218, 0.55) 100%);
+  border: 1px solid rgba(0, 0, 0, 0.04);
+}
+
+.arOverlay {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.45);
+  backdrop-filter: blur(4px);
+  border-radius: 18px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 10;
+}
+
+.arGuideBox {
+  border: 2px dashed var(--gold-light, #d8bf95);
+  padding: 20px 32px;
+  border-radius: 18px;
+  color: #ffffff;
+  font-size: 13px;
+  text-align: center;
+  background: rgba(0, 0, 0, 0.65);
+}
+
+/* Bottom Bar Metrics & Actions */
+.studioBottomBar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 14px;
+  border-top: 1px solid rgba(0, 0, 0, 0.05);
+  z-index: 5;
+  position: relative;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.fitMetrics span {
+  display: block;
+  font-size: 12px;
+  color: var(--text-light, #6b6b6b);
+  line-height: 1.4;
+}
+
+.fitMetrics strong {
+  color: var(--text, #171717);
+}
+
+.studioActions {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+.studioActions .primaryBtn,
+.studioActions .secondaryBtn {
+  height: 44px;
+  padding: 0 20px;
+  font-size: 13px;
+  border-radius: 999px;
+}
+
+/* Responsive Media Queries */
+@media (max-width: 1024px) {
+  .tryOnGrid {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+  .studioCard {
+    min-height: 480px;
+  }
+}
+
+@media (max-width: 640px) {
+  .fabricGrid {
+    grid-template-columns: 1fr;
+  }
+  .studioBottomBar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .studioActions {
+    flex-direction: column;
+    width: 100%;
+  }
+  .studioActions button {
+    width: 100%;
+  }
+}

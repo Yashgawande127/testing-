@@ -1,0 +1,119 @@
+/* AI STYLER Dashboard CSS - Matching Luxury Home Aesthetic */
+
+.dashboardPage {
+  min-height: 100vh;
+  position: relative;
+}
+
+.dashboardHero {
+  padding-top: 130px;
+}
+
+.dashWelcomePill {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: rgba(255, 255, 255, 0.55);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  border-radius: 24px;
+  padding: 8px 18px;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: #2A2623;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.04);
+  margin-bottom: 16px;
+}
+
+.liveDot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #C8A47E;
+  box-shadow: 0 0 10px #C8A47E;
+  animation: blinkDot 1.8s infinite ease-in-out;
+}
+
+@keyframes blinkDot {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.4; transform: scale(0.8); }
+}
+
+.dashHeadline {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(42px, 4.5vw, 62px);
+  font-weight: 500;
+  line-height: 1.08;
+  color: #1A1816;
+  margin: 0 0 16px 0;
+  letter-spacing: -0.5px;
+}
+
+.profileTagsRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 20px 0 28px 0;
+}
+
+.pTag {
+  background: rgba(22, 22, 24, 0.06);
+  border: 1px solid rgba(22, 22, 24, 0.12);
+  border-radius: 14px;
+  padding: 7px 14px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #332F2B;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.pTagIcon {
+  color: #C8A47E;
+  font-size: 14px;
+}
+
+.dashHeroCenter {
+  position: relative;
+  width: 100%;
+  height: 480px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.threeCanvasWrapper {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  z-index: 2;
+}
+
+.recHeader {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #C8A47E;
+  margin-bottom: 4px;
+}
+
+.recSparkle {
+  font-size: 14px;
+}
+
+.recTitle {
+  font-size: 14.5px;
+  font-weight: 600;
+  color: #1A1816;
+  margin: 0;
+}
+
+.recDesc {
+  font-size: 12px;
+  color: #6C665F;
+  margin: 4px 0 0 0;
+}

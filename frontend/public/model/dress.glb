@@ -1,0 +1,25 @@
+function Dress() {
+
+    const { scene } = useGLTF("/models/dress.glb");
+
+    const ref = useRef();
+
+    useFrame((state) => {
+        ref.current.rotation.y = state.clock.elapsedTime * 0.25;
+    });
+
+    return (
+        <Float
+            speed={2}
+            floatIntensity={0.4}
+            rotationIntensity={0.2}
+        >
+            <primitive
+                ref={ref}
+                object={scene}
+                scale={2}
+                position={[0,-1.6,0]}
+            />
+        </Float>
+    );
+}

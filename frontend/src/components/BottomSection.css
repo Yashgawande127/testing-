@@ -1,0 +1,180 @@
+/* ==========================================================================
+   BOTTOM SECTION COMPONENT STYLES (BottomSection.css)
+   Controls the bottom features banner area: 4 Micro Features Grid
+   and the Dark Callout Banner Card with embedded 3D Crystal Gem.
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. BOTTOM BANNER SECTION WRAPPER
+   Outer container for the bottom banner section.
+   -------------------------------------------------------------------------- */
+.bottomBannerSection {
+   padding: 10px 7% 50px;
+   background: transparent;
+}
+
+/* --------------------------------------------------------------------------
+   2. MAIN BANNER CONTAINER
+   Grid container splitting screen into 4 Micro Features (left) & Dark Card (right).
+   -------------------------------------------------------------------------- */
+.bannerContainer {
+   background: #f4eee7;
+   border: 1px solid rgba(0, 0, 0, 0.04);
+   border-radius: 26px;
+   padding: 14px 18px 14px 28px;
+   display: grid;
+   grid-template-columns: 1fr 390px;
+   gap: 20px;
+   align-items: center;
+   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.03);
+}
+
+/* --------------------------------------------------------------------------
+   3. 4 MICRO FEATURES GRID (LEFT SIDE)
+   Holds Smart Recommendations, Save Your Looks, Stay on Trend, and Seamless Experience.
+   -------------------------------------------------------------------------- */
+
+/* 4-column flex grid for micro items */
+.microFeaturesGrid {
+   display: grid;
+   grid-template-columns: repeat(4, 1fr);
+   gap: 16px;
+   align-items: center;
+}
+
+/* Individual Micro Feature Item Row */
+.microFeatureItem {
+   display: flex;
+   align-items: center;
+   gap: 12px;
+}
+
+/* Round Icon Circle Badge */
+.microIconWrapper {
+   width: 44px;
+   height: 44px;
+   border-radius: 50%;
+   background: rgba(255, 255, 255, 0.85);
+   border: 1px solid rgba(0, 0, 0, 0.08);
+   display: flex;
+   justify-content: center;
+   align-items: center;
+   color: #b38b59;
+   font-size: 18px;
+   flex-shrink: 0;
+   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03);
+}
+
+/* Micro Feature Title ("Smart Recommendations", "Save Your Looks", etc.) */
+.microText h4 {
+   font-size: 13px;
+   font-weight: 600;
+   color: #1f1e1b;
+   margin-bottom: 2px;
+   line-height: 1.2;
+}
+
+/* Micro Feature Description ("AI learns your style", etc.) */
+.microText p {
+   font-size: 11px;
+   color: #888580;
+   line-height: 1.35;
+}
+
+/* --------------------------------------------------------------------------
+   4. DARK CALLOUT BANNER CARD WITH 3D CRYSTAL GEM (RIGHT SIDE)
+   Callout card encouraging user to take the style quiz.
+   -------------------------------------------------------------------------- */
+
+/* Dark Glass Outer Container */
+.discoverDarkCard {
+   background: #181715;
+   border-radius: 20px;
+   padding: 20px 22px;
+   display: flex;
+   justify-content: space-between;
+   align-items: center;
+   position: relative;
+   overflow: hidden;
+   height: 115px;
+   box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+}
+
+/* Left Text Column inside Dark Card */
+.discoverTextSide {
+   width: 62%;
+   z-index: 2;
+}
+
+/* Callout Title: "Discover your authentic style" */
+.discoverTextSide h3 {
+   font-size: 14px;
+   font-weight: 600;
+   color: #ffffff;
+   margin-bottom: 4px;
+   line-height: 1.25;
+}
+
+/* Callout Description: "Take our quick style quiz..." */
+.discoverTextSide p {
+   font-size: 11px;
+   color: #9e9c98;
+   line-height: 1.35;
+   margin-bottom: 10px;
+}
+
+/* Arrow Button for Quiz: Round button navigating to /quiz */
+.quizArrowBtn {
+   width: 30px;
+   height: 30px;
+   border-radius: 50%;
+   background: rgba(255, 255, 255, 0.15);
+   border: 1px solid rgba(255, 255, 255, 0.2);
+   color: #ffffff;
+   display: flex;
+   justify-content: center;
+   align-items: center;
+   font-size: 14px;
+   cursor: pointer;
+   transition: all 0.3s ease;
+}
+
+.quizArrowBtn:hover {
+   background: #c5a46d;
+   color: #181715;
+   transform: translateX(3px);
+}
+
+/* 3D Floating Crystal Gem Model Container (ThreeCrystal.jsx) */
+.discoverThreeSide {
+   position: absolute;
+   right: -5px;
+   top: -15px;
+   width: 145px;
+   height: 145px;
+   z-index: 1;
+   pointer-events: none;
+}
+
+/* --------------------------------------------------------------------------
+   5. RESPONSIVE BREAKPOINTS
+   -------------------------------------------------------------------------- */
+@media (max-width: 1200px) {
+   .bannerContainer {
+      grid-template-columns: 1fr;
+   }
+
+   .microFeaturesGrid {
+      grid-template-columns: repeat(2, 1fr);
+   }
+
+   .discoverDarkCard {
+      height: 130px;
+   }
+}
+
+@media (max-width: 768px) {
+   .microFeaturesGrid {
+      grid-template-columns: 1fr;
+   }
+}

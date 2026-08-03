@@ -1,0 +1,391 @@
+/* ==========================================================================
+   WARDROBE PAGE STYLES (WardrobePage.css)
+   Controls 3D Wardrobe Cabinet, Mix & Match Builder, and Garment Inventory Grid.
+   Stable animation positioning prevents post-motion jump or alignment shift.
+   ========================================================================== */
+
+@import "../Home/Common.css";
+
+/* --------------------------------------------------------------------------
+   1. MAIN PAGE CONTAINER & NAVBAR CLEARANCE
+   Controls page padding, max-width, and top clearance below fixed Navbar.
+   -------------------------------------------------------------------------- */
+.wardrobePage {
+  width: min(1440px, 94%);
+  margin: 0 auto;
+  padding: 105px 0 50px;
+  position: relative;
+  z-index: 1;
+  box-sizing: border-box;
+}
+
+/* Page Header Title, Badge & Subtitle */
+.wardrobePage .pageHeader {
+  text-align: center;
+  margin-bottom: 24px;
+  position: relative;
+  z-index: 2;
+}
+
+.wardrobePage .pageHeader .badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 15px;
+  margin-bottom: 8px;
+  border-radius: 20px;
+  background: rgba(185, 149, 99, 0.12);
+  border: 1px solid rgba(185, 149, 99, 0.28);
+  color: #8b6d46;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.wardrobePage .pageHeader h1 {
+  font-size: clamp(24px, 2.4vw, 34px);
+  font-weight: 700;
+  color: var(--text, #171717);
+  margin-bottom: 6px;
+  line-height: 1.2;
+}
+
+.wardrobePage .pageHeader p {
+  max-width: 640px;
+  margin: 0 auto;
+  color: var(--text-light, #6b6b6b);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+/* --------------------------------------------------------------------------
+   2. MAIN 2-COLUMN GRID LAYOUT
+   Splits screen into Left 3D Cabinet/Builder (450px) & Right Inventory Grid (1fr).
+   -------------------------------------------------------------------------- */
+.wardrobeGrid {
+  display: grid;
+  grid-template-columns: 450px 1fr;
+  gap: 28px;
+  align-items: start;
+  position: relative;
+  z-index: 2;
+  width: 100%;
+}
+
+/* --------------------------------------------------------------------------
+   3. LEFT & RIGHT MOTION COLUMNS (STABLE AFTER-ANIMATION POSITION)
+   Ensures Framer Motion elements stay 100% aligned after motion completes.
+   -------------------------------------------------------------------------- */
+.wardrobeLeft,
+.wardrobeRight {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  width: 100%;
+  min-width: 0;
+  position: relative;
+  z-index: 2;
+  box-sizing: border-box;
+}
+
+/* Glassmorphic Base Override for Wardrobe Page Cards */
+.wardrobePage .glassCard {
+  position: relative !important;
+  top: auto !important;
+  left: auto !important;
+  right: auto !important;
+  bottom: auto !important;
+  width: 100% !important;
+  height: auto !important;
+  min-height: auto !important;
+  max-height: none !important;
+  display: flex !important;
+  flex-direction: column !important;
+  padding: 22px 24px !important;
+  border-radius: 24px !important;
+  background: rgba(255, 255, 255, 0.86) !important;
+  border: 1px solid rgba(255, 255, 255, 0.95) !important;
+  backdrop-filter: blur(24px) !important;
+  -webkit-backdrop-filter: blur(24px) !important;
+  box-shadow: 0 14px 35px rgba(0, 0, 0, 0.05) !important;
+  box-sizing: border-box !important;
+  overflow: hidden !important;
+  transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+}
+
+/* --------------------------------------------------------------------------
+   4. 3D DIGITAL WARDROBE CABINET CARD
+   Holds top header, 3D WebGL cabinet canvas, and total stats footer.
+   -------------------------------------------------------------------------- */
+.cabinetCard {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+/* Cabinet Header: Title ("3D Digital Wardrobe Cabinet") & "+ Add Item" button */
+.cabinetHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 12px;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+.cabinetHeader h3 {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--text, #171717);
+  margin-bottom: 2px;
+}
+
+.cabinetHeader p {
+  font-size: 11px;
+  color: var(--text-light, #6b6b6b);
+}
+
+.cabinetHeader .primaryBtn.small {
+  height: 38px;
+  padding: 0 16px;
+  font-size: 12px;
+  border-radius: 999px;
+}
+
+/* 3D WebGL Cabinet Canvas Container (ThreeWardrobe.jsx) */
+.threeWardrobeWrapper {
+  width: 100%;
+  height: 280px;
+  min-height: 280px;
+  position: relative;
+  margin: 14px 0;
+  border-radius: 18px;
+  overflow: hidden;
+  background: radial-gradient(circle at center, rgba(248, 245, 241, 0.85) 0%, rgba(235, 228, 218, 0.55) 100%);
+  border: 1px solid rgba(0, 0, 0, 0.04);
+}
+
+/* Cabinet Footer Stats ("Total Garments: 48 Items", "Capsule Score: 92/100") */
+.cabinetFooter {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 12px;
+  border-top: 1px solid rgba(0, 0, 0, 0.05);
+  font-size: 12px;
+  color: var(--text-light, #6b6b6b);
+}
+
+.cabinetFooter strong {
+  color: var(--text, #171717);
+  font-weight: 700;
+}
+
+/* --------------------------------------------------------------------------
+   5. OUTFIT MIX & MATCH BUILDER CARD
+   Holds active item chips, "Auto Mix", and "Generate Look" action buttons.
+   -------------------------------------------------------------------------- */
+.outfitBuilderCard h3 {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text, #171717);
+  margin-bottom: 2px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.builderSubText {
+  font-size: 11px;
+  color: var(--text-light, #6b6b6b);
+  margin-bottom: 14px;
+}
+
+/* Active Selected Item Chips Row */
+.selectedItemsRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 16px;
+  min-height: 38px;
+  align-items: center;
+}
+
+/* Selected Garment Chip Pill */
+.selectedChip {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px;
+  border-radius: 20px;
+  background: #ffffff;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  font-size: 12px;
+  color: var(--text, #171717);
+  font-weight: 500;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.03);
+}
+
+.chipDot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  border: 1px solid rgba(0, 0, 0, 0.1);
+}
+
+/* Builder Action Buttons ("Auto Mix", "Generate Look") */
+.builderActions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  padding-top: 12px;
+  border-top: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+.builderActions .primaryBtn,
+.builderActions .secondaryBtn {
+  height: 40px;
+  padding: 0 18px;
+  font-size: 12px;
+  border-radius: 999px;
+}
+
+/* --------------------------------------------------------------------------
+   6. CATEGORY FILTER ROW (RIGHT SIDE TOP)
+   Category buttons ("All", "Outerwear", "Tops", "Bottoms", "Shoes", "Accessories").
+   -------------------------------------------------------------------------- */
+.categoryFilterRow {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding-bottom: 4px;
+  width: 100%;
+}
+
+.catFilterBtn {
+  padding: 8px 16px;
+  border-radius: 20px;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  background: #ffffff;
+  color: var(--text-light, #6b6b6b);
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: var(--transition, 0.35s ease);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.02);
+}
+
+.catFilterBtn:hover {
+  border-color: var(--gold, #b99563);
+  color: var(--text, #171717);
+}
+
+.catFilterBtn.active {
+  background: #171717;
+  color: var(--gold-light, #d8bf95);
+  border-color: #171717;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+/* --------------------------------------------------------------------------
+   7. GARMENTS INVENTORY GRID & CARDS
+   Grid of individual garment cards (Blazer, Silk Trousers, Turtleneck, etc.).
+   -------------------------------------------------------------------------- */
+.garmentsGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+  gap: 16px;
+  width: 100%;
+}
+
+/* Individual Garment Item Card */
+.garmentCard {
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  box-sizing: border-box;
+  padding: 16px 18px !important;
+  border-radius: 20px !important;
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease !important;
+}
+
+.garmentCard:hover {
+  transform: translateY(-4px) !important;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.08) !important;
+}
+
+.garmentCard.selected {
+  border-color: var(--gold, #b99563) !important;
+  box-shadow: 0 8px 22px rgba(185, 149, 99, 0.18) !important;
+  background: #fcfaf7 !important;
+}
+
+/* Card Top Row: Color Circle & Category Name */
+.garmentHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.garmentColor {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  border: 1px solid rgba(0, 0, 0, 0.1);
+}
+
+.garmentCategory {
+  font-size: 11px;
+  color: var(--text-light, #6b6b6b);
+  font-weight: 500;
+}
+
+/* Garment Name (e.g. "Tailored Ivory Blazer") */
+.garmentCard h4 {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text, #171717);
+  line-height: 1.3;
+}
+
+/* Garment Metadata (Season & Wear Count) */
+.garmentMeta {
+  display: flex;
+  justify-content: space-between;
+  font-size: 11px;
+  color: var(--text-light, #6b6b6b);
+}
+
+/* Select Indicator ("In Active Look" or "+ Select") */
+.selectIndicator {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--gold-dark, #8b6d46);
+  padding-top: 8px;
+  border-top: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+/* --------------------------------------------------------------------------
+   8. RESPONSIVE BREAKPOINTS
+   -------------------------------------------------------------------------- */
+@media (max-width: 1024px) {
+  .wardrobeGrid {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+}
+
+@media (max-width: 640px) {
+  .garmentsGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .builderActions {
+    flex-direction: column;
+  }
+
+  .builderActions button {
+    width: 100%;
+  }
+}

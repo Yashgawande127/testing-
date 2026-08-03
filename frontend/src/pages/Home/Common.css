@@ -1,0 +1,262 @@
+/* ==========================================================================
+   COMMON STYLES & DESIGN TOKENS (Common.css)
+   Shared global variables, resets, base typography, buttons, and animations.
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. GLOBAL DESIGN TOKENS & CSS VARIABLES (:root)
+   Controls app-wide colors, glass surfaces, gold accents, shadows, and radii.
+   -------------------------------------------------------------------------- */
+:root {
+  /* Surface & Background Colors */
+  --bg: #f8f5f1;                       /* Main warm background color */
+  --surface: rgba(255, 255, 255, 0.72); /* Translucent glass surface */
+  --surface-solid: #ffffff;            /* Solid white background */
+
+  /* Text & Typography Colors */
+  --text: #171717;                     /* Dark primary heading & body text */
+  --text-light: #6b6b6b;               /* Muted subtitle & caption text */
+
+  /* Luxury Gold Accent Colors */
+  --gold: #b99563;                     /* Primary gold accent color */
+  --gold-light: #d8bf95;               /* Light gold highlight color */
+  --gold-dark: #8b6d46;                /* Dark gold border/text color */
+
+  /* Borders & Glass Dividers */
+  --border: rgba(255, 255, 255, 0.72);  /* Subtle glass border color */
+
+  /* Elevation Shadows */
+  --shadow-sm: 0 10px 25px rgba(0, 0, 0, 0.05);  /* Subtle soft shadow */
+  --shadow-md: 0 20px 50px rgba(0, 0, 0, 0.08);  /* Medium card shadow */
+  --shadow-lg: 0 35px 80px rgba(0, 0, 0, 0.12);  /* Prominent elevated shadow */
+
+  /* Border Radii */
+  --radius-sm: 18px;                   /* Small card corner radius */
+  --radius-md: 24px;                   /* Medium card corner radius */
+  --radius-lg: 34px;                   /* Large showcase section radius */
+
+  /* Smooth Transitions */
+  --transition: 0.35s ease;            /* Standard smooth transition easing */
+}
+
+/* --------------------------------------------------------------------------
+   2. GLOBAL BASE RESET
+   Normalizes margins, paddings, typography, and box-sizing across browsers.
+   -------------------------------------------------------------------------- */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;             /* Smooth scrolling across page anchors */
+}
+
+body {
+  font-family: "Inter", "Poppins", sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  overflow-x: hidden;                  /* Prevents horizontal scrollbars */
+  -webkit-font-smoothing: antialiased;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+  border: none;
+  outline: none;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+ul {
+  list-style: none;
+}
+
+/* --------------------------------------------------------------------------
+   3. SHARED BUTTONS & INTERACTION UI ELEMENTS
+   Controls primary pill buttons, secondary glass buttons, and arrow icons.
+   -------------------------------------------------------------------------- */
+
+/* Primary Action Pill Button (e.g. "Virtual Try On", "Add to Cart") */
+.primaryBtn {
+  height: 58px;
+  padding: 0 32px;
+  border-radius: 999px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  font-size: 16px;
+  font-weight: 500;
+  background: #171717;
+  color: #ffffff;
+  box-shadow: 0 16px 35px rgba(0, 0, 0, 0.18);
+  transition: var(--transition);
+}
+
+.primaryBtn:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 22px 45px rgba(0, 0, 0, 0.22);
+}
+
+/* Secondary Action Pill Button (e.g. "Get Your Style", "Reset View") */
+.secondaryBtn {
+  height: 58px;
+  padding: 0 32px;
+  border-radius: 999px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  font-size: 16px;
+  font-weight: 500;
+  background: rgba(255, 255, 255, 0.8);
+  color: var(--text);
+  border: 1px solid rgba(0, 0, 0, 0.05);
+  backdrop-filter: blur(18px);
+  box-shadow: var(--shadow-sm);
+  transition: var(--transition);
+}
+
+.secondaryBtn:hover {
+  transform: translateY(-4px);
+  background: #ffffff;
+  box-shadow: var(--shadow-md);
+}
+
+/* Header Section View Button (e.g. "View All" in Feature Cards section) */
+.viewBtn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 22px;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  border-radius: 30px;
+  background: rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(14px);
+  color: var(--text);
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.viewBtn:hover {
+  background: #ffffff;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.06);
+}
+
+/* Circular Arrow Icon Button inside Feature Cards */
+.cardArrowBtn {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  color: #ffffff;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.cardArrowBtn:hover {
+  background: var(--gold);
+  border-color: var(--gold);
+  transform: scale(1.1);
+}
+
+/* Circular Quiz Action Button inside Discover Dark Card */
+.quizArrowBtn {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.15);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: #ffffff;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.quizArrowBtn:hover {
+  background: var(--gold);
+  border-color: var(--gold);
+  transform: translateX(3px);
+}
+
+/* --------------------------------------------------------------------------
+   4. SHARED ANIMATIONS & MOTION UTILITIES
+   Controls floating card keyframe animations and fadeUp entrances.
+   -------------------------------------------------------------------------- */
+
+/* Standard 5-second vertical floating animation class */
+.floating {
+  animation: float 5s ease-in-out infinite;
+}
+
+/* Slow 8-second vertical floating animation class */
+.floatingSlow {
+  animation: floatSlow 8s ease-in-out infinite;
+}
+
+/* Fast 3.5-second vertical floating animation class */
+.floatingFast {
+  animation: floatFast 3.5s ease-in-out infinite;
+}
+
+/* Keyframes for standard float motion */
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+/* Keyframes for slow float motion */
+@keyframes floatSlow {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-16px);
+  }
+}
+
+/* Keyframes for fast float motion */
+@keyframes floatFast {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+/* Keyframes for smooth fade-up entry animation */
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

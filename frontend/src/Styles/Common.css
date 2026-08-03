@@ -1,0 +1,299 @@
+/* ==========================================================
+   COMMON UI COMPONENTS
+   Shared throughout the application
+========================================================== */
+
+
+/* ==========================
+   PAGE CONTAINER
+========================== */
+
+.pageContainer {
+  width: 100%;
+  max-width: 1440px;
+  min-height: 100vh;
+  margin: 0 auto;
+  padding: 108px 70px 80px;
+  position: relative;
+  box-sizing: border-box;
+}
+
+.pageContainer *,
+.pageContainer *::before,
+.pageContainer *::after {
+  box-sizing: border-box;
+}
+
+
+/* ==========================
+   PAGE HEADER
+========================== */
+
+.pageHeader {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  margin-bottom: 46px;
+}
+
+.pageHeader h1 {
+  margin: 0 0 12px;
+  color: #1e1b18;
+  font-size: clamp(30px, 3vw, 40px);
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.pageHeader p {
+  max-width: 720px;
+  margin: 0 auto;
+  color: #6e675e;
+  font-size: 16px;
+  line-height: 1.65;
+}
+
+
+/* ==========================
+   PAGE GLOW
+========================== */
+
+.pageBackgroundGlow {
+  position: absolute;
+  top: 40px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 700px;
+  height: 400px;
+
+  background: radial-gradient(
+    circle,
+    rgba(212,175,55,.08) 0%,
+    rgba(212,175,55,.025) 45%,
+    transparent 75%
+  );
+
+  pointer-events: none;
+  z-index: 0;
+}
+
+
+/* ==========================
+   BADGE
+========================== */
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+
+  padding: 7px 16px;
+  margin-bottom: 18px;
+
+  border-radius: 22px;
+
+  background: rgba(223,197,154,.12);
+
+  border: 1px solid rgba(223,197,154,.3);
+
+  color: #C5A46D;
+
+  font-size: 13px;
+  font-weight: 600;
+
+  letter-spacing: .4px;
+}
+
+
+/* ==========================
+   GLASS CARD
+========================== */
+
+.glassCard {
+
+  position: relative;
+
+  width: 100%;
+
+  background: rgba(255,255,255,.74);
+
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+
+  border: 1px solid rgba(255,255,255,.75);
+
+  border-radius: 24px;
+
+  padding: 24px;
+
+  box-shadow:
+      0 12px 35px rgba(0,0,0,.05),
+      inset 0 1px 0 rgba(255,255,255,.85);
+
+}
+
+
+/* ==========================
+   PRIMARY BUTTON
+========================== */
+
+.primaryBtn {
+
+  height: 52px;
+
+  padding: 0 28px;
+
+  border: none;
+
+  border-radius: 50px;
+
+  background: #1E1B18;
+
+  color: #F7F2EA;
+
+  font-size: 14px;
+
+  font-weight: 600;
+
+  cursor: pointer;
+
+  display: inline-flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+  gap: 8px;
+
+  transition: .25s;
+
+}
+
+.primaryBtn:hover {
+
+  transform: translateY(-2px);
+
+  background: #2f2b28;
+
+}
+
+.primaryBtn.small {
+
+  height: 40px;
+
+  padding: 0 18px;
+
+  font-size: 13px;
+
+}
+
+
+/* ==========================
+   SECONDARY BUTTON
+========================== */
+
+.secondaryBtn {
+
+  height: 52px;
+
+  padding: 0 28px;
+
+  border-radius: 50px;
+
+  border: 1px solid rgba(0,0,0,.08);
+
+  background: rgba(255,255,255,.65);
+
+  backdrop-filter: blur(12px);
+
+  color: #1e1b18;
+
+  font-size: 14px;
+
+  font-weight: 500;
+
+  display: inline-flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+  gap: 8px;
+
+  cursor: pointer;
+
+  transition: .25s;
+
+}
+
+.secondaryBtn:hover {
+
+  background: white;
+
+  transform: translateY(-2px);
+
+}
+
+
+/* ==========================
+   SCROLLBAR
+========================== */
+
+::-webkit-scrollbar {
+
+  width: 8px;
+
+}
+
+::-webkit-scrollbar-track {
+
+  background: transparent;
+
+}
+
+::-webkit-scrollbar-thumb {
+
+  background: rgba(197,164,109,.45);
+
+  border-radius: 50px;
+
+}
+
+::-webkit-scrollbar-thumb:hover {
+
+  background: rgba(197,164,109,.7);
+
+}
+
+
+/* ==========================
+   RESPONSIVE
+========================== */
+
+@media (max-width:900px){
+
+.pageContainer{
+
+padding:100px 20px 60px;
+
+}
+
+.pageHeader{
+
+margin-bottom:34px;
+
+}
+
+.glassCard{
+
+padding:20px;
+
+}
+
+.pageBackgroundGlow{
+
+width:100%;
+height:320px;
+
+}
+
+}

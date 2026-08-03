@@ -1,0 +1,307 @@
+/* ==========================================================================
+   OUTFITS PAGE STYLES (OutfitsPage.css)
+   Controls Curated Lookbook 3D Showcase Banner and Moodboard Card Grid.
+   Stable animation positioning prevents post-motion jump or alignment shift.
+   ========================================================================== */
+
+@import "../Home/Common.css";
+
+/* --------------------------------------------------------------------------
+   1. MAIN PAGE CONTAINER & NAVBAR CLEARANCE
+   Controls page padding, max-width, and top clearance below fixed Navbar.
+   -------------------------------------------------------------------------- */
+.outfitsPage {
+  width: min(1440px, 94%);
+  margin: 0 auto;
+  padding: 105px 0 50px;
+  position: relative;
+  z-index: 1;
+  box-sizing: border-box;
+}
+
+/* Page Header Title, Badge & Description */
+.outfitsPage .pageHeader {
+  text-align: center;
+  margin-bottom: 24px;
+  position: relative;
+  z-index: 2;
+}
+
+.outfitsPage .pageHeader .badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 15px;
+  margin-bottom: 8px;
+  border-radius: 20px;
+  background: rgba(185, 149, 99, 0.12);
+  border: 1px solid rgba(185, 149, 99, 0.28);
+  color: #8b6d46;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.outfitsPage .pageHeader h1 {
+  font-size: clamp(24px, 2.4vw, 34px);
+  font-weight: 700;
+  color: var(--text, #171717);
+  margin-bottom: 6px;
+  line-height: 1.2;
+}
+
+.outfitsPage .pageHeader p {
+  max-width: 640px;
+  margin: 0 auto;
+  color: var(--text-light, #6b6b6b);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+/* --------------------------------------------------------------------------
+   2. OUTFITS LAYOUT & MOTION WRAPPER (STABLE AFTER-ANIMATION POSITION)
+   Main vertical flex column holding 3D Banner Card & Curated Grid.
+   -------------------------------------------------------------------------- */
+.outfitsLayout {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+/* Glassmorphic Base Override for Outfits Page Cards */
+.outfitsPage .glassCard {
+  position: relative !important;
+  top: auto !important;
+  left: auto !important;
+  right: auto !important;
+  bottom: auto !important;
+  width: 100% !important;
+  height: auto !important;
+  min-height: auto !important;
+  max-height: none !important;
+  display: flex !important;
+  flex-direction: column !important;
+  padding: 24px 28px !important;
+  border-radius: 26px !important;
+  background: rgba(255, 255, 255, 0.86) !important;
+  border: 1px solid rgba(255, 255, 255, 0.95) !important;
+  backdrop-filter: blur(24px) !important;
+  -webkit-backdrop-filter: blur(24px) !important;
+  box-shadow: 0 14px 35px rgba(0, 0, 0, 0.05) !important;
+  box-sizing: border-box !important;
+  overflow: hidden !important;
+  transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+}
+
+/* --------------------------------------------------------------------------
+   3. TOP FEATURED STYLE SCULPTURE 3D BANNER CARD
+   Splits card into 3D WebGL showcase model (left) & style details/CTAs (right).
+   -------------------------------------------------------------------------- */
+.outfitBannerCard {
+  display: grid !important;
+  grid-template-columns: 380px 1fr;
+  gap: 32px;
+  align-items: center;
+  width: 100%;
+  min-height: 360px;
+}
+
+/* 3D Model Display Container (ThreeCurated.jsx) */
+.bannerThreeSide {
+  height: 320px;
+  width: 100%;
+  position: relative;
+  border-radius: 20px;
+  overflow: hidden;
+  background: radial-gradient(circle at center, rgba(248, 245, 241, 0.85) 0%, rgba(235, 228, 218, 0.55) 100%);
+  border: 1px solid rgba(0, 0, 0, 0.04);
+}
+
+/* Banner Text Column: Title, description, tags & action buttons */
+.bannerTextSide {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  justify-content: center;
+}
+
+/* "Featured Style Sculpture" Pill Tag */
+.featuredTag {
+  display: inline-block;
+  padding: 5px 14px;
+  border-radius: 12px;
+  background: rgba(185, 149, 99, 0.14);
+  color: var(--gold-dark, #8b6d46);
+  font-size: 12px;
+  font-weight: 600;
+  width: fit-content;
+}
+
+/* Featured Outfit Title (e.g. "Sculptural Neutral Elegance") */
+.bannerTextSide h2 {
+  font-size: clamp(22px, 2.2vw, 30px);
+  font-weight: 700;
+  color: var(--text, #171717);
+  line-height: 1.25;
+}
+
+/* Featured Outfit Description Paragraph */
+.bannerTextSide p {
+  font-size: 14px;
+  color: var(--text-light, #6b6b6b);
+  line-height: 1.6;
+}
+
+/* Banner Style Tags Container (e.g. "Minimalist", "Workwear") */
+.bannerTags {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+/* Individual Style Tag Pill */
+.bannerTags .tag {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 14px;
+  background: #ffffff;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  font-size: 11px;
+  color: var(--text, #171717);
+  font-weight: 500;
+}
+
+/* Banner CTA Buttons ("Shop The Look", "Save Moodboard") */
+.bannerActions {
+  display: flex;
+  gap: 12px;
+  margin-top: 6px;
+  align-items: center;
+}
+
+.bannerActions .primaryBtn,
+.bannerActions .secondaryBtn {
+  height: 44px;
+  padding: 0 22px;
+  font-size: 13px;
+  border-radius: 999px;
+}
+
+/* --------------------------------------------------------------------------
+   4. CURATED OUTFIT MOODBOARDS GRID
+   Grid holding individual outfit composition cards.
+   -------------------------------------------------------------------------- */
+.outfitsGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 24px;
+  width: 100%;
+}
+
+/* Individual Outfit Moodboard Card */
+.outfitCard {
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: space-between !important;
+  gap: 16px !important;
+  padding: 22px 24px !important;
+  cursor: pointer;
+  box-sizing: border-box;
+}
+
+/* Active Selected Moodboard Card State */
+.outfitCard.active {
+  border-color: var(--gold, #b99563) !important;
+  box-shadow: 0 8px 24px rgba(185, 149, 99, 0.18) !important;
+  background: #fcfaf7 !important;
+}
+
+/* Card Top Row: Title & Author */
+.outfitCardTop h3 {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--text, #171717);
+  margin-bottom: 3px;
+}
+
+/* Author/Capsule Name (e.g. "AI Styler Studio") */
+.author {
+  font-size: 12px;
+  color: var(--text-light, #6b6b6b);
+  display: block;
+}
+
+/* Card Description Paragraph */
+.outfitCard p {
+  font-size: 13px;
+  color: var(--text-light, #6b6b6b);
+  line-height: 1.55;
+  flex: 1;
+}
+
+/* Card Footer Row: Likes count & Share button */
+.outfitCardFooter {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-top: 1px solid rgba(0, 0, 0, 0.05);
+  padding-top: 12px;
+}
+
+/* Likes Counter ("1420 Likes") */
+.likes {
+  font-size: 12px;
+  color: var(--text, #171717);
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+/* Share Icon Button */
+.shareBtn {
+  background: none;
+  border: none;
+  color: var(--text-light, #6b6b6b);
+  font-size: 16px;
+  cursor: pointer;
+  transition: color 0.2s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.shareBtn:hover {
+  color: var(--gold-dark, #8b6d46);
+}
+
+/* --------------------------------------------------------------------------
+   5. RESPONSIVE BREAKPOINTS
+   -------------------------------------------------------------------------- */
+@media (max-width: 900px) {
+  .outfitBannerCard {
+    grid-template-columns: 1fr !important;
+  }
+
+  .bannerThreeSide {
+    height: 260px;
+  }
+}
+
+@media (max-width: 640px) {
+  .outfitsGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .bannerActions {
+    flex-direction: column;
+    width: 100%;
+  }
+
+  .bannerActions button {
+    width: 100%;
+  }
+}
