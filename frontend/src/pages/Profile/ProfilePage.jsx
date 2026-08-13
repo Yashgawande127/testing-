@@ -99,8 +99,9 @@ export default function ProfilePage() {
   // Logout Handler
   const handleLogout = () => {
     setIsLogoutOpen(false);
+    localStorage.removeItem("isAuthenticated");
     localStorage.removeItem("userStyleProfile");
-    navigate("/auth");
+    navigate("/");
   };
 
   // Options Data for Preferences Modal

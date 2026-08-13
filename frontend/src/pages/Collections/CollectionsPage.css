@@ -1,28 +1,30 @@
-/* ==========================================================================
-   COLLECTIONS PAGE STYLES (CollectionsPage.css)
-   Controls Runway Capsule Releases Grid and 3D Crystal Gem Atelier Card.
-   Stable animation positioning prevents post-motion jump or alignment shift.
-   ========================================================================== */
-
 @import "../Home/Common.css";
 
-/* --------------------------------------------------------------------------
-   1. MAIN PAGE CONTAINER & NAVBAR CLEARANCE
-   Controls page padding, max-width, and top clearance below fixed Navbar.
-   -------------------------------------------------------------------------- */
+
+/* =========================================================
+   PAGE
+========================================================= */
+
 .collectionsPage {
   width: min(1440px, 94%);
   margin: 0 auto;
-  padding: 105px 0 50px;
+  padding: 112px 0 70px;
+
   position: relative;
   z-index: 1;
+
   box-sizing: border-box;
 }
 
-/* Page Header Title, Badge & Subtitle */
+
+/* =========================================================
+   HEADER
+========================================================= */
+
 .collectionsPage .pageHeader {
   text-align: center;
-  margin-bottom: 28px;
+  margin-bottom: 22px;
+
   position: relative;
   z-index: 2;
 }
@@ -30,219 +32,2359 @@
 .collectionsPage .pageHeader .badge {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  padding: 5px 15px;
-  margin-bottom: 8px;
-  border-radius: 20px;
-  background: rgba(185, 149, 99, 0.12);
-  border: 1px solid rgba(185, 149, 99, 0.28);
+  justify-content: center;
+
+  gap: 7px;
+
+  padding: 6px 16px;
+  margin-bottom: 9px;
+
+  border-radius: 999px;
+
+  background:
+    rgba(185, 149, 99, 0.11);
+
+  border:
+    1px solid rgba(185, 149, 99, 0.25);
+
   color: #8b6d46;
-  font-size: 12px;
-  font-weight: 600;
+
+  font-size: 11px;
+  font-weight: 700;
 }
 
 .collectionsPage .pageHeader h1 {
-  font-size: clamp(24px, 2.4vw, 34px);
-  font-weight: 700;
-  color: var(--text, #171717);
-  margin-bottom: 6px;
-  line-height: 1.2;
+  margin: 0 0 7px;
+
+  font-family: "Cormorant Garamond", serif;
+
+  font-size:
+    clamp(34px, 3.7vw, 52px);
+
+  font-weight: 600;
+  line-height: 1.05;
+
+  color:
+    var(--text, #171717);
 }
 
 .collectionsPage .pageHeader p {
-  max-width: 640px;
+  max-width: 720px;
   margin: 0 auto;
-  color: var(--text-light, #6b6b6b);
-  font-size: 14px;
-  line-height: 1.5;
+
+  font-size: 13px;
+  line-height: 1.55;
+
+  color:
+    var(--text-light, #6b6b6b);
 }
 
-/* --------------------------------------------------------------------------
-   2. COLLECTIONS LAYOUT & MOTION WRAPPER (STABLE AFTER-ANIMATION POSITION)
-   Main vertical flex column holding 3-column Capsule Grid & 3D Atelier Showcase.
-   -------------------------------------------------------------------------- */
-.collectionsLayout {
-  display: flex;
-  flex-direction: column;
-  gap: 32px;
-  position: relative;
-  z-index: 2;
-  width: 100%;
-  box-sizing: border-box;
-}
 
-/* Glassmorphic Base Override for Collections Page Cards */
+/* =========================================================
+   GLASS BASE
+========================================================= */
+
 .collectionsPage .glassCard {
   position: relative !important;
+
   top: auto !important;
   left: auto !important;
   right: auto !important;
   bottom: auto !important;
+
   width: 100% !important;
   height: auto !important;
-  min-height: auto !important;
-  max-height: none !important;
-  display: flex !important;
-  flex-direction: column !important;
-  padding: 24px 26px !important;
-  border-radius: 24px !important;
-  background: rgba(255, 255, 255, 0.86) !important;
-  border: 1px solid rgba(255, 255, 255, 0.95) !important;
-  backdrop-filter: blur(24px) !important;
-  -webkit-backdrop-filter: blur(24px) !important;
-  box-shadow: 0 14px 35px rgba(0, 0, 0, 0.05) !important;
+
   box-sizing: border-box !important;
-  overflow: hidden !important;
-  transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+
+  background:
+    linear-gradient(
+      135deg,
+      rgba(255, 255, 255, 0.9),
+      rgba(255, 255, 255, 0.72)
+    ) !important;
+
+  border:
+    1px solid
+    rgba(255, 255, 255, 0.94) !important;
+
+  backdrop-filter:
+    blur(26px)
+    saturate(160%) !important;
+
+  -webkit-backdrop-filter:
+    blur(26px)
+    saturate(160%) !important;
+
+  box-shadow:
+    0 18px 44px rgba(54, 40, 26, 0.055),
+    inset 0 1px 0 rgba(255, 255, 255, 0.92) !important;
+
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease,
+    border-color 0.3s ease;
 }
 
-/* --------------------------------------------------------------------------
-   3. RUNWAY CAPSULE COLLECTIONS GRID
-   Grid holding individual capsule collection cards (Autumn/Winter, Minimalist, Resort).
-   -------------------------------------------------------------------------- */
+
+/* =========================================================
+   FILTER BAR
+========================================================= */
+
+.collectionFilterBar {
+  width: 100% !important;
+
+  margin-bottom: 28px;
+
+  padding: 8px 10px !important;
+
+  display: flex !important;
+  flex-direction: row !important;
+
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 12px;
+
+  border-radius: 24px !important;
+
+  overflow: visible !important;
+}
+
+.filterTabs {
+  min-width: 0;
+
+  display: flex;
+  align-items: center;
+
+  gap: 4px;
+
+  overflow-x: auto;
+
+  scrollbar-width: none;
+}
+
+.filterTabs::-webkit-scrollbar {
+  display: none;
+}
+
+.collectionFilterBtn {
+  position: relative;
+
+  min-height: 38px;
+
+  padding: 0 14px;
+
+  flex-shrink: 0;
+
+  border: none;
+
+  border-radius: 999px;
+
+  background: transparent;
+
+  color: #665f59;
+
+  font-size: 10.5px;
+  font-weight: 600;
+
+  cursor: pointer;
+
+  z-index: 1;
+
+  transition:
+    color 0.25s ease;
+}
+
+.collectionFilterBtn.active {
+  color: #ffffff;
+}
+
+.filterActiveBg {
+  position: absolute;
+
+  inset: 0;
+
+  z-index: -1;
+
+  border-radius: 999px;
+
+  background:
+    linear-gradient(
+      135deg,
+      #c6a46d,
+      #a88d65
+    );
+
+  box-shadow:
+    0 6px 15px
+    rgba(185, 149, 99, 0.24);
+}
+
+.createCollectionBtn {
+  min-height: 40px;
+
+  padding: 0 16px;
+
+  flex-shrink: 0;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: 7px;
+
+  border: none;
+
+  border-radius: 999px;
+
+  background: #171717;
+
+  color: #d8bf95;
+
+  font-size: 10.5px;
+  font-weight: 700;
+
+  cursor: pointer;
+
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.createCollectionBtn:hover {
+  transform: translateY(-2px);
+
+  box-shadow:
+    0 8px 18px rgba(0, 0, 0, 0.15);
+}
+
+
+/* =========================================================
+   MAIN LAYOUT
+========================================================= */
+
+.collectionsLayout {
+  display: flex;
+  flex-direction: column;
+
+  gap: 34px;
+
+  width: 100%;
+
+  position: relative;
+  z-index: 2;
+}
+
+
+/* =========================================================
+   STYLE ARCHIVE HERO
+========================================================= */
+
+.styleArchiveHero {
+  min-height: 390px !important;
+
+  padding: 30px 34px !important;
+
+  display: grid !important;
+
+  grid-template-columns:
+    minmax(0, 1fr)
+    minmax(390px, 0.9fr);
+
+  gap: 36px;
+
+  align-items: center;
+
+  overflow: hidden !important;
+
+  border-radius: 30px !important;
+
+  background:
+    radial-gradient(
+      circle at 82% 48%,
+      rgba(222, 189, 148, 0.24),
+      transparent 38%
+    ),
+    linear-gradient(
+      135deg,
+      rgba(255, 255, 255, 0.94),
+      rgba(248, 244, 238, 0.78)
+    ) !important;
+}
+
+
+/* =========================================================
+   ARCHIVE LEFT
+========================================================= */
+
+.archiveHeroContent {
+  display: flex;
+  flex-direction: column;
+
+  align-items: flex-start;
+
+  gap: 12px;
+}
+
+.archiveEyebrow,
+.sectionEyebrow {
+  display: block;
+
+  font-size: 8.5px;
+  font-weight: 800;
+
+  text-transform: uppercase;
+
+  letter-spacing: 1px;
+
+  color: #a48b6d;
+}
+
+.archiveHeroContent h2 {
+  margin: 0;
+
+  font-family:
+    "Cormorant Garamond",
+    serif;
+
+  font-size:
+    clamp(32px, 3.4vw, 48px);
+
+  font-weight: 600;
+
+  line-height: 1.02;
+
+  color: #211d19;
+}
+
+.archiveHeroContent > p {
+  max-width: 560px;
+
+  margin: 0;
+
+  font-size: 12.5px;
+  line-height: 1.6;
+
+  color: #756e67;
+}
+
+
+/* =========================================================
+   ARCHIVE STATS
+========================================================= */
+
+.archiveStats {
+  display: flex;
+
+  gap: 9px;
+
+  flex-wrap: wrap;
+
+  margin-top: 3px;
+}
+
+.archiveStat {
+  min-width: 100px;
+
+  padding: 11px 14px;
+
+  border-radius: 16px;
+
+  background:
+    rgba(255, 255, 255, 0.66);
+
+  border:
+    1px solid
+    rgba(255, 255, 255, 0.85);
+
+  box-shadow:
+    0 7px 16px
+    rgba(67, 49, 31, 0.04);
+}
+
+.archiveStat strong {
+  display: block;
+
+  font-size: 17px;
+
+  color: #2b2621;
+}
+
+.archiveStat span {
+  display: block;
+
+  margin-top: 2px;
+
+  font-size: 8.5px;
+
+  text-transform: uppercase;
+
+  letter-spacing: 0.5px;
+
+  color: #918880;
+}
+
+
+/* =========================================================
+   SIGNATURE STYLE
+========================================================= */
+
+.signatureStyleBox {
+  min-width: 270px;
+
+  padding: 12px 15px;
+
+  border-radius: 16px;
+
+  background:
+    rgba(255, 255, 255, 0.55);
+
+  border:
+    1px solid
+    rgba(255, 255, 255, 0.8);
+}
+
+.signatureStyleBox span {
+  display: block;
+
+  font-size: 8.5px;
+
+  color: #948a82;
+}
+
+.signatureStyleBox strong {
+  display: block;
+
+  margin-top: 2px;
+
+  font-size: 13px;
+
+  color: #2b2520;
+}
+
+.signatureStyleBox small {
+  display: block;
+
+  margin-top: 3px;
+
+  font-size: 9px;
+
+  color: #8b8179;
+}
+
+.archiveExploreBtn {
+  min-height: 41px;
+
+  padding: 0 17px;
+
+  display: flex;
+  align-items: center;
+
+  gap: 7px;
+
+  border: none;
+
+  border-radius: 999px;
+
+  background:
+    linear-gradient(
+      135deg,
+      #c6a46d,
+      #a88d65
+    );
+
+  color: #ffffff;
+
+  font-size: 10.5px;
+  font-weight: 700;
+
+  cursor: pointer;
+
+  box-shadow:
+    0 8px 18px
+    rgba(185, 149, 99, 0.2);
+
+  transition:
+    transform 0.25s ease;
+}
+
+.archiveExploreBtn:hover {
+  transform: translateY(-2px);
+}
+
+
+/* =========================================================
+   ARCHIVE VISUAL
+========================================================= */
+
+.archiveVisual {
+  position: relative;
+
+  height: 330px;
+
+  border-radius: 24px;
+
+  overflow: hidden;
+
+  background:
+    radial-gradient(
+      circle at center,
+      rgba(238, 221, 201, 0.68),
+      rgba(249, 247, 243, 0.86) 65%
+    );
+
+  border:
+    1px solid
+    rgba(255, 255, 255, 0.86);
+}
+
+.archiveGlow {
+  position: absolute;
+
+  width: 240px;
+  height: 240px;
+
+  left: 50%;
+  top: 50%;
+
+  transform: translate(-50%, -50%);
+
+  border-radius: 50%;
+
+  background:
+    radial-gradient(
+      circle,
+      rgba(199, 157, 107, 0.22),
+      transparent 70%
+    );
+
+  filter: blur(12px);
+}
+
+.archiveOrbit {
+  position: absolute;
+
+  left: 50%;
+  top: 50%;
+
+  border-radius: 50%;
+
+  border:
+    1px solid
+    rgba(185, 149, 99, 0.14);
+
+  pointer-events: none;
+}
+
+.archiveOrbit.orbitA {
+  width: 280px;
+  height: 280px;
+
+  transform:
+    translate(-50%, -50%);
+}
+
+.archiveOrbit.orbitB {
+  width: 400px;
+  height: 200px;
+
+  border-style: dashed;
+
+  transform:
+    translate(-50%, -50%)
+    rotate(-10deg);
+}
+
+
+/* =========================================================
+   FLOATING ARCHIVE PHOTOS
+========================================================= */
+
+.archivePhoto {
+  position: absolute;
+
+  overflow: hidden;
+
+  border-radius: 18px;
+
+  background: #ffffff;
+
+  border:
+    5px solid
+    rgba(255, 255, 255, 0.86);
+
+  box-shadow:
+    0 18px 38px
+    rgba(64, 46, 29, 0.14);
+
+  transform-style:
+    preserve-3d;
+
+  perspective: 900px;
+}
+
+.archivePhoto img {
+  width: 100%;
+  height: 100%;
+
+  display: block;
+
+  object-fit: cover;
+}
+
+.archivePhoto span {
+  position: absolute;
+
+  left: 9px;
+  bottom: 8px;
+
+  padding: 4px 7px;
+
+  border-radius: 999px;
+
+  background:
+    rgba(255, 255, 255, 0.86);
+
+  backdrop-filter: blur(8px);
+
+  color: #61564d;
+
+  font-size: 7.5px;
+
+  font-weight: 700;
+}
+
+.archivePhotoOne {
+  width: 145px;
+  height: 210px;
+
+  left: 10%;
+  top: 48px;
+
+  z-index: 2;
+}
+
+.archivePhotoTwo {
+  width: 155px;
+  height: 220px;
+
+  left: 38%;
+  top: 34px;
+
+  z-index: 4;
+}
+
+.archivePhotoThree {
+  width: 120px;
+  height: 170px;
+
+  right: 7%;
+  top: 74px;
+
+  z-index: 3;
+}
+
+.archiveMatchGlass {
+  position: absolute;
+
+  left: 50%;
+  bottom: 17px;
+
+  transform: translateX(-50%);
+
+  z-index: 10;
+
+  min-width: 150px;
+
+  padding: 9px 12px;
+
+  display: flex;
+  align-items: center;
+
+  gap: 8px;
+
+  border-radius: 999px;
+
+  background:
+    rgba(255, 255, 255, 0.86);
+
+  backdrop-filter: blur(15px);
+
+  border:
+    1px solid
+    rgba(255, 255, 255, 0.92);
+
+  box-shadow:
+    0 8px 18px
+    rgba(55, 38, 22, 0.09);
+
+  color: #9a794e;
+}
+
+.archiveMatchGlass small {
+  display: block;
+
+  font-size: 7.5px;
+
+  color: #91847a;
+}
+
+.archiveMatchGlass strong {
+  display: block;
+
+  font-size: 10px;
+
+  color: #30271f;
+}
+
+
+/* =========================================================
+   SECTION HEADERS
+========================================================= */
+
+.collectionSectionHeader {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+
+  gap: 16px;
+
+  margin-bottom: 15px;
+}
+
+.collectionSectionHeader h2,
+.smartCollectionHeader h2,
+.styleEvolutionLeft h2 {
+  margin: 3px 0 3px;
+
+  font-size: 20px;
+
+  color: #231f1b;
+}
+
+.collectionSectionHeader p,
+.smartCollectionHeader p,
+.styleEvolutionLeft p {
+  margin: 0;
+
+  font-size: 10.5px;
+
+  color: #877e76;
+}
+
+.collectionCountBadge {
+  flex-shrink: 0;
+
+  padding: 6px 10px;
+
+  border-radius: 999px;
+
+  background:
+    rgba(185, 149, 99, 0.1);
+
+  color: #8b6d46;
+
+  font-size: 9px;
+
+  font-weight: 700;
+}
+
+
+/* =========================================================
+   COLLECTIONS GRID
+========================================================= */
+
 .collectionsGrid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-  gap: 24px;
+
+  grid-template-columns:
+    repeat(3, minmax(0, 1fr));
+
+  gap: 18px;
+
   width: 100%;
 }
 
-/* Individual Collection Capsule Card */
-.collectionCard {
-  display: flex !important;
-  flex-direction: column !important;
-  justify-content: space-between !important;
-  gap: 16px !important;
-  padding: 24px 26px !important;
+
+/* =========================================================
+   COLLECTION FOLDER CARD
+========================================================= */
+
+.collectionFolderCard {
+  min-width: 0;
+
+  padding: 0 !important;
+
+  overflow: hidden !important;
+
+  border-radius:
+    23px !important;
+
   cursor: pointer;
-  box-sizing: border-box;
 }
 
-.collectionCard:hover {
-  transform: translateY(-6px) !important;
-  box-shadow: 0 16px 38px rgba(0, 0, 0, 0.08) !important;
-  border-color: rgba(185, 149, 99, 0.35) !important;
+.collectionFolderCard:hover {
+  border-color:
+    rgba(185, 149, 99, 0.34) !important;
+
+  box-shadow:
+    0 20px 42px
+    rgba(76, 54, 31, 0.09) !important;
 }
 
-/* Card Top Row: Season Badge & Item Count Badge */
-.cardTop {
+
+/* =========================================================
+   COLLAGE
+========================================================= */
+
+.collectionCollage {
+  position: relative;
+
+  height: 230px;
+
+  display: grid;
+
+  grid-template-columns:
+    1.5fr 0.8fr;
+
+  gap: 4px;
+
+  padding: 4px;
+
+  background: #f7f2eb;
+}
+
+.collectionMainImage,
+.collectionSmallImages,
+.lastCollectionImage {
+  overflow: hidden;
+}
+
+.collectionMainImage {
+  border-radius:
+    18px 4px 4px 18px;
+}
+
+.collectionSmallImages {
+  display: grid;
+
+  grid-template-rows:
+    1fr 1fr;
+
+  gap: 4px;
+}
+
+.collectionSmallImages > img {
+  border-radius:
+    4px 18px 4px 4px;
+}
+
+.lastCollectionImage {
+  position: relative;
+
+  border-radius:
+    4px 4px 18px 4px;
+}
+
+.collectionCollage img {
+  width: 100%;
+  height: 100%;
+
+  display: block;
+
+  object-fit: cover;
+
+  transition:
+    transform 0.45s ease;
+}
+
+.collectionFolderCard:hover
+.collectionCollage img {
+  transform: scale(1.035);
+}
+
+.lastCollectionImage span {
+  position: absolute;
+
+  inset: 0;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background:
+    rgba(23, 21, 19, 0.35);
+
+  color: #ffffff;
+
+  font-size: 14px;
+
+  font-weight: 700;
+}
+
+
+/* =========================================================
+   COLLECTION BADGES
+========================================================= */
+
+.collectionTypeBadge {
+  position: absolute;
+
+  left: 12px;
+  top: 12px;
+
+  padding: 5px 9px;
+
+  border-radius: 999px;
+
+  background:
+    rgba(255, 255, 255, 0.88);
+
+  backdrop-filter: blur(10px);
+
+  color: #7e684f;
+
+  font-size: 7.5px;
+  font-weight: 800;
+
+  text-transform: uppercase;
+
+  letter-spacing: 0.6px;
+}
+
+.collectionHeartBtn {
+  position: absolute;
+
+  right: 12px;
+  top: 12px;
+
+  width: 33px;
+  height: 33px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border: none;
+
+  border-radius: 50%;
+
+  background:
+    rgba(255, 255, 255, 0.9);
+
+  color: #6f675f;
+
+  cursor: pointer;
+
+  backdrop-filter: blur(8px);
+
+  box-shadow:
+    0 4px 12px
+    rgba(0, 0, 0, 0.07);
+}
+
+.collectionHeartBtn.active {
+  color: #b99563;
+}
+
+
+/* =========================================================
+   COLLECTION CONTENT
+========================================================= */
+
+.collectionFolderContent {
+  padding: 14px 15px 15px;
+}
+
+.collectionFolderTop {
   display: flex;
   justify-content: space-between;
-  align-items: center;
+
+  gap: 10px;
 }
 
-/* Season Tag Badge (e.g. "Fall/Winter", "Spring/Summer") */
-.seasonBadge {
-  font-size: 11px;
-  font-weight: 700;
-  color: var(--gold-dark, #8b6d46);
-  padding: 4px 12px;
-  border-radius: 12px;
-  background: rgba(185, 149, 99, 0.12);
-  border: 1px solid rgba(185, 149, 99, 0.25);
-}
+.collectionFolderTop h3 {
+  margin: 0 0 2px;
 
-/* Item Count Badge (e.g. "18 Runway Pieces") */
-.itemsBadge {
-  font-size: 12px;
-  color: var(--text-light, #6b6b6b);
-  font-weight: 500;
-}
-
-/* Collection Title (e.g. "Autumn / Winter 2026 Capsule") */
-.collectionCard h3 {
-  font-size: 20px;
-  font-weight: 700;
-  color: var(--text, #171717);
-  line-height: 1.25;
-}
-
-/* Collection Description Paragraph */
-.collectionCard p {
   font-size: 13px;
-  color: var(--text-light, #6b6b6b);
-  line-height: 1.6;
-  flex: 1;
+  line-height: 1.3;
+
+  color: #28231f;
 }
 
-/* Card Footer Row: "Explore Capsule" Action Button */
-.cardFooter {
-  padding-top: 14px;
-  border-top: 1px solid rgba(0, 0, 0, 0.05);
+.collectionFolderTop span {
+  font-size: 8.5px;
+
+  color: #938980;
 }
 
-/* "Explore Capsule" Button with Arrow Icon */
-.exploreBtn {
-  background: none;
-  border: none;
-  color: var(--text, #171717);
-  font-size: 13px;
-  font-weight: 600;
+.collectionMoreBtn {
+  width: 28px;
+  height: 28px;
+
   display: flex;
   align-items: center;
-  gap: 8px;
+  justify-content: center;
+
+  flex-shrink: 0;
+
+  border: none;
+
+  border-radius: 50%;
+
+  background: #f8f6f2;
+
+  color: #7d756e;
+
   cursor: pointer;
-  transition: gap 0.2s ease, color 0.2s ease;
 }
 
-.exploreBtn:hover {
-  gap: 12px;
-  color: var(--gold-dark, #8b6d46);
+.collectionFolderContent > p {
+  margin: 8px 0 10px;
+
+  font-size: 9.5px;
+  line-height: 1.5;
+
+  color: #817870;
 }
 
-/* --------------------------------------------------------------------------
-   4. ATELIER CRAFTSMANSHIP 3D CRYSTAL SHOWCASE CARD
-   Bottom callout card with description (left) & 3D WebGL Crystal Gem (right).
-   -------------------------------------------------------------------------- */
-.crystalShowcase {
-  display: grid !important;
-  grid-template-columns: 1fr 1.1fr;
-  gap: 28px;
+.collectionTags {
+  display: flex;
+  flex-wrap: wrap;
+
+  gap: 5px;
+}
+
+.collectionTags span {
+  padding: 4px 7px;
+
+  border-radius: 999px;
+
+  background:
+    #faf7f3;
+
+  border:
+    1px solid
+    rgba(0, 0, 0, 0.045);
+
+  font-size: 7.5px;
+
+  color: #81766c;
+}
+
+.collectionFolderFooter {
+  margin-top: 12px;
+
+  padding-top: 11px;
+
+  display: flex;
   align-items: center;
-  min-height: 260px;
-  padding: 24px 28px !important;
+  justify-content: space-between;
+
+  gap: 10px;
+
+  border-top:
+    1px solid
+    rgba(0, 0, 0, 0.05);
 }
 
-/* Left Text Column inside Crystal Showcase */
-.crystalText h3 {
-  font-size: 20px;
+.collectionFolderFooter small {
+  display: block;
+
+  font-size: 7.5px;
+
+  color: #9c938b;
+}
+
+.collectionFolderFooter strong {
+  display: block;
+
+  margin-top: 2px;
+
+  font-size: 8px;
+
+  color: #9a764c;
+}
+
+.exploreCollectionBtn {
+  display: flex;
+  align-items: center;
+
+  gap: 5px;
+
+  border: none;
+
+  background: transparent;
+
+  color: #4d463f;
+
+  font-size: 8.5px;
   font-weight: 700;
-  color: var(--text, #171717);
-  margin-bottom: 8px;
+
+  cursor: pointer;
+
+  transition:
+    gap 0.2s ease,
+    color 0.2s ease;
 }
 
-.crystalText p {
-  font-size: 13px;
-  color: var(--text-light, #6b6b6b);
-  line-height: 1.6;
+.exploreCollectionBtn:hover {
+  gap: 8px;
+
+  color: #8b6d46;
 }
 
-/* 3D WebGL Crystal Gem Display Container (ThreeCrystal.jsx) */
-.crystalThreeWrapper {
-  height: 240px;
-  width: 100%;
+
+/* =========================================================
+   RECENTLY STYLED
+========================================================= */
+
+.recentlyStyledRail {
+  display: grid;
+
+  grid-template-columns:
+    repeat(4, minmax(0, 1fr));
+
+  gap: 14px;
+}
+
+.recentStyleCard {
+  padding: 8px !important;
+
+  border-radius:
+    18px !important;
+
+  overflow: hidden !important;
+}
+
+.recentStyleImage {
   position: relative;
-  border-radius: 18px;
+
+  height: 180px;
+
   overflow: hidden;
-  background: radial-gradient(circle at center, rgba(248, 245, 241, 0.85) 0%, rgba(235, 228, 218, 0.55) 100%);
-  border: 1px solid rgba(0, 0, 0, 0.04);
+
+  border-radius: 13px;
+
+  background: #f4efe8;
 }
 
-/* --------------------------------------------------------------------------
-   5. RESPONSIVE BREAKPOINTS
-   -------------------------------------------------------------------------- */
-@media (max-width: 900px) {
-  .crystalShowcase {
-    grid-template-columns: 1fr !important;
+.recentStyleImage img {
+  width: 100%;
+  height: 100%;
+
+  display: block;
+
+  object-fit: cover;
+
+  transition:
+    transform 0.4s ease;
+}
+
+.recentStyleCard:hover
+.recentStyleImage img {
+  transform: scale(1.04);
+}
+
+.recentStyleImage span {
+  position: absolute;
+
+  left: 8px;
+  bottom: 8px;
+
+  padding: 4px 7px;
+
+  display: flex;
+  align-items: center;
+
+  gap: 4px;
+
+  border-radius: 999px;
+
+  background:
+    rgba(255, 255, 255, 0.88);
+
+  backdrop-filter: blur(8px);
+
+  color: #75695d;
+
+  font-size: 7.5px;
+}
+
+.recentStyleInfo {
+  padding: 9px 5px 5px;
+}
+
+.recentStyleInfo h4 {
+  margin: 0 0 3px;
+
+  font-size: 10.5px;
+
+  color: #29231f;
+}
+
+.recentStyleInfo p {
+  margin: 0;
+
+  font-size: 8.5px;
+
+  color: #8a8179;
+}
+
+
+/* =========================================================
+   SMART COLLECTIONS
+========================================================= */
+
+.smartCollectionsSection {
+  padding: 22px 24px !important;
+
+  border-radius:
+    26px !important;
+
+  overflow: hidden !important;
+}
+
+.smartCollectionHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 18px;
+
+  margin-bottom: 16px;
+}
+
+.smartAiIcon {
+  width: 44px;
+  height: 44px;
+
+  flex-shrink: 0;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 50%;
+
+  background:
+    linear-gradient(
+      135deg,
+      rgba(198, 164, 109, 0.17),
+      rgba(168, 141, 101, 0.08)
+    );
+
+  color: #a47d4f;
+
+  font-size: 18px;
+}
+
+.smartCollectionsGrid {
+  display: grid;
+
+  grid-template-columns:
+    repeat(3, minmax(0, 1fr));
+
+  gap: 12px;
+}
+
+.smartCollectionCard {
+  min-width: 0;
+
+  display: grid;
+
+  grid-template-columns:
+    105px minmax(0, 1fr);
+
+  gap: 11px;
+
+  padding: 9px;
+
+  border-radius: 16px;
+
+  background:
+    rgba(255, 255, 255, 0.72);
+
+  border:
+    1px solid
+    rgba(255, 255, 255, 0.86);
+
+  box-shadow:
+    0 7px 18px
+    rgba(60, 43, 28, 0.035);
+
+  perspective: 800px;
+}
+
+.smartCollectionImage {
+  position: relative;
+
+  height: 112px;
+
+  overflow: hidden;
+
+  border-radius: 12px;
+}
+
+.smartCollectionImage img {
+  width: 100%;
+  height: 100%;
+
+  object-fit: cover;
+}
+
+.smartRelevance {
+  position: absolute;
+
+  left: 7px;
+  bottom: 7px;
+
+  padding: 4px 6px;
+
+  border-radius: 999px;
+
+  background:
+    rgba(23, 23, 23, 0.7);
+
+  color: #f1d9b7;
+
+  font-size: 7.5px;
+
+  font-weight: 700;
+}
+
+.smartCollectionInfo {
+  display: flex;
+  flex-direction: column;
+
+  justify-content: center;
+
+  min-width: 0;
+}
+
+.smartCollectionInfo h4 {
+  margin: 0 0 3px;
+
+  font-size: 10.5px;
+
+  color: #29231f;
+}
+
+.smartCollectionInfo > span {
+  font-size: 8.5px;
+
+  color: #918880;
+}
+
+.saveSmartBtn,
+.savedSmartBtn {
+  width: fit-content;
+
+  min-height: 28px;
+
+  margin-top: 8px;
+
+  padding: 0 9px;
+
+  display: flex;
+  align-items: center;
+
+  gap: 4px;
+
+  border-radius: 999px;
+
+  font-size: 7.5px;
+  font-weight: 700;
+
+  cursor: pointer;
+}
+
+.saveSmartBtn {
+  border:
+    1px solid
+    rgba(185, 149, 99, 0.28);
+
+  background:
+    #fdf9f4;
+
+  color: #8b6d46;
+}
+
+.savedSmartBtn {
+  border: 1px solid #171717;
+
+  background: #171717;
+
+  color: #d8bf95;
+}
+
+
+/* =========================================================
+   STYLE EVOLUTION
+========================================================= */
+
+.styleEvolutionCard {
+  padding: 24px 26px !important;
+
+  display: grid !important;
+
+  grid-template-columns:
+    minmax(0, 1fr)
+    minmax(330px, 0.85fr);
+
+  gap: 30px;
+
+  align-items: center;
+
+  border-radius:
+    26px !important;
+
+  overflow: hidden !important;
+}
+
+.styleEvolutionLeft {
+  min-width: 0;
+}
+
+.evolutionTimeline {
+  position: relative;
+
+  margin-top: 26px;
+
+  display: grid;
+
+  grid-template-columns:
+    repeat(4, 1fr);
+
+  gap: 10px;
+}
+
+.timelineLine {
+  position: absolute;
+
+  left: 7%;
+  right: 7%;
+
+  top: 7px;
+
+  height: 1px;
+
+  background:
+    linear-gradient(
+      to right,
+      #d8c0a0,
+      #a98556
+    );
+}
+
+.timelinePoint {
+  position: relative;
+
+  z-index: 2;
+
+  text-align: center;
+}
+
+.timelinePoint span {
+  width: 14px;
+  height: 14px;
+
+  display: block;
+
+  margin: 0 auto 7px;
+
+  border-radius: 50%;
+
+  background: #ffffff;
+
+  border:
+    2px solid
+    #c4a373;
+}
+
+.timelinePoint.current span {
+  background:
+    #171717;
+
+  border-color: #171717;
+
+  box-shadow:
+    0 0 0 5px
+    rgba(185, 149, 99, 0.12);
+}
+
+.timelinePoint small {
+  font-size: 8px;
+
+  color: #837970;
+}
+
+.styleEvolutionStats {
+  display: grid;
+
+  grid-template-columns:
+    repeat(2, minmax(0, 1fr));
+
+  gap: 9px;
+}
+
+.evolutionStatCard {
+  min-height: 92px;
+
+  padding: 12px;
+
+  border-radius: 15px;
+
+  background:
+    rgba(255, 255, 255, 0.66);
+
+  border:
+    1px solid
+    rgba(255, 255, 255, 0.86);
+}
+
+.evolutionStatCard:first-child {
+  grid-column: 1 / -1;
+}
+
+.evolutionStatCard > span {
+  display: block;
+
+  margin-bottom: 5px;
+
+  font-size: 8px;
+
+  color: #90877f;
+}
+
+.evolutionStatCard strong {
+  display: block;
+
+  font-size: 11px;
+
+  color: #29241f;
+}
+
+.evolutionStatCard small {
+  display: block;
+
+  margin-top: 3px;
+
+  font-size: 7.5px;
+
+  color: #9b9289;
+}
+
+.colorPreferenceRow {
+  display: flex;
+
+  gap: 7px;
+}
+
+.colorPreferenceRow i {
+  width: 25px;
+  height: 25px;
+
+  border-radius: 50%;
+
+  border:
+    2px solid #ffffff;
+
+  box-shadow:
+    0 2px 6px
+    rgba(0, 0, 0, 0.12);
+}
+
+
+/* =========================================================
+   DRAWER BACKDROP
+========================================================= */
+
+.collectionDrawerBackdrop {
+  position: fixed;
+
+  inset: 0;
+
+  z-index: 1500;
+
+  background:
+    rgba(26, 22, 19, 0.23);
+
+  backdrop-filter: blur(4px);
+}
+
+
+/* =========================================================
+   DRAWER
+========================================================= */
+
+.collectionPreviewDrawer {
+  position: fixed !important;
+
+  right: 18px !important;
+  top: 18px !important;
+  bottom: 18px !important;
+
+  z-index: 1600 !important;
+
+  width:
+    min(420px, calc(100% - 36px)) !important;
+
+  height: auto !important;
+
+  padding:
+    20px !important;
+
+  overflow-y: auto !important;
+
+  border-radius:
+    28px !important;
+
+  background:
+    rgba(252, 250, 247, 0.94) !important;
+
+  box-shadow:
+    -20px 0 50px
+    rgba(30, 21, 15, 0.15) !important;
+}
+
+.drawerTop {
+  display: flex;
+  justify-content: space-between;
+
+  gap: 12px;
+
+  margin-bottom: 14px;
+}
+
+.drawerTop h3 {
+  margin: 3px 0 0;
+
+  font-size: 19px;
+
+  color: #231f1b;
+}
+
+.drawerCloseBtn {
+  width: 34px;
+  height: 34px;
+
+  flex-shrink: 0;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border: none;
+
+  border-radius: 50%;
+
+  background: #ffffff;
+
+  color: #756c65;
+
+  cursor: pointer;
+}
+
+.drawerCollage {
+  height: 280px;
+
+  display: grid;
+
+  grid-template-columns:
+    1.4fr 1fr;
+
+  grid-template-rows:
+    1fr 1fr;
+
+  gap: 5px;
+
+  overflow: hidden;
+
+  border-radius: 18px;
+
+  background: #f5efe7;
+}
+
+.drawerCollage img {
+  width: 100%;
+  height: 100%;
+
+  object-fit: cover;
+}
+
+.drawerCollage img:first-child {
+  grid-row: 1 / 3;
+}
+
+.drawerCollectionMeta {
+  display: flex;
+
+  gap: 7px;
+
+  margin: 12px 0;
+}
+
+.drawerCollectionMeta span {
+  padding: 5px 8px;
+
+  border-radius: 999px;
+
+  background:
+    #f7f2eb;
+
+  font-size: 8px;
+
+  color: #806d57;
+}
+
+.collectionPreviewDrawer > p {
+  margin: 0;
+
+  font-size: 10.5px;
+  line-height: 1.55;
+
+  color: #817870;
+}
+
+.drawerTags {
+  display: flex;
+  flex-wrap: wrap;
+
+  gap: 6px;
+
+  margin-top: 12px;
+}
+
+.drawerTags span {
+  padding: 5px 8px;
+
+  border-radius: 999px;
+
+  background: #ffffff;
+
+  border:
+    1px solid
+    rgba(0, 0, 0, 0.05);
+
+  font-size: 8px;
+
+  color: #796f66;
+}
+
+.drawerActions {
+  display: grid;
+
+  grid-template-columns:
+    1fr 1fr;
+
+  gap: 8px;
+
+  margin-top: 18px;
+}
+
+.drawerSecondaryBtn,
+.drawerPrimaryBtn {
+  min-height: 40px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: 6px;
+
+  border-radius: 999px;
+
+  font-size: 9px;
+  font-weight: 700;
+
+  cursor: pointer;
+}
+
+.drawerSecondaryBtn {
+  background: #ffffff;
+
+  border:
+    1px solid
+    rgba(0, 0, 0, 0.07);
+
+  color: #5f5750;
+}
+
+.drawerPrimaryBtn {
+  border: none;
+
+  background:
+    linear-gradient(
+      135deg,
+      #c6a46d,
+      #a88d65
+    );
+
+  color: #ffffff;
+}
+
+
+/* =========================================================
+   RESPONSIVE BREAKPOINTS
+========================================================= */
+
+
+/* =========================================================
+   LARGE LAPTOP
+========================================================= */
+
+@media (max-width: 1280px) {
+
+  .collectionsPage {
+    width: min(100% - 48px, 1440px);
+    padding-top: 106px;
   }
 
-  .crystalThreeWrapper {
-    height: 200px;
+  .styleArchiveHero {
+    grid-template-columns:
+      minmax(0, 1fr)
+      minmax(340px, 0.9fr);
+
+    gap: 28px;
+    padding: 26px 28px !important;
+  }
+
+  .archiveVisual {
+    height: 315px;
+  }
+
+  .collectionsGrid {
+    grid-template-columns:
+      repeat(3, minmax(0, 1fr));
+
+    gap: 16px;
+  }
+
+  .recentlyStyledRail {
+    grid-template-columns:
+      repeat(4, minmax(0, 1fr));
+  }
+
+  .smartCollectionsGrid {
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr));
+  }
+
+  .styleEvolutionCard {
+    grid-template-columns:
+      minmax(0, 1fr)
+      minmax(300px, 0.8fr);
+
+    gap: 24px;
   }
 }
+
+
+/* =========================================================
+   TABLET / SMALL LAPTOP
+========================================================= */
+
+@media (max-width: 1100px) {
+
+  .collectionsPage {
+    width: min(100% - 40px, 1440px);
+    padding-top: 102px;
+  }
+
+  .styleArchiveHero {
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr));
+  }
+
+  .collectionsGrid {
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr));
+  }
+
+  .recentlyStyledRail {
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr));
+  }
+
+  .smartCollectionsGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .styleEvolutionCard {
+    grid-template-columns: 1fr;
+  }
+
+  .evolutionTimeline {
+    margin-bottom: 10px;
+  }
+}
+
+
+/* =========================================================
+   SMALL TABLET
+========================================================= */
+
+@media (max-width: 850px) {
+
+  .collectionsPage {
+    width: min(100% - 32px, 1440px);
+    padding: 96px 0 54px;
+  }
+
+  .collectionsPage .pageHeader {
+    margin-bottom: 18px;
+  }
+
+  .collectionFilterBar {
+    flex-direction: column !important;
+    align-items: stretch;
+    gap: 10px;
+  }
+
+  .filterTabs {
+    width: 100%;
+  }
+
+  .createCollectionBtn {
+    align-self: stretch;
+    width: 100%;
+  }
+
+  .styleArchiveHero {
+    grid-template-columns: 1fr;
+    padding: 22px !important;
+  }
+
+  .archiveVisual {
+    height: 300px;
+  }
+
+  .collectionsGrid {
+    gap: 14px;
+  }
+
+  .smartCollectionHeader {
+    align-items: flex-start;
+  }
+
+  .styleEvolutionStats {
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr));
+  }
+}
+
+
+/* =========================================================
+   LARGE MOBILE
+========================================================= */
 
 @media (max-width: 640px) {
+
+  .collectionsPage {
+    width: min(100% - 24px, 1440px);
+    padding: 90px 0 44px;
+  }
+
+  .collectionsPage .pageHeader h1 {
+    font-size: clamp(29px, 9vw, 33px);
+  }
+
+  .collectionsPage .pageHeader p {
+    font-size: 12px;
+    line-height: 1.5;
+  }
+
+  .collectionsPage .pageHeader .badge {
+    padding: 6px 13px;
+  }
+
+  .collectionFilterBar {
+    padding: 8px !important;
+    border-radius: 18px !important;
+  }
+
+  .filterTabs {
+    padding-bottom: 2px;
+  }
+
+  .collectionFilterBtn {
+    min-height: 36px;
+    padding: 0 12px;
+    font-size: 10px;
+  }
+
+  .createCollectionBtn {
+    min-height: 42px;
+  }
+
+  .collectionsLayout {
+    gap: 24px;
+  }
+
+  .styleArchiveHero {
+    border-radius: 22px !important;
+    padding: 16px !important;
+  }
+
+  .archiveHeroContent h2 {
+    font-size: 30px;
+  }
+
+  .archiveHeroContent > p {
+    font-size: 12px;
+  }
+
+  .archiveStats {
+    display: grid;
+    grid-template-columns:
+      repeat(3, minmax(0, 1fr));
+
+    width: 100%;
+    gap: 7px;
+  }
+
+  .archiveStat {
+    min-width: 0;
+    padding: 9px;
+  }
+
+  .archiveStat strong {
+    font-size: 15px;
+  }
+
+  .archiveStat span {
+    font-size: 7.5px;
+  }
+
+  .signatureStyleBox {
+    min-width: 0;
+    width: 100%;
+  }
+
+  .archiveExploreBtn {
+    width: 100%;
+    justify-content: center;
+    min-height: 43px;
+  }
+
+  .archiveVisual {
+    height: 265px;
+    border-radius: 18px;
+  }
+
+  .archiveOrbit.orbitA {
+    width: 225px;
+    height: 225px;
+  }
+
+  .archiveOrbit.orbitB {
+    width: 315px;
+    height: 160px;
+  }
+
+  .archivePhotoOne {
+    width: 105px;
+    height: 155px;
+    left: 4%;
+    top: 50px;
+  }
+
+  .archivePhotoTwo {
+    width: 115px;
+    height: 165px;
+    left: 34%;
+    top: 38px;
+  }
+
+  .archivePhotoThree {
+    width: 88px;
+    height: 132px;
+    right: 3%;
+    top: 72px;
+  }
+
+  .archiveMatchGlass {
+    min-width: 135px;
+    padding: 8px 10px;
+    bottom: 12px;
+  }
+
+  .collectionSectionHeader {
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .collectionSectionHeader h2,
+  .smartCollectionHeader h2,
+  .styleEvolutionLeft h2 {
+    font-size: 18px;
+  }
+
   .collectionsGrid {
     grid-template-columns: 1fr;
+  }
+
+  .collectionCollage {
+    height: 280px;
+  }
+
+  .recentlyStyledRail {
+    display: flex;
+    overflow-x: auto;
+    gap: 10px;
+    padding-bottom: 5px;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .recentlyStyledRail::-webkit-scrollbar {
+    display: none;
+  }
+
+  .recentStyleCard {
+    min-width: 215px;
+    flex: 0 0 215px;
+  }
+
+  .smartCollectionsSection {
+    padding: 16px !important;
+    border-radius: 20px !important;
+  }
+
+  .smartCollectionHeader {
+    gap: 12px;
+  }
+
+  .smartAiIcon {
+    width: 40px;
+    height: 40px;
+    font-size: 16px;
+  }
+
+  .smartCollectionCard {
+    grid-template-columns:
+      90px minmax(0, 1fr);
+  }
+
+  .smartCollectionImage {
+    height: 96px;
+  }
+
+  .styleEvolutionCard {
+    padding: 18px !important;
+    border-radius: 20px !important;
+  }
+
+  .evolutionTimeline {
+    grid-template-columns:
+      repeat(4, minmax(70px, 1fr));
+
+    overflow-x: auto;
+    padding-bottom: 8px;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .timelineLine {
+    min-width: 320px;
+  }
+
+  .styleEvolutionStats {
+    grid-template-columns: 1fr;
+  }
+
+  .evolutionStatCard:first-child {
+    grid-column: auto;
+  }
+
+  .collectionPreviewDrawer {
+    top: auto !important;
+    right: 8px !important;
+    left: 8px !important;
+    bottom: 8px !important;
+
+    width: auto !important;
+    max-height: 88dvh;
+
+    padding: 16px !important;
+    border-radius: 22px 22px 14px 14px !important;
+  }
+
+  .drawerCollage {
+    height: 240px;
+  }
+}
+
+
+/* =========================================================
+   SMALL MOBILE
+========================================================= */
+
+@media (max-width: 480px) {
+
+  .collectionsPage {
+    width: min(100% - 18px, 1440px);
+    padding: 84px 0 38px;
+  }
+
+  .collectionsPage .pageHeader h1 {
+    font-size: 28px;
+  }
+
+  .archiveStats {
+    grid-template-columns: 1fr;
+  }
+
+  .archiveStat {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  .archiveStat span {
+    margin-top: 0;
+  }
+
+  .archiveVisual {
+    height: 245px;
+  }
+
+  .archivePhotoOne {
+    width: 92px;
+    height: 138px;
+  }
+
+  .archivePhotoTwo {
+    width: 100px;
+    height: 148px;
+  }
+
+  .archivePhotoThree {
+    width: 76px;
+    height: 114px;
+  }
+
+  .collectionCollage {
+    height: 245px;
+  }
+
+  .collectionFolderContent {
+    padding: 12px;
+  }
+
+  .collectionFolderFooter {
+    align-items: flex-start;
+  }
+
+  .smartCollectionCard {
+    grid-template-columns:
+      82px minmax(0, 1fr);
+  }
+
+  .smartCollectionImage {
+    height: 88px;
+  }
+
+  .drawerCollage {
+    height: 210px;
+  }
+
+  .drawerActions {
+    grid-template-columns: 1fr;
+  }
+}
+
+
+/* =========================================================
+   VERY SMALL MOBILE
+========================================================= */
+
+@media (max-width: 360px) {
+
+  .collectionsPage {
+    width: min(100% - 14px, 1440px);
+  }
+
+  .collectionsPage .pageHeader h1 {
+    font-size: 25px;
+  }
+
+  .archiveVisual {
+    height: 225px;
+  }
+
+  .archivePhotoOne {
+    width: 84px;
+    height: 126px;
+  }
+
+  .archivePhotoTwo {
+    width: 92px;
+    height: 136px;
+  }
+
+  .archivePhotoThree {
+    width: 68px;
+    height: 102px;
+  }
+
+  .collectionCollage {
+    height: 225px;
+  }
+
+  .recentStyleCard {
+    min-width: 190px;
+    flex-basis: 190px;
+  }
+
+  .smartCollectionCard {
+    grid-template-columns: 1fr;
+  }
+
+  .smartCollectionImage {
+    height: 170px;
+  }
+
+  .saveSmartBtn,
+  .savedSmartBtn {
+    width: 100%;
+    justify-content: center;
+  }
+}
+
+
+/* =========================================================
+   TOUCH DEVICES
+========================================================= */
+
+@media (hover: none) {
+
+  .createCollectionBtn:hover,
+  .archiveExploreBtn:hover,
+  .collectionFolderCard:hover,
+  .collectionFolderCard:hover .collectionCollage img,
+  .recentStyleCard:hover .recentStyleImage img,
+  .exploreCollectionBtn:hover {
+    transform: none !important;
+  }
+}
+
+
+/* =========================================================
+   REDUCED MOTION
+========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .collectionsPage .glassCard,
+  .createCollectionBtn,
+  .archiveExploreBtn,
+  .collectionCollage img,
+  .recentStyleImage img,
+  .exploreCollectionBtn {
+    transition: none !important;
   }
 }

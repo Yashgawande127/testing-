@@ -1,307 +1,2348 @@
-/* ==========================================================================
-   OUTFITS PAGE STYLES (OutfitsPage.css)
-   Controls Curated Lookbook 3D Showcase Banner and Moodboard Card Grid.
-   Stable animation positioning prevents post-motion jump or alignment shift.
-   ========================================================================== */
-
 @import "../Home/Common.css";
 
-/* --------------------------------------------------------------------------
-   1. MAIN PAGE CONTAINER & NAVBAR CLEARANCE
-   Controls page padding, max-width, and top clearance below fixed Navbar.
-   -------------------------------------------------------------------------- */
+
+/* =========================================================
+   PAGE
+========================================================= */
+
 .outfitsPage {
   width: min(1440px, 94%);
   margin: 0 auto;
-  padding: 105px 0 50px;
+  padding: 112px 0 145px;
+
   position: relative;
   z-index: 1;
+
   box-sizing: border-box;
 }
 
-/* Page Header Title, Badge & Description */
+
+/* =========================================================
+   HEADER
+========================================================= */
+
 .outfitsPage .pageHeader {
   text-align: center;
-  margin-bottom: 24px;
+
+  margin-bottom: 22px;
+
   position: relative;
   z-index: 2;
 }
+
 
 .outfitsPage .pageHeader .badge {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  padding: 5px 15px;
-  margin-bottom: 8px;
-  border-radius: 20px;
-  background: rgba(185, 149, 99, 0.12);
-  border: 1px solid rgba(185, 149, 99, 0.28);
+  justify-content: center;
+
+  gap: 7px;
+
+  padding: 6px 16px;
+
+  margin-bottom: 9px;
+
+  border-radius: 999px;
+
+  background:
+    rgba(185, 149, 99, 0.11);
+
+  border:
+    1px solid
+    rgba(185, 149, 99, 0.25);
+
   color: #8b6d46;
-  font-size: 12px;
-  font-weight: 600;
+
+  font-size: 11px;
+  font-weight: 700;
 }
+
 
 .outfitsPage .pageHeader h1 {
-  font-size: clamp(24px, 2.4vw, 34px);
-  font-weight: 700;
-  color: var(--text, #171717);
-  margin-bottom: 6px;
-  line-height: 1.2;
+  margin: 0 0 7px;
+
+  font-family:
+    "Cormorant Garamond",
+    serif;
+
+  font-size:
+    clamp(34px, 3.6vw, 52px);
+
+  font-weight: 600;
+
+  line-height: 1.05;
+
+  color:
+    var(--text, #171717);
 }
+
 
 .outfitsPage .pageHeader p {
-  max-width: 640px;
+  max-width: 700px;
+
   margin: 0 auto;
-  color: var(--text-light, #6b6b6b);
-  font-size: 14px;
-  line-height: 1.5;
+
+  color:
+    var(--text-light, #6b6b6b);
+
+  font-size: 13px;
+  line-height: 1.55;
 }
 
-/* --------------------------------------------------------------------------
-   2. OUTFITS LAYOUT & MOTION WRAPPER (STABLE AFTER-ANIMATION POSITION)
-   Main vertical flex column holding 3D Banner Card & Curated Grid.
-   -------------------------------------------------------------------------- */
-.outfitsLayout {
-  display: flex;
-  flex-direction: column;
-  gap: 32px;
-  position: relative;
-  z-index: 2;
-  width: 100%;
-  box-sizing: border-box;
-}
 
-/* Glassmorphic Base Override for Outfits Page Cards */
+/* =========================================================
+   GENERAL GLASS
+========================================================= */
+
 .outfitsPage .glassCard {
   position: relative !important;
+
   top: auto !important;
   left: auto !important;
   right: auto !important;
   bottom: auto !important;
-  width: 100% !important;
+
   height: auto !important;
-  min-height: auto !important;
-  max-height: none !important;
-  display: flex !important;
-  flex-direction: column !important;
-  padding: 24px 28px !important;
-  border-radius: 26px !important;
-  background: rgba(255, 255, 255, 0.86) !important;
-  border: 1px solid rgba(255, 255, 255, 0.95) !important;
-  backdrop-filter: blur(24px) !important;
-  -webkit-backdrop-filter: blur(24px) !important;
-  box-shadow: 0 14px 35px rgba(0, 0, 0, 0.05) !important;
+
+  background:
+    linear-gradient(
+      135deg,
+      rgba(255, 255, 255, 0.9),
+      rgba(255, 255, 255, 0.72)
+    ) !important;
+
+  border:
+    1px solid
+    rgba(255, 255, 255, 0.92) !important;
+
+  backdrop-filter:
+    blur(26px)
+    saturate(160%) !important;
+
+  -webkit-backdrop-filter:
+    blur(26px)
+    saturate(160%) !important;
+
+  box-shadow:
+    0 18px 45px
+    rgba(61, 45, 28, 0.055),
+    inset 0 1px 0
+    rgba(255, 255, 255, 0.92) !important;
+
   box-sizing: border-box !important;
-  overflow: hidden !important;
-  transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
 }
 
-/* --------------------------------------------------------------------------
-   3. TOP FEATURED STYLE SCULPTURE 3D BANNER CARD
-   Splits card into 3D WebGL showcase model (left) & style details/CTAs (right).
-   -------------------------------------------------------------------------- */
-.outfitBannerCard {
-  display: grid !important;
-  grid-template-columns: 380px 1fr;
-  gap: 32px;
+
+/* =========================================================
+   CATEGORY RAIL
+========================================================= */
+
+.categoryRail {
+  width: fit-content !important;
+
+  max-width: 100%;
+
+  margin: 0 auto 28px;
+
+  padding:
+    7px 9px !important;
+
+  display: flex !important;
+  flex-direction: row !important;
+
   align-items: center;
-  width: 100%;
-  min-height: 360px;
+
+  gap: 4px;
+
+  overflow-x: auto !important;
+
+  border-radius:
+    999px !important;
+
+  scrollbar-width: none;
 }
 
-/* 3D Model Display Container (ThreeCurated.jsx) */
-.bannerThreeSide {
-  height: 320px;
-  width: 100%;
+
+.categoryRail::-webkit-scrollbar {
+  display: none;
+}
+
+
+.categoryTab {
   position: relative;
-  border-radius: 20px;
-  overflow: hidden;
-  background: radial-gradient(circle at center, rgba(248, 245, 241, 0.85) 0%, rgba(235, 228, 218, 0.55) 100%);
-  border: 1px solid rgba(0, 0, 0, 0.04);
+
+  flex-shrink: 0;
+
+  min-height: 38px;
+
+  padding: 0 15px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border: none;
+
+  border-radius: 999px;
+
+  background: transparent;
+
+  color: #625b55;
+
+  font-size: 11px;
+  font-weight: 600;
+
+  cursor: pointer;
+
+  transition:
+    color 0.25s ease;
 }
 
-/* Banner Text Column: Title, description, tags & action buttons */
-.bannerTextSide {
+
+.categoryTab:hover {
+  color: #8b6d46;
+}
+
+
+.categoryTab.active {
+  color: #ffffff;
+}
+
+
+.categoryIndicator {
+  position: absolute;
+
+  inset: 0;
+
+  z-index: -1;
+
+  border-radius: 999px;
+
+  background:
+    linear-gradient(
+      135deg,
+      #c6a46d,
+      #a88d65
+    );
+
+  box-shadow:
+    0 5px 14px
+    rgba(185, 149, 99, 0.25);
+}
+
+
+/* =========================================================
+   MAIN LAYOUT
+========================================================= */
+
+.outfitsLayout {
   display: flex;
   flex-direction: column;
-  gap: 14px;
+
+  gap: 30px;
+
+  position: relative;
+  z-index: 2;
+
+  width: 100%;
+}
+
+
+/* =========================================================
+   LOOK OF THE DAY
+========================================================= */
+
+.lookOfDayCard {
+  width: 100% !important;
+
+  min-height: 370px !important;
+
+  padding: 28px 32px !important;
+
+  display: grid !important;
+
+  grid-template-columns:
+    minmax(380px, 0.9fr)
+    minmax(0, 1.1fr);
+
+  gap: 40px;
+
+  align-items: center;
+
+  overflow: hidden !important;
+
+  border-radius:
+    30px !important;
+
+  background:
+    radial-gradient(
+      circle at 22% 50%,
+      rgba(225, 194, 154, 0.22),
+      transparent 38%
+    ),
+    linear-gradient(
+      135deg,
+      rgba(255, 255, 255, 0.94),
+      rgba(249, 245, 239, 0.78)
+    ) !important;
+}
+
+
+/* =========================================================
+   LOOK VISUAL STAGE
+========================================================= */
+
+.lookVisualStage {
+  position: relative;
+
+  width: 100%;
+  height: 310px;
+
+  overflow: hidden;
+
+  border-radius: 24px;
+
+  background:
+    radial-gradient(
+      circle at center,
+      rgba(239, 224, 205, 0.74),
+      rgba(249, 247, 243, 0.88) 65%
+    );
+
+  border:
+    1px solid
+    rgba(255, 255, 255, 0.9);
+}
+
+
+.lookOrbit {
+  position: absolute;
+
+  left: 50%;
+  top: 50%;
+
+  border-radius: 50%;
+
+  border:
+    1px solid
+    rgba(185, 149, 99, 0.15);
+
+  pointer-events: none;
+}
+
+
+.lookOrbit.orbitOne {
+  width: 270px;
+  height: 270px;
+
+  transform:
+    translate(-50%, -50%);
+}
+
+
+.lookOrbit.orbitTwo {
+  width: 390px;
+  height: 190px;
+
+  border-style: dashed;
+
+  transform:
+    translate(-50%, -50%)
+    rotate(-10deg);
+}
+
+
+/* =========================================================
+   FLOATING LOOK CARDS
+========================================================= */
+
+.floatingLookCard {
+  position: absolute;
+
+  overflow: hidden;
+
+  border-radius: 18px;
+
+  background: #ffffff;
+
+  border:
+    5px solid
+    rgba(255, 255, 255, 0.85);
+
+  box-shadow:
+    0 16px 35px
+    rgba(75, 54, 33, 0.13);
+
+  transform-style:
+    preserve-3d;
+
+  perspective: 900px;
+}
+
+
+.floatingLookCard img {
+  width: 100%;
+  height: 100%;
+
+  display: block;
+
+  object-fit: cover;
+}
+
+
+.lookPieceOne {
+  width: 145px;
+  height: 210px;
+
+  left: 20%;
+  top: 42px;
+
+  z-index: 4;
+
+  transform:
+    rotate(-5deg);
+}
+
+
+.lookPieceTwo {
+  width: 125px;
+  height: 180px;
+
+  left: 48%;
+  top: 70px;
+
+  z-index: 3;
+
+  transform:
+    rotate(5deg);
+}
+
+
+.lookPieceThree {
+  width: 90px;
+  height: 125px;
+
+  right: 9%;
+  top: 92px;
+
+  z-index: 2;
+
+  transform:
+    rotate(7deg);
+}
+
+
+.lookMatchBubble {
+  position: absolute;
+
+  left: 50%;
+  bottom: 18px;
+
+  transform:
+    translateX(-50%);
+
+  min-width: 120px;
+
+  padding: 9px 14px;
+
+  display: flex;
+  align-items: center;
   justify-content: center;
+
+  gap: 7px;
+
+  z-index: 6;
+
+  border-radius: 999px;
+
+  background:
+    rgba(255, 255, 255, 0.88);
+
+  backdrop-filter: blur(15px);
+
+  border:
+    1px solid
+    rgba(255, 255, 255, 0.9);
+
+  box-shadow:
+    0 8px 22px
+    rgba(75, 52, 30, 0.1);
+
+  font-size: 10px;
+
+  color: #746557;
 }
 
-/* "Featured Style Sculpture" Pill Tag */
+
+.lookMatchBubble strong {
+  font-size: 13px;
+
+  color: #8b6d46;
+}
+
+
+/* =========================================================
+   LOOK INFO
+========================================================= */
+
+.lookOfDayInfo {
+  display: flex;
+  flex-direction: column;
+
+  justify-content: center;
+
+  gap: 13px;
+}
+
+
 .featuredTag {
-  display: inline-block;
-  padding: 5px 14px;
-  border-radius: 12px;
-  background: rgba(185, 149, 99, 0.14);
-  color: var(--gold-dark, #8b6d46);
-  font-size: 12px;
-  font-weight: 600;
   width: fit-content;
+
+  padding: 5px 12px;
+
+  border-radius: 999px;
+
+  background:
+    rgba(185, 149, 99, 0.12);
+
+  color:
+    #8b6d46;
+
+  font-size: 9px;
+  font-weight: 800;
+
+  letter-spacing: 1px;
 }
 
-/* Featured Outfit Title (e.g. "Sculptural Neutral Elegance") */
-.bannerTextSide h2 {
-  font-size: clamp(22px, 2.2vw, 30px);
-  font-weight: 700;
-  color: var(--text, #171717);
-  line-height: 1.25;
+
+.lookOfDayInfo h2 {
+  margin: 0;
+
+  font-family:
+    "Cormorant Garamond",
+    serif;
+
+  font-size:
+    clamp(28px, 3vw, 42px);
+
+  line-height: 1;
+
+  font-weight: 600;
+
+  color: #211d19;
 }
 
-/* Featured Outfit Description Paragraph */
-.bannerTextSide p {
-  font-size: 14px;
-  color: var(--text-light, #6b6b6b);
-  line-height: 1.6;
+
+.lookOfDayInfo > p {
+  max-width: 600px;
+
+  margin: 0;
+
+  font-size: 13px;
+
+  line-height: 1.65;
+
+  color:
+    var(--text-light, #6b6b6b);
 }
 
-/* Banner Style Tags Container (e.g. "Minimalist", "Workwear") */
+
+/* =========================================================
+   TAGS
+========================================================= */
+
 .bannerTags {
   display: flex;
-  gap: 8px;
+  gap: 7px;
+
   flex-wrap: wrap;
 }
 
-/* Individual Style Tag Pill */
+
 .bannerTags .tag {
-  display: inline-block;
-  padding: 4px 12px;
-  border-radius: 14px;
-  background: #ffffff;
-  border: 1px solid rgba(0, 0, 0, 0.08);
-  font-size: 11px;
-  color: var(--text, #171717);
-  font-weight: 500;
+  padding: 5px 11px;
+
+  border-radius: 999px;
+
+  background:
+    rgba(255, 255, 255, 0.75);
+
+  border:
+    1px solid
+    rgba(0, 0, 0, 0.055);
+
+  color: #5d5650;
+
+  font-size: 10px;
+
+  font-weight: 600;
 }
 
-/* Banner CTA Buttons ("Shop The Look", "Save Moodboard") */
+
+/* =========================================================
+   LOOK METRICS
+========================================================= */
+
+.lookMetrics {
+  display: flex;
+
+  gap: 8px;
+
+  margin-top: 3px;
+}
+
+
+.lookMetrics > div {
+  min-width: 86px;
+
+  padding: 9px 13px;
+
+  border-radius: 14px;
+
+  background:
+    rgba(255, 255, 255, 0.62);
+
+  border:
+    1px solid
+    rgba(255, 255, 255, 0.82);
+}
+
+
+.lookMetrics strong {
+  display: block;
+
+  font-size: 14px;
+
+  color: #2e2823;
+}
+
+
+.lookMetrics span {
+  display: block;
+
+  margin-top: 1px;
+
+  font-size: 8.5px;
+
+  text-transform: uppercase;
+
+  letter-spacing: 0.5px;
+
+  color: #928981;
+}
+
+
+/* =========================================================
+   BANNER ACTIONS
+========================================================= */
+
 .bannerActions {
   display: flex;
-  gap: 12px;
-  margin-top: 6px;
   align-items: center;
+
+  gap: 9px;
+
+  flex-wrap: wrap;
+
+  margin-top: 4px;
 }
+
 
 .bannerActions .primaryBtn,
 .bannerActions .secondaryBtn {
-  height: 44px;
-  padding: 0 22px;
-  font-size: 13px;
+  min-height: 42px;
+
+  padding: 0 18px;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: 7px;
+
   border-radius: 999px;
+
+  font-size: 11px;
 }
 
-/* --------------------------------------------------------------------------
-   4. CURATED OUTFIT MOODBOARDS GRID
-   Grid holding individual outfit composition cards.
-   -------------------------------------------------------------------------- */
-.outfitsGrid {
+
+/* =========================================================
+   MIX MATCH WORKSPACE
+========================================================= */
+
+.mixMatchWorkspace {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-  gap: 24px;
-  width: 100%;
+
+  grid-template-columns:
+    minmax(0, 1fr)
+    320px;
+
+  gap: 22px;
+
+  align-items: start;
 }
 
-/* Individual Outfit Moodboard Card */
-.outfitCard {
-  display: flex !important;
-  flex-direction: column !important;
-  justify-content: space-between !important;
-  gap: 16px !important;
-  padding: 22px 24px !important;
-  cursor: pointer;
-  box-sizing: border-box;
-}
 
-/* Active Selected Moodboard Card State */
-.outfitCard.active {
-  border-color: var(--gold, #b99563) !important;
-  box-shadow: 0 8px 24px rgba(185, 149, 99, 0.18) !important;
-  background: #fcfaf7 !important;
-}
+/* =========================================================
+   SECTION HEADER
+========================================================= */
 
-/* Card Top Row: Title & Author */
-.outfitCardTop h3 {
-  font-size: 16px;
-  font-weight: 700;
-  color: var(--text, #171717);
-  margin-bottom: 3px;
-}
+.sectionHeader {
+  margin-bottom: 15px;
 
-/* Author/Capsule Name (e.g. "AI Styler Studio") */
-.author {
-  font-size: 12px;
-  color: var(--text-light, #6b6b6b);
-  display: block;
-}
-
-/* Card Description Paragraph */
-.outfitCard p {
-  font-size: 13px;
-  color: var(--text-light, #6b6b6b);
-  line-height: 1.55;
-  flex: 1;
-}
-
-/* Card Footer Row: Likes count & Share button */
-.outfitCardFooter {
   display: flex;
+  align-items: flex-end;
   justify-content: space-between;
-  align-items: center;
-  border-top: 1px solid rgba(0, 0, 0, 0.05);
-  padding-top: 12px;
+
+  gap: 15px;
 }
 
-/* Likes Counter ("1420 Likes") */
-.likes {
-  font-size: 12px;
-  color: var(--text, #171717);
-  font-weight: 600;
-  display: flex;
-  align-items: center;
-  gap: 6px;
+
+.sectionEyebrow {
+  display: block;
+
+  margin-bottom: 4px;
+
+  font-size: 8.5px;
+  font-weight: 800;
+
+  text-transform: uppercase;
+
+  letter-spacing: 1px;
+
+  color: #a28a6d;
 }
 
-/* Share Icon Button */
-.shareBtn {
-  background: none;
-  border: none;
-  color: var(--text-light, #6b6b6b);
-  font-size: 16px;
-  cursor: pointer;
-  transition: color 0.2s ease;
+
+.sectionHeader h2,
+.smartPairingHeader h2 {
+  margin: 0 0 3px;
+
+  font-size: 20px;
+
+  font-weight: 700;
+
+  color: #211d1a;
+}
+
+
+.sectionHeader p,
+.smartPairingHeader p {
+  margin: 0;
+
+  font-size: 11px;
+
+  color: #827970;
+}
+
+
+.galleryCount {
+  flex-shrink: 0;
+
+  padding: 6px 10px;
+
+  border-radius: 999px;
+
+  background:
+    rgba(185, 149, 99, 0.09);
+
+  color: #8b6d46;
+
+  font-size: 9.5px;
+
+  font-weight: 700;
+}
+
+
+/* =========================================================
+   FASHION GALLERY
+========================================================= */
+
+.fashionGallery {
+  display: grid;
+
+  grid-template-columns:
+    repeat(3, minmax(0, 1fr));
+
+  gap: 15px;
+}
+
+
+/* =========================================================
+   FASHION CARD
+========================================================= */
+
+.fashionCard {
+  min-width: 0;
+
+  overflow: hidden;
+
+  border-radius: 20px;
+
+  background:
+    rgba(255, 255, 255, 0.87);
+
+  border:
+    1px solid
+    rgba(255, 255, 255, 0.94);
+
+  box-shadow:
+    0 9px 24px
+    rgba(60, 45, 30, 0.045);
+
+  transition:
+    border-color 0.3s ease,
+    box-shadow 0.3s ease;
+
+  cursor: default;
+}
+
+
+.fashionCard.selected {
+  border-color:
+    rgba(185, 149, 99, 0.6);
+
+  box-shadow:
+    0 13px 30px
+    rgba(185, 149, 99, 0.15);
+}
+
+
+.fashionImageWrapper {
+  position: relative;
+
+  width: 100%;
+  height: 245px;
+
+  overflow: hidden;
+
+  background: #f5f0ea;
+}
+
+
+.fashionCard.tallCard
+.fashionImageWrapper {
+  height: 290px;
+}
+
+
+.fashionImageWrapper img {
+  width: 100%;
+  height: 100%;
+
+  display: block;
+
+  object-fit: cover;
+
+  transition:
+    transform 0.5s ease;
+}
+
+
+.fashionCard:hover
+.fashionImageWrapper img {
+  transform:
+    scale(1.045);
+}
+
+
+/* =========================================================
+   HEART BUTTON
+========================================================= */
+
+.fashionHeartBtn {
+  position: absolute;
+
+  top: 10px;
+  right: 10px;
+
+  z-index: 4;
+
+  width: 34px;
+  height: 34px;
+
   display: flex;
   align-items: center;
   justify-content: center;
+
+  border: none;
+
+  border-radius: 50%;
+
+  background:
+    rgba(255, 255, 255, 0.9);
+
+  backdrop-filter: blur(10px);
+
+  color: #645d57;
+
+  cursor: pointer;
+
+  box-shadow:
+    0 4px 12px
+    rgba(0, 0, 0, 0.07);
+
+  transition:
+    transform 0.25s ease,
+    color 0.25s ease;
 }
 
-.shareBtn:hover {
-  color: var(--gold-dark, #8b6d46);
+
+.fashionHeartBtn:hover {
+  transform:
+    scale(1.08);
+
+  color: #b99563;
 }
 
-/* --------------------------------------------------------------------------
-   5. RESPONSIVE BREAKPOINTS
-   -------------------------------------------------------------------------- */
-@media (max-width: 900px) {
-  .outfitBannerCard {
-    grid-template-columns: 1fr !important;
+
+.fashionHeartBtn.active {
+  color: #b99563;
+}
+
+
+/* =========================================================
+   MATCH BADGE
+========================================================= */
+
+.matchBadge {
+  position: absolute;
+
+  left: 10px;
+  bottom: 10px;
+
+  padding: 5px 9px;
+
+  border-radius: 999px;
+
+  background:
+    rgba(23, 23, 23, 0.72);
+
+  backdrop-filter: blur(8px);
+
+  color: #f5dfbd;
+
+  font-size: 8.5px;
+
+  font-weight: 700;
+}
+
+
+/* =========================================================
+   CARD INFO
+========================================================= */
+
+.fashionCardInfo {
+  padding: 13px 14px 14px;
+}
+
+
+.fashionCategory {
+  display: block;
+
+  margin-bottom: 3px;
+
+  font-size: 8px;
+
+  font-weight: 800;
+
+  text-transform: uppercase;
+
+  letter-spacing: 0.7px;
+
+  color: #a58f72;
+}
+
+
+.fashionCardInfo h3 {
+  margin: 0 0 3px;
+
+  font-size: 12.5px;
+  line-height: 1.35;
+
+  font-weight: 700;
+
+  color: #28231f;
+}
+
+
+.fashionCardInfo p {
+  margin: 0 0 10px;
+
+  font-size: 9.5px;
+
+  color: #847b74;
+}
+
+
+/* =========================================================
+   ADD TO LOOK
+========================================================= */
+
+.addToLookBtn {
+  width: 100%;
+
+  min-height: 36px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: 6px;
+
+  border-radius: 11px;
+
+  border:
+    1px solid
+    rgba(185, 149, 99, 0.25);
+
+  background:
+    #fdf9f4;
+
+  color: #8b6d46;
+
+  font-size: 10px;
+  font-weight: 700;
+
+  cursor: pointer;
+
+  transition:
+    all 0.3s ease;
+}
+
+
+.addToLookBtn:hover {
+  background:
+    linear-gradient(
+      135deg,
+      #c6a46d,
+      #a88d65
+    );
+
+  color: #ffffff;
+
+  border-color: transparent;
+}
+
+
+.addToLookBtn.selected {
+  background: #171717;
+
+  color: #d8bf95;
+
+  border-color: #171717;
+}
+
+
+/* =========================================================
+   YOUR LOOK PANEL
+========================================================= */
+
+.yourLookPanel {
+  position: sticky !important;
+
+  top: 112px !important;
+
+  width: 100% !important;
+
+  min-height: 410px !important;
+
+  padding:
+    18px !important;
+
+  border-radius:
+    24px !important;
+
+  overflow: visible !important;
+}
+
+
+.yourLookHeader {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+
+  gap: 10px;
+
+  margin-bottom: 14px;
+}
+
+
+.yourLookHeader h3 {
+  margin: 0;
+
+  font-size: 15px;
+
+  color: #231f1b;
+}
+
+
+.selectedCount {
+  padding: 5px 8px;
+
+  border-radius: 999px;
+
+  background:
+    rgba(185, 149, 99, 0.1);
+
+  color: #8b6d46;
+
+  font-size: 8.5px;
+  font-weight: 700;
+}
+
+
+/* =========================================================
+   EMPTY LOOK
+========================================================= */
+
+.emptyLook {
+  min-height: 305px;
+
+  display: flex;
+  flex-direction: column;
+
+  align-items: center;
+  justify-content: center;
+
+  text-align: center;
+
+  padding: 20px;
+}
+
+
+.emptyLookIcon {
+  width: 48px;
+  height: 48px;
+
+  margin-bottom: 10px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 50%;
+
+  background:
+    rgba(185, 149, 99, 0.1);
+
+  color: #a18055;
+
+  font-size: 20px;
+}
+
+
+.emptyLook h4 {
+  margin: 0 0 5px;
+
+  font-size: 12px;
+}
+
+
+.emptyLook p {
+  max-width: 190px;
+
+  margin: 0;
+
+  color: #8b827a;
+
+  font-size: 9.5px;
+  line-height: 1.5;
+}
+
+
+/* =========================================================
+   SELECTED LOOK STACK
+========================================================= */
+
+.selectedLookStack {
+  max-height: 270px;
+
+  overflow-y: auto;
+
+  display: flex;
+  flex-direction: column;
+
+  gap: 8px;
+
+  padding-right: 3px;
+}
+
+
+.selectedLookStack::-webkit-scrollbar {
+  width: 4px;
+}
+
+
+.selectedLookStack::-webkit-scrollbar-thumb {
+  background:
+    rgba(185, 149, 99, 0.25);
+
+  border-radius: 10px;
+}
+
+
+.selectedLookItem {
+  position: relative;
+
+  min-height: 64px;
+
+  display: grid;
+
+  grid-template-columns:
+    48px minmax(0, 1fr) 28px;
+
+  gap: 9px;
+
+  align-items: center;
+
+  padding: 7px;
+
+  border-radius: 13px;
+
+  background:
+    rgba(255, 255, 255, 0.74);
+
+  border:
+    1px solid
+    rgba(0, 0, 0, 0.045);
+}
+
+
+.selectedLookItem img {
+  width: 48px;
+  height: 50px;
+
+  object-fit: cover;
+
+  border-radius: 9px;
+}
+
+
+.selectedLookInfo {
+  min-width: 0;
+}
+
+
+.selectedLookInfo strong {
+  display: block;
+
+  overflow: hidden;
+
+  white-space: nowrap;
+
+  text-overflow: ellipsis;
+
+  font-size: 9.5px;
+
+  color: #2e2823;
+}
+
+
+.selectedLookInfo small {
+  display: block;
+
+  margin-top: 2px;
+
+  font-size: 8px;
+
+  color: #968d85;
+}
+
+
+.removeLookItemBtn {
+  width: 26px;
+  height: 26px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border: none;
+
+  border-radius: 50%;
+
+  background: #ffffff;
+
+  color: #837b74;
+
+  cursor: pointer;
+
+  transition: all 0.25s ease;
+}
+
+
+.removeLookItemBtn:hover {
+  color: #c44f4f;
+
+  background: #fff5f5;
+}
+
+
+/* =========================================================
+   STYLE SCORE
+========================================================= */
+
+.lookScoreBox {
+  margin-top: 14px;
+
+  padding-top: 12px;
+
+  border-top:
+    1px solid
+    rgba(0, 0, 0, 0.05);
+}
+
+
+.lookScoreBox > div:first-child {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  margin-bottom: 7px;
+}
+
+
+.lookScoreBox span {
+  font-size: 9px;
+
+  color: #877e76;
+}
+
+
+.lookScoreBox strong {
+  color: #8b6d46;
+
+  font-size: 12px;
+}
+
+
+.scoreBar {
+  width: 100%;
+  height: 5px;
+
+  overflow: hidden;
+
+  border-radius: 999px;
+
+  background:
+    rgba(185, 149, 99, 0.11);
+}
+
+
+.scoreBarFill {
+  height: 100%;
+
+  border-radius: inherit;
+
+  background:
+    linear-gradient(
+      90deg,
+      #d0ad79,
+      #a88455
+    );
+}
+
+
+/* =========================================================
+   YOUR LOOK ACTIONS
+========================================================= */
+
+.yourLookActions {
+  display: grid;
+
+  grid-template-columns:
+    70px 1fr;
+
+  gap: 7px;
+
+  margin-top: 13px;
+}
+
+
+.clearLookBtn,
+.tryFullLookBtn {
+  min-height: 38px;
+
+  border-radius: 11px;
+
+  font-size: 9.5px;
+
+  font-weight: 700;
+
+  cursor: pointer;
+}
+
+
+.clearLookBtn {
+  background: #ffffff;
+
+  border:
+    1px solid
+    rgba(0, 0, 0, 0.07);
+
+  color: #756d66;
+}
+
+
+.tryFullLookBtn {
+  border: none;
+
+  background:
+    linear-gradient(
+      135deg,
+      #c6a46d,
+      #a88d65
+    );
+
+  color: #ffffff;
+
+  box-shadow:
+    0 7px 16px
+    rgba(185, 149, 99, 0.22);
+}
+
+
+/* =========================================================
+   SMART PAIRINGS
+========================================================= */
+
+.smartPairingsCard {
+  width: 100% !important;
+
+  padding: 22px 24px !important;
+
+  border-radius:
+    26px !important;
+
+  overflow: hidden !important;
+}
+
+
+.smartPairingHeader {
+  display: flex;
+  justify-content: space-between;
+
+  gap: 15px;
+
+  margin-bottom: 15px;
+}
+
+
+.closePairingsBtn {
+  width: 34px;
+  height: 34px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  flex-shrink: 0;
+
+  border: none;
+
+  border-radius: 50%;
+
+  background: #ffffff;
+
+  color: #6f6862;
+
+  cursor: pointer;
+}
+
+
+.pairingsGrid {
+  display: grid;
+
+  grid-template-columns:
+    repeat(3, minmax(0, 1fr));
+
+  gap: 12px;
+}
+
+
+.pairingCard {
+  min-width: 0;
+
+  display: grid;
+
+  grid-template-columns:
+    90px 1fr;
+
+  gap: 10px;
+
+  padding: 9px;
+
+  border-radius: 15px;
+
+  background:
+    rgba(255, 255, 255, 0.72);
+
+  border:
+    1px solid
+    rgba(0, 0, 0, 0.045);
+
+  box-shadow:
+    0 6px 15px
+    rgba(0, 0, 0, 0.025);
+}
+
+
+.pairingImage {
+  height: 100px;
+
+  overflow: hidden;
+
+  border-radius: 11px;
+}
+
+
+.pairingImage img {
+  width: 100%;
+  height: 100%;
+
+  display: block;
+
+  object-fit: cover;
+}
+
+
+.pairingInfo {
+  min-width: 0;
+
+  display: flex;
+  flex-direction: column;
+
+  justify-content: center;
+}
+
+
+.pairingInfo > span {
+  font-size: 8px;
+
+  color: #9a7e5a;
+}
+
+
+.pairingInfo h4 {
+  margin: 3px 0 2px;
+
+  font-size: 10px;
+
+  color: #29231f;
+}
+
+
+.pairingInfo small {
+  font-size: 8px;
+
+  color: #968d85;
+}
+
+
+.pairingInfo button {
+  width: fit-content;
+
+  min-height: 26px;
+
+  margin-top: 6px;
+
+  padding: 0 9px;
+
+  display: flex;
+  align-items: center;
+
+  gap: 4px;
+
+  border-radius: 999px;
+
+  border:
+    1px solid
+    rgba(185, 149, 99, 0.25);
+
+  background: #fdf8f2;
+
+  color: #8b6d46;
+
+  font-size: 8px;
+  font-weight: 700;
+
+  cursor: pointer;
+}
+
+
+/* =========================================================
+   FLOATING LOOK BAR
+========================================================= */
+
+.floatingLookBar {
+  position: fixed !important;
+
+  left: 50% !important;
+  bottom: 22px !important;
+
+  transform:
+    translateX(-50%) !important;
+
+  z-index: 500 !important;
+
+  width:
+    min(760px, calc(100% - 30px)) !important;
+
+  min-height: 70px !important;
+
+  padding:
+    10px 12px !important;
+
+  display: flex !important;
+  flex-direction: row !important;
+
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 16px;
+
+  border-radius:
+    24px !important;
+
+  overflow: visible !important;
+
+  background:
+    rgba(252, 250, 247, 0.86) !important;
+
+  box-shadow:
+    0 20px 50px
+    rgba(47, 34, 22, 0.16) !important;
+}
+
+
+.floatingLookSummary {
+  min-width: 0;
+
+  display: flex;
+  align-items: center;
+
+  gap: 11px;
+}
+
+
+.floatingThumbnails {
+  display: flex;
+  align-items: center;
+}
+
+
+.floatingThumbnails img {
+  width: 38px;
+  height: 38px;
+
+  object-fit: cover;
+
+  border-radius: 50%;
+
+  border:
+    3px solid #ffffff;
+
+  margin-left: -9px;
+
+  box-shadow:
+    0 3px 8px
+    rgba(0, 0, 0, 0.08);
+}
+
+
+.floatingThumbnails img:first-child {
+  margin-left: 0;
+}
+
+
+.floatingLookSummary strong {
+  display: block;
+
+  font-size: 10px;
+
+  color: #28221e;
+}
+
+
+.floatingLookSummary span {
+  display: block;
+
+  margin-top: 2px;
+
+  font-size: 8.5px;
+
+  color: #968b81;
+}
+
+
+.floatingLookActions {
+  display: flex;
+  align-items: center;
+
+  gap: 7px;
+}
+
+
+.floatingClearBtn {
+  min-height: 36px;
+
+  padding: 0 12px;
+
+  border-radius: 999px;
+
+  border:
+    1px solid
+    rgba(0, 0, 0, 0.06);
+
+  background: #ffffff;
+
+  color: #746d66;
+
+  font-size: 9px;
+
+  cursor: pointer;
+}
+
+
+.floatingTryBtn {
+  min-height: 40px;
+
+  padding: 0 16px;
+
+  display: flex;
+  align-items: center;
+
+  gap: 6px;
+
+  border: none;
+
+  border-radius: 999px;
+
+  background:
+    #171717;
+
+  color: #d8bf95;
+
+  font-size: 9.5px;
+
+  font-weight: 700;
+
+  cursor: pointer;
+
+  box-shadow:
+    0 7px 18px
+    rgba(0, 0, 0, 0.16);
+}
+
+
+/* =========================================================
+   RESPONSIVE BREAKPOINTS
+========================================================= */
+
+
+/* =========================================================
+   LARGE LAPTOP
+========================================================= */
+
+@media (max-width: 1280px) {
+
+  .outfitsPage {
+    width: min(100% - 48px, 1440px);
+    padding-top: 106px;
   }
 
-  .bannerThreeSide {
-    height: 260px;
+  .lookOfDayCard {
+    grid-template-columns:
+      minmax(330px, 0.9fr)
+      minmax(0, 1.1fr);
+
+    gap: 30px;
+    padding: 26px !important;
+  }
+
+  .mixMatchWorkspace {
+    grid-template-columns:
+      minmax(0, 1fr)
+      290px;
+
+    gap: 20px;
+  }
+
+  .fashionGallery {
+    grid-template-columns:
+      repeat(3, minmax(0, 1fr));
+  }
+
+  .fashionImageWrapper {
+    height: 225px;
+  }
+
+  .fashionCard.tallCard .fashionImageWrapper {
+    height: 265px;
+  }
+
+  .pairingsGrid {
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr));
   }
 }
 
-@media (max-width: 640px) {
-  .outfitsGrid {
+
+/* =========================================================
+   TABLET / SMALL LAPTOP
+========================================================= */
+
+@media (max-width: 1100px) {
+
+  .outfitsPage {
+    width: min(100% - 40px, 1440px);
+    padding-top: 102px;
+  }
+
+  .lookOfDayCard {
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr));
+
+    gap: 24px;
+  }
+
+  .lookVisualStage {
+    height: 290px;
+  }
+
+  .mixMatchWorkspace {
     grid-template-columns: 1fr;
   }
 
+  .yourLookPanel {
+    position: relative !important;
+    top: auto !important;
+    min-height: auto !important;
+  }
+
+  .selectedLookStack {
+    max-height: 320px;
+  }
+
+  .fashionGallery {
+    grid-template-columns:
+      repeat(3, minmax(0, 1fr));
+  }
+
+  .pairingsGrid {
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr));
+  }
+}
+
+
+/* =========================================================
+   SMALL TABLET
+========================================================= */
+
+@media (max-width: 850px) {
+
+  .outfitsPage {
+    width: min(100% - 32px, 1440px);
+    padding: 96px 0 135px;
+  }
+
+  .outfitsPage .pageHeader {
+    margin-bottom: 18px;
+  }
+
+  .categoryRail {
+    width: 100% !important;
+    justify-content: flex-start;
+  }
+
+  .lookOfDayCard {
+    grid-template-columns: 1fr;
+    gap: 22px;
+    padding: 22px !important;
+  }
+
+  .lookVisualStage {
+    height: 300px;
+  }
+
+  .lookOfDayInfo {
+    gap: 11px;
+  }
+
+  .lookMetrics {
+    flex-wrap: wrap;
+  }
+
   .bannerActions {
-    flex-direction: column;
+    flex-wrap: wrap;
+  }
+
+  .fashionGallery {
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr));
+
+    gap: 14px;
+  }
+
+  .fashionImageWrapper {
+    height: 240px;
+  }
+
+  .fashionCard.tallCard .fashionImageWrapper {
+    height: 280px;
+  }
+
+  .pairingsGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .pairingCard {
+    grid-template-columns:
+      100px minmax(0, 1fr);
+  }
+
+  .smartPairingHeader {
+    align-items: flex-start;
+  }
+}
+
+
+/* =========================================================
+   LARGE MOBILE
+========================================================= */
+
+@media (max-width: 640px) {
+
+  .outfitsPage {
+    width: min(100% - 24px, 1440px);
+    padding: 90px 0 125px;
+  }
+
+  .outfitsPage .pageHeader h1 {
+    font-size: clamp(30px, 9vw, 34px);
+  }
+
+  .outfitsPage .pageHeader p {
+    font-size: 12px;
+    line-height: 1.5;
+  }
+
+  .outfitsPage .pageHeader .badge {
+    padding: 6px 13px;
+  }
+
+  .categoryRail {
+    margin-bottom: 22px;
+    padding: 6px 7px !important;
+  }
+
+  .categoryTab {
+    min-height: 36px;
+    padding: 0 13px;
+    font-size: 10.5px;
+  }
+
+  .outfitsLayout {
+    gap: 22px;
+  }
+
+  .lookOfDayCard {
+    border-radius: 22px !important;
+    padding: 16px !important;
+  }
+
+  .lookVisualStage {
+    height: 255px;
+    border-radius: 18px;
+  }
+
+  .lookOrbit.orbitOne {
+    width: 225px;
+    height: 225px;
+  }
+
+  .lookOrbit.orbitTwo {
+    width: 315px;
+    height: 155px;
+  }
+
+  .lookPieceOne {
+    width: 112px;
+    height: 165px;
+    left: 12%;
+    top: 38px;
+  }
+
+  .lookPieceTwo {
+    width: 98px;
+    height: 145px;
+    left: 46%;
+    top: 60px;
+  }
+
+  .lookPieceThree {
+    width: 72px;
+    height: 100px;
+    right: 5%;
+    top: 82px;
+  }
+
+  .lookMatchBubble {
+    min-width: 108px;
+    padding: 8px 12px;
+    bottom: 12px;
+  }
+
+  .lookOfDayInfo h2 {
+    font-size: 29px;
+  }
+
+  .lookOfDayInfo > p {
+    font-size: 12px;
+  }
+
+  .lookMetrics {
+    display: grid;
+    grid-template-columns:
+      repeat(3, minmax(0, 1fr));
+
+    gap: 7px;
+  }
+
+  .lookMetrics > div {
+    min-width: 0;
+    padding: 8px;
+  }
+
+  .bannerActions {
+    display: grid;
+    grid-template-columns: 1fr;
+  }
+
+  .bannerActions .primaryBtn,
+  .bannerActions .secondaryBtn {
+    width: 100%;
+    min-height: 44px;
+  }
+
+  .sectionHeader {
+    align-items: flex-start;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  .sectionHeader h2,
+  .smartPairingHeader h2 {
+    font-size: 18px;
+  }
+
+  .fashionGallery {
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr));
+
+    gap: 10px;
+  }
+
+  .fashionImageWrapper {
+    height: 205px;
+  }
+
+  .fashionCard.tallCard .fashionImageWrapper {
+    height: 235px;
+  }
+
+  .fashionCardInfo {
+    padding: 10px;
+  }
+
+  .fashionCardInfo h3 {
+    font-size: 11px;
+  }
+
+  .fashionCardInfo p {
+    font-size: 9px;
+  }
+
+  .yourLookPanel {
+    padding: 16px !important;
+    border-radius: 20px !important;
+  }
+
+  .yourLookActions {
+    grid-template-columns:
+      64px minmax(0, 1fr);
+  }
+
+  .smartPairingsCard {
+    padding: 16px !important;
+    border-radius: 20px !important;
+  }
+
+  .pairingCard {
+    grid-template-columns:
+      86px minmax(0, 1fr);
+
+    gap: 9px;
+  }
+
+  .pairingImage {
+    height: 92px;
+  }
+
+  .floatingLookBar {
+    bottom: 10px !important;
+    width: calc(100% - 16px) !important;
+    min-height: 64px !important;
+    padding: 8px !important;
+    border-radius: 18px !important;
+    gap: 8px;
+  }
+
+  .floatingLookSummary {
+    gap: 8px;
+  }
+
+  .floatingThumbnails img {
+    width: 34px;
+    height: 34px;
+    border-width: 2px;
+    margin-left: -7px;
+  }
+
+  .floatingLookSummary span {
+    display: none;
+  }
+
+  .floatingClearBtn {
+    display: none;
+  }
+
+  .floatingTryBtn {
+    min-height: 38px;
+    padding: 0 12px;
+    font-size: 9px;
+  }
+}
+
+
+/* =========================================================
+   SMALL MOBILE
+========================================================= */
+
+@media (max-width: 480px) {
+
+  .outfitsPage {
+    width: min(100% - 18px, 1440px);
+    padding: 84px 0 118px;
+  }
+
+  .outfitsPage .pageHeader h1 {
+    font-size: 28px;
+  }
+
+  .categoryRail {
+    border-radius: 18px !important;
+  }
+
+  .lookVisualStage {
+    height: 230px;
+  }
+
+  .lookPieceOne {
+    width: 98px;
+    height: 145px;
+  }
+
+  .lookPieceTwo {
+    width: 84px;
+    height: 124px;
+  }
+
+  .lookPieceThree {
+    width: 62px;
+    height: 86px;
+  }
+
+  .lookOfDayInfo h2 {
+    font-size: 27px;
+  }
+
+  .lookMetrics {
+    grid-template-columns: 1fr;
+  }
+
+  .lookMetrics > div {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  .lookMetrics span {
+    margin-top: 0;
+  }
+
+  .fashionGallery {
+    grid-template-columns: 1fr;
+  }
+
+  .fashionImageWrapper,
+  .fashionCard.tallCard .fashionImageWrapper {
+    height: clamp(280px, 95vw, 390px);
+  }
+
+  .fashionCard {
+    border-radius: 18px;
+  }
+
+  .fashionCardInfo {
+    padding: 12px;
+  }
+
+  .selectedLookItem {
+    grid-template-columns:
+      44px minmax(0, 1fr) 28px;
+  }
+
+  .selectedLookItem img {
+    width: 44px;
+    height: 46px;
+  }
+
+  .yourLookActions {
+    grid-template-columns: 1fr;
+  }
+
+  .clearLookBtn,
+  .tryFullLookBtn {
+    width: 100%;
+    min-height: 42px;
+  }
+
+  .smartPairingHeader {
+    align-items: flex-start;
+  }
+
+  .pairingCard {
+    grid-template-columns:
+      78px minmax(0, 1fr);
+  }
+
+  .pairingImage {
+    height: 84px;
+  }
+
+  .floatingLookBar {
+    flex-direction: column !important;
+    align-items: stretch !important;
+    padding: 9px !important;
+  }
+
+  .floatingLookSummary {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .floatingLookActions {
     width: 100%;
   }
 
-  .bannerActions button {
+  .floatingTryBtn {
     width: 100%;
+    justify-content: center;
+  }
+}
+
+
+/* =========================================================
+   VERY SMALL MOBILE
+========================================================= */
+
+@media (max-width: 360px) {
+
+  .outfitsPage {
+    width: min(100% - 14px, 1440px);
+  }
+
+  .outfitsPage .pageHeader h1 {
+    font-size: 25px;
+  }
+
+  .lookVisualStage {
+    height: 210px;
+  }
+
+  .lookPieceOne {
+    width: 90px;
+    height: 132px;
+    left: 10%;
+  }
+
+  .lookPieceTwo {
+    width: 78px;
+    height: 114px;
+  }
+
+  .lookPieceThree {
+    width: 56px;
+    height: 78px;
+  }
+
+  .pairingCard {
+    grid-template-columns: 1fr;
+  }
+
+  .pairingImage {
+    height: 180px;
+  }
+
+  .pairingInfo button {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .floatingThumbnails img {
+    width: 30px;
+    height: 30px;
+  }
+
+  .floatingLookSummary strong {
+    font-size: 8.5px;
+  }
+}
+
+
+/* =========================================================
+   TOUCH DEVICE OPTIMIZATION
+========================================================= */
+
+@media (hover: none) {
+
+  .fashionCard:hover .fashionImageWrapper img,
+  .fashionHeartBtn:hover {
+    transform: none;
+  }
+
+  .addToLookBtn:hover,
+  .removeLookItemBtn:hover {
+    transform: none;
+  }
+}
+
+
+/* =========================================================
+   REDUCED MOTION
+========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .fashionImageWrapper img,
+  .fashionHeartBtn,
+  .addToLookBtn,
+  .removeLookItemBtn,
+  .categoryTab {
+    transition: none !important;
   }
 }

@@ -1,29 +1,45 @@
 import React, { useState } from "react";
 import { motion } from "framer-motion";
 import { useNavigate } from "react-router-dom";
+
 import {
   FiHeart,
   FiChevronRight,
   FiArrowUp,
-  FiUploadCloud,
 } from "react-icons/fi";
+
 import "./AIStylistPage.css";
 
 // Asset Image Imports
 import lehengaImg from "../../assets/stylist_lehenga.png";
 import sareeImg from "../../assets/stylist_saree.png";
 import anarkaliImg from "../../assets/stylist_anarkali.png";
-import blazerImg from "../../assets/wishlist_blazer.png";
-import dressImg from "../../assets/wishlist_satin_dress.png";
 
-// Hanger Icon Component
+
+// =========================================================
+// HANGER ICON
+// =========================================================
+
 const HangerIcon = () => (
-  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+  <svg
+    width="15"
+    height="15"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth="2"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+  >
     <path d="M12 2a3 3 0 0 0-3 3c0 .8.3 1.5.8 2L3 14v2h18v-2l-6.8-7c.5-.5.8-1.2.8-2a3 3 0 0 0-3-3z" />
   </svg>
 );
 
-// Top Picks Data for Shaadi
+
+// =========================================================
+// TOP PICKS DATA
+// =========================================================
+
 const SHAADI_TOP_PICKS = [
   {
     id: 1,
@@ -53,252 +69,562 @@ const SHAADI_TOP_PICKS = [
     isLiked: false,
   },
 ];
-const STYLE_QUESTIONS = [
-  {
-    title: "What's the occasion?",
-    options: [
-      "Wedding",
-      "Reception",
-      "Party",
-      "Office",
-      "Casual",
-      "Festival",
-    ],
-  },
-  {
-    title: "Choose your style",
-    options: [
-      "Traditional",
-      "Modern",
-      "Minimal",
-      "Indo-Western",
-      "Elegant",
-    ],
-  },
-  {
-    title: "Favorite Colors",
-    options: [
-      "Red",
-      "Emerald",
-      "Pastel",
-      "Ivory",
-      "Black",
-      "Surprise Me",
-    ],
-  },
-  {
-    title: "Budget",
-    options: [
-      "Under ₹3000",
-      "₹3k - ₹8k",
-      "₹8k - ₹15k",
-      "Luxury",
-    ],
-  },
-];
+
+
+// =========================================================
+// COMPONENT
+// =========================================================
 
 export default function AIStylistPage() {
   const navigate = useNavigate();
-  const [messages, setMessages] = useState([
-    {
-      id: 1,
-      sender: "user",
-      text: "Hi Styler! I have a shaadi to attend this weekend. Help me choose the perfect outfit.",
-      time: "10:30 AM",
-    },
-  ]);
-  const [inputText, setInputText] = useState("");
-  const [selected, setSelected] = useState({});const [picks, setPicks] = useState(SHAADI_TOP_PICKS);
 
-  // Toggle Heart Like
+  const [messages, setMessages] = useState([]);
+
+  const [inputText, setInputText] = useState("");
+
+  const [picks, setPicks] = useState(SHAADI_TOP_PICKS);
+
+
+  // =========================================================
+  // TOGGLE WISHLIST
+  // =========================================================
+
   const toggleLike = (id, e) => {
     e.stopPropagation();
+
     setPicks((prev) =>
-      prev.map((p) => (p.id === id ? { ...p, isLiked: !p.isLiked } : p))
+      prev.map((item) =>
+        item.id === id
+          ? {
+              ...item,
+              isLiked: !item.isLiked,
+            }
+          : item
+      )
     );
   };
 
-  // Handle Send Message
+
+  // =========================================================
+  // TRY ON SELECTED OUTFIT
+  // =========================================================
+
+  const handleTryOn = (item) => {
+    navigate("/try-on", {
+      state: {
+        selectedOutfit: item,
+      },
+    });
+  };
+
+
+  // =========================================================
+  // SEND MESSAGE
+  // =========================================================
+
   const handleSend = (e) => {
     e.preventDefault();
-    if (!inputText.trim()) return;
 
-    const newMsg = {
+    const messageText = inputText.trim();
+
+    if (!messageText) return;
+
+
+    const newUserMessage = {
       id: Date.now(),
       sender: "user",
-      text: inputText,
-      time: new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }),
+      text: messageText,
+
+      time: new Date().toLocaleTimeString([], {
+        hour: "2-digit",
+        minute: "2-digit",
+      }),
     };
 
-    setMessages((prev) => [...prev, newMsg]);
+
+    setMessages((prev) => [
+      ...prev,
+      newUserMessage,
+    ]);
+
     setInputText("");
 
-    // Simulate AI response after 800ms
+
+    // Temporary AI response
     setTimeout(() => {
+      const aiMessage = {
+        id: Date.now() + 1,
+        sender: "ai",
+
+        text:
+          "Based on your request, I’ve curated these outfit recommendations for you.",
+
+        time: new Date().toLocaleTimeString([], {
+          hour: "2-digit",
+          minute: "2-digit",
+        }),
+      };
+
+
       setMessages((prev) => [
         ...prev,
-        {
-          id: Date.now() + 1,
-          sender: "ai",
-          text: "That sounds wonderful! Based on your style preferences, here are more tailored recommendations.",
-          time: new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }),
-        },
+        aiMessage,
       ]);
     }, 800);
   };
 
+
   return (
     <div className="pageContainer aiStylistPage">
+
       <div className="pageBackgroundGlow"></div>
 
-      {/* --------------------------------------------------------------------------
-         MAIN CHAT CONTAINER & SIDEBAR LAYOUT
-         -------------------------------------------------------------------------- */}
+
+      {/* =====================================================
+          MAIN LAYOUT
+      ===================================================== */}
+
       <div className="stylistLayout">
 
-        {/* LEFT & CENTER CHAT AREA */}
         <main className="chatMainArea">
+
           <div className="chatMessagesList">
 
-            {/* User Message Bubble */}
+
+            {/* =================================================
+                INITIAL USER MESSAGE
+            ================================================= */}
+
             <motion.div
               className="chatMessageRow userRow"
-              initial={{ opacity: 0, y: 15 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5 }}
+              initial={{
+                opacity: 0,
+                y: 15,
+              }}
+              animate={{
+                opacity: 1,
+                y: 0,
+              }}
+              transition={{
+                duration: 0.5,
+              }}
             >
+
               <div className="userMessageBubble">
-                <p>Hi Styler! I have a shaadi to attend this weekend. Help me choose the perfect outfit.</p>
+
+                <p>
+                  Hi Styler! I have a shaadi to attend
+                  this weekend. Help me choose the
+                  perfect outfit.
+                </p>
+
                 <div className="bubbleTime">
-                  <span>10:30 AM</span>
-                  <span className="checkMarks">✓✓</span>
+
+                  <span>
+                    10:30 AM
+                  </span>
+
+                  <span className="checkMarks">
+                    ✓✓
+                  </span>
+
                 </div>
+
               </div>
+
             </motion.div>
 
-            {/* AI Response Message Bubble */}
+
+            {/* =================================================
+                INITIAL AI RESPONSE
+            ================================================= */}
+
             <motion.div
               className="chatMessageRow aiRow"
-              initial={{ opacity: 0, y: 15 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: 0.15 }}
+              initial={{
+                opacity: 0,
+                y: 15,
+              }}
+              animate={{
+                opacity: 1,
+                y: 0,
+              }}
+              transition={{
+                duration: 0.5,
+                delay: 0.15,
+              }}
             >
+
               <div className="aiAvatarMini">
-                <span className="sparkle">✦</span>
+
+                <span className="sparkle">
+                  ✦
+                </span>
+
               </div>
 
+
               <div className="aiMessageBubble glassCard">
+
                 <p>
                   Congratulations! ✨
                   <br />
-                  For a shaadi, I recommend something elegant, festive and camera-ready. Here are some outfit ideas curated just for you.
+
+                  For a shaadi, I recommend something
+                  elegant, festive and camera-ready.
+
+                  Here are some outfit ideas curated
+                  just for you.
                 </p>
-                <span className="bubbleTime">10:31 AM</span>
+
+                <span className="bubbleTime">
+                  10:31 AM
+                </span>
+
               </div>
+
             </motion.div>
 
-            {/* Interactive Carousel Card: Top Picks for Shaadi */}
+
+
+            {/* =================================================
+                IMAGE RESPONSE CARDS
+            ================================================= */}
+
             <motion.div
               className="topPicksCard glassCard"
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.3 }}
+              initial={{
+                opacity: 0,
+                y: 20,
+              }}
+              animate={{
+                opacity: 1,
+                y: 0,
+              }}
+              transition={{
+                duration: 0.6,
+                delay: 0.3,
+              }}
             >
+
+              {/* HEADER */}
+
               <div className="topPicksHeader">
-                <h3>Top Picks for Shaadi</h3>
+
+                <h3>
+                  Top Picks for Shaadi
+                </h3>
+
+
                 <div className="topPicksActions">
-                  <button className="viewAllBtn">View All</button>
-                  <button className="scrollNextBtn" aria-label="Next picks">
+
+                  <button
+                    type="button"
+                    className="viewAllBtn"
+                  >
+                    View All
+                  </button>
+
+
+                  <button
+                    type="button"
+                    className="scrollNextBtn"
+                    aria-label="Next picks"
+                  >
                     <FiChevronRight />
                   </button>
+
                 </div>
+
               </div>
 
-              {/* 3 Outfit Product Cards Row */}
+
+
+              {/* =================================================
+                  OUTFIT CARDS
+              ================================================= */}
+
               <div className="picksGrid">
+
                 {picks.map((item) => (
-                  <div key={item.id} className="pickCard">
+
+                  <div
+                    key={item.id}
+                    className="pickCard"
+                  >
+
+                    {/* IMAGE */}
+
                     <div className="pickImageWrapper">
-                      <img src={item.image} alt={item.title} className="pickImg" />
+
+                      <img
+                        src={item.image}
+                        alt={item.title}
+                        className="pickImg"
+                      />
+
+
+                      {/* WISHLIST */}
 
                       <button
-                        className={`heartFab ${item.isLiked ? "active" : ""}`}
-                        onClick={(e) => toggleLike(item.id, e)}
+                        type="button"
+                        className={`heartFab ${
+                          item.isLiked
+                            ? "active"
+                            : ""
+                        }`}
+                        onClick={(e) =>
+                          toggleLike(item.id, e)
+                        }
                         aria-label="Save look"
                       >
-                        <FiHeart fill={item.isLiked ? "#b99563" : "none"} color={item.isLiked ? "#b99563" : "#6b6b6b"} />
+
+                        <FiHeart
+                          fill={
+                            item.isLiked
+                              ? "#b99563"
+                              : "none"
+                          }
+                          color={
+                            item.isLiked
+                              ? "#b99563"
+                              : "#6b6b6b"
+                          }
+                        />
+
                       </button>
+
                     </div>
+
+
+
+                    {/* =================================================
+                        CARD DETAILS
+                    ================================================= */}
 
                     <div className="pickDetails">
-                      <strong className="pickTitle">{item.title}</strong>
-                      <small className="pickSub">{item.subtitle}</small>
+
+                      <strong className="pickTitle">
+                        {item.title}
+                      </strong>
+
+
+                      <small className="pickSub">
+                        {item.subtitle}
+                      </small>
+
 
                       <div className="pickTagRow">
-                        <span className="dot" style={{ backgroundColor: item.dotColor }} />
-                        <span className="tagName">{item.tag}</span>
+
+                        <span
+                          className="dot"
+                          style={{
+                            backgroundColor:
+                              item.dotColor,
+                          }}
+                        />
+
+
+                        <span className="tagName">
+                          {item.tag}
+                        </span>
+
                       </div>
+
+
+
+                      {/* =============================================
+                          TRY THEM ON ME
+                      ============================================= */}
+
+                      <button
+                        type="button"
+                        className="cardTryOnBtn"
+                        onClick={() =>
+                          handleTryOn(item)
+                        }
+                      >
+
+                        <HangerIcon />
+
+                        <span>
+                          Try them on me
+                        </span>
+
+                      </button>
+
                     </div>
+
                   </div>
+
                 ))}
+
               </div>
+
             </motion.div>
 
-            {/* AI Follow-up Prompt Bubble */}
-            <motion.div
-              className="chatMessageRow aiRow"
-              initial={{ opacity: 0, y: 15 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: 0.45 }}
-            >
-              <div className="aiFollowUpBubble glassCard">
-                <span>Would you like to try any of these on virtually?</span>
-                <span className="bubbleTime">10:32 AM</span>
-              </div>
-            </motion.div>
 
-            {/* Quick Action Chips Row */}
+
+            {/* =================================================
+                RESPONSE ACTIONS
+                TRY ON REMOVED FROM HERE
+            ================================================= */}
+
             <motion.div
               className="actionChipsRow"
-              initial={{ opacity: 0, y: 15 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: 0.55 }}
+              initial={{
+                opacity: 0,
+                y: 15,
+              }}
+              animate={{
+                opacity: 1,
+                y: 0,
+              }}
+              transition={{
+                duration: 0.5,
+                delay: 0.5,
+              }}
             >
-              <button className="actionChipBtn primaryChip" onClick={() => navigate("/try-on")}>
-                <HangerIcon /> Try them on me
-              </button>
 
-              <button className="actionChipBtn">
+              <button
+                type="button"
+                className="actionChipBtn"
+              >
                 👜 Show accessories
               </button>
 
-              <button className="actionChipBtn">
+
+              <button
+                type="button"
+                className="actionChipBtn"
+              >
                 🎨 More color options
               </button>
+
             </motion.div>
+
+
+
+            {/* =================================================
+                DYNAMIC CHAT MESSAGES
+            ================================================= */}
+
+            {messages.map((msg) => (
+
+              <motion.div
+                key={msg.id}
+                className={`chatMessageRow ${
+                  msg.sender === "user"
+                    ? "userRow"
+                    : "aiRow"
+                }`}
+                initial={{
+                  opacity: 0,
+                  y: 15,
+                }}
+                animate={{
+                  opacity: 1,
+                  y: 0,
+                }}
+                transition={{
+                  duration: 0.4,
+                }}
+              >
+
+                {/* AI AVATAR */}
+
+                {msg.sender === "ai" && (
+
+                  <div className="aiAvatarMini">
+
+                    <span className="sparkle">
+                      ✦
+                    </span>
+
+                  </div>
+
+                )}
+
+
+                {/* MESSAGE */}
+
+                <div
+                  className={
+                    msg.sender === "user"
+                      ? "userMessageBubble"
+                      : "aiMessageBubble glassCard"
+                  }
+                >
+
+                  <p>
+                    {msg.text}
+                  </p>
+
+
+                  <span className="bubbleTime">
+                    {msg.time}
+                  </span>
+
+                </div>
+
+              </motion.div>
+
+            ))}
 
           </div>
 
-          {/* Bottom Fixed Input Bar */}
-          <form className="inputBarWrapper" onSubmit={handleSend}>
+
+
+          {/* =====================================================
+              INPUT BAR
+          ===================================================== */}
+
+          <form
+            className="inputBarWrapper"
+            onSubmit={handleSend}
+          >
+
             <div className="inputPill glassCard">
-              <span className="inputSparkleIcon">✦</span>
+
+              <span className="inputSparkleIcon">
+                ✦
+              </span>
+
+
               <input
                 type="text"
                 placeholder="Ask me anything about style..."
                 value={inputText}
-                onChange={(e) => setInputText(e.target.value)}
+                onChange={(e) =>
+                  setInputText(e.target.value)
+                }
               />
-              <button type="submit" className="sendBtn" aria-label="Send query">
+
+
+              <button
+                type="submit"
+                className="sendBtn"
+                aria-label="Send query"
+              >
+
                 <FiArrowUp />
+
               </button>
+
             </div>
+
+
             <p className="inputSubtext">
-              AI suggestions are personalized and may vary. Always trust your style.
+              AI suggestions are personalized and may
+              vary. Always trust your style.
             </p>
+
           </form>
+
         </main>
-       </div>
+
+      </div>
+
     </div>
   );
 }

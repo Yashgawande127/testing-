@@ -706,24 +706,534 @@
 /* --------------------------------------------------------------------------
    7. RESPONSIVE BREAKPOINTS
    -------------------------------------------------------------------------- */
-@media (max-width: 800px) {
+
+/* ==========================
+   LARGE LAPTOP
+========================== */
+@media (max-width: 1200px) {
   .profilePage {
-    padding-top: 125px;
+    width: min(100% - 48px, 1440px);
+    padding: 125px 0 55px;
   }
+
   .profileLayout {
-    grid-template-columns: 1fr;
+    grid-template-columns: 340px minmax(0, 1fr);
     gap: 24px;
+    max-width: 1000px;
   }
-  .optionsGrid {
-    grid-template-columns: 1fr;
+
+  .profilePage .glassCard {
+    padding: 30px 26px !important;
   }
 }
 
+
+/* ==========================
+   TABLET
+========================== */
+@media (max-width: 900px) {
+  .profilePage {
+    width: min(100% - 36px, 1440px);
+    padding: 115px 0 50px;
+  }
+
+  .profileLayout {
+    grid-template-columns: 1fr;
+    gap: 22px;
+    max-width: 760px;
+  }
+
+  .profileCard {
+    max-width: 100%;
+  }
+
+  .profileStats {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .preferencesCard {
+    gap: 18px !important;
+  }
+
+  .optionsGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .chipGroup {
+    flex-wrap: wrap;
+  }
+
+  .linkButtons {
+    flex-wrap: wrap;
+  }
+
+  .modalContainer {
+    max-width: min(620px, calc(100vw - 40px));
+  }
+}
+
+
+/* ==========================
+   SMALL TABLET
+========================== */
+@media (max-width: 768px) {
+  .profilePage {
+    width: min(100% - 28px, 1440px);
+    padding: 105px 0 44px;
+  }
+
+  .profilePage .glassCard {
+    padding: 24px 22px !important;
+    border-radius: 22px !important;
+  }
+
+  .profileAvatar {
+    width: 88px;
+    height: 88px;
+    font-size: 34px;
+  }
+
+  .badgeIcon {
+    width: 26px;
+    height: 26px;
+    font-size: 13px;
+  }
+
+  .profileCard h2 {
+    font-size: 23px;
+  }
+
+  .prefCardHeader {
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+
+  .prefCardHeader h3 {
+    font-size: 17px;
+  }
+
+  .colorPalette {
+    flex-wrap: wrap;
+  }
+
+  .toastNotification {
+    top: 92px;
+    max-width: calc(100% - 32px);
+    text-align: center;
+    justify-content: center;
+  }
+
+  .modalOverlay {
+    padding: 16px;
+    align-items: center;
+  }
+
+  .modalContainer {
+    max-width: 100%;
+    max-height: calc(100dvh - 32px);
+    padding: 24px;
+    border-radius: 22px;
+  }
+
+  .modalHeader {
+    gap: 12px;
+  }
+
+  .optionsGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .modalFooter {
+    flex-wrap: wrap;
+  }
+}
+
+
+/* ==========================
+   MOBILE
+========================== */
 @media (max-width: 640px) {
+  .profilePage {
+    width: min(100% - 20px, 1440px);
+    padding: 96px 0 38px;
+  }
+
+  .profileLayout {
+    gap: 16px;
+  }
+
+  .profilePage .glassCard {
+    padding: 20px 18px !important;
+    border-radius: 20px !important;
+  }
+
+  .profilePage .glassCard:hover {
+    transform: none !important;
+  }
+
+  .profileAvatar {
+    width: 82px;
+    height: 82px;
+    font-size: 31px;
+  }
+
+  .profileCard {
+    gap: 14px !important;
+  }
+
+  .profileCard h2 {
+    font-size: 21px;
+  }
+
+  .membershipTag {
+    font-size: 11px;
+    padding: 5px 12px;
+    text-align: center;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .profileStats {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 6px;
+    padding: 14px 8px;
+    border-radius: 16px;
+  }
+
+  .statBox {
+    min-width: 0;
+  }
+
+  .statBox strong {
+    font-size: 17px;
+  }
+
+  .statBox small {
+    font-size: 10px;
+    line-height: 1.25;
+    display: block;
+  }
+
+  .actionBtn {
+    min-height: 44px;
+    height: auto;
+    padding: 10px 14px;
+  }
+
+  .prefCardHeader {
+    align-items: flex-start;
+  }
+
+  .prefCardHeader h3 {
+    font-size: 16px;
+    line-height: 1.35;
+  }
+
+  .editHeaderBtn {
+    min-height: 36px;
+    padding: 7px 12px;
+    flex-shrink: 0;
+  }
+
+  .prefBadgeRow {
+    gap: 7px;
+  }
+
+  .prefPill,
+  .skinToneBadge,
+  .stylePrefBadge {
+    max-width: 100%;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+
+  .skinToneBadge,
+  .stylePrefBadge {
+    width: 100%;
+  }
+
   .linkButtons {
     flex-direction: column;
+    align-items: stretch;
   }
-  .linkButtons button {
+
+  .linkButtons .primaryBtn,
+  .linkButtons .secondaryBtn {
     width: 100%;
+    min-height: 44px;
+    height: auto;
+    padding: 10px 16px;
+  }
+
+  .toastNotification {
+    top: 82px;
+    width: calc(100% - 24px);
+    max-width: 420px;
+    padding: 10px 16px;
+    font-size: 12px;
+    border-radius: 18px;
+  }
+
+  .modalOverlay {
+    padding: 10px;
+    align-items: flex-end;
+  }
+
+  .modalContainer {
+    width: 100%;
+    max-height: calc(100dvh - 20px);
+    padding: 20px 16px;
+    border-radius: 22px 22px 12px 12px;
+  }
+
+  .modalContainer.smallModal,
+  .logoutModal {
+    max-width: 100%;
+  }
+
+  .modalHeader {
+    margin-bottom: 16px;
+    padding-bottom: 14px;
+  }
+
+  .modalHeader h3 {
+    font-size: 16px;
+  }
+
+  .modalHeader p {
+    font-size: 11px;
+    line-height: 1.45;
+  }
+
+  .closeModalBtn {
+    width: 34px;
+    height: 34px;
+    flex-shrink: 0;
+  }
+
+  .modalBody {
+    gap: 16px;
+  }
+
+  .chipGroup {
+    gap: 8px;
+  }
+
+  .modalChip {
+    flex: 1 1 auto;
+    min-height: 38px;
+    padding: 8px 12px;
+    text-align: center;
+  }
+
+  .optionCard {
+    padding: 12px;
+  }
+
+  .skinSwatchesRow {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .skinSwatchItem {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .inputFieldGroup input {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .modalFooter {
+    flex-direction: column-reverse;
+    align-items: stretch;
+  }
+
+  .modalFooter .primaryBtn,
+  .modalFooter .secondaryBtn {
+    width: 100%;
+    min-height: 44px;
+    height: auto;
+  }
+
+  .logoutModal {
+    padding-top: 24px;
+    padding-bottom: 24px;
+  }
+
+  .logoutActions {
+    flex-direction: column-reverse;
+  }
+
+  .logoutActions button {
+    width: 100%;
+    min-height: 44px;
+    height: auto;
+  }
+}
+
+
+/* ==========================
+   SMALL MOBILE
+========================== */
+@media (max-width: 480px) {
+  .profilePage {
+    width: min(100% - 16px, 1440px);
+    padding: 88px 0 32px;
+  }
+
+  .profilePage .glassCard {
+    padding: 18px 14px !important;
+    border-radius: 18px !important;
+  }
+
+  .profileAvatar {
+    width: 76px;
+    height: 76px;
+    font-size: 28px;
+  }
+
+  .badgeIcon {
+    width: 24px;
+    height: 24px;
+    font-size: 12px;
+  }
+
+  .profileCard h2 {
+    font-size: 20px;
+  }
+
+  .profileStats {
+    grid-template-columns: 1fr;
+    gap: 8px;
+    padding: 12px;
+  }
+
+  .statBox {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    text-align: left;
+    padding-bottom: 8px;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+  }
+
+  .statBox:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+  }
+
+  .statBox strong {
+    font-size: 16px;
+  }
+
+  .prefCardHeader {
+    flex-direction: column;
+  }
+
+  .editHeaderBtn {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .prefPill {
+    width: 100%;
+    text-align: center;
+  }
+
+  .skinSwatchesRow {
+    grid-template-columns: 1fr;
+  }
+
+  .modalContainer {
+    padding: 18px 14px;
+  }
+
+  .modalHeader h3 {
+    font-size: 15px;
+  }
+
+  .logoutIconCircle {
+    width: 54px;
+    height: 54px;
+    font-size: 21px;
+  }
+
+  .logoutModal h3 {
+    font-size: 18px;
+  }
+
+  .logoutModal p {
+    font-size: 12px;
+  }
+}
+
+
+/* ==========================
+   VERY SMALL MOBILE
+========================== */
+@media (max-width: 360px) {
+  .profilePage {
+    width: min(100% - 12px, 1440px);
+  }
+
+  .profilePage .glassCard {
+    padding-left: 12px !important;
+    padding-right: 12px !important;
+  }
+
+  .profileAvatar {
+    width: 70px;
+    height: 70px;
+    font-size: 25px;
+  }
+
+  .membershipTag {
+    font-size: 10px;
+  }
+
+  .modalOverlay {
+    padding: 6px;
+  }
+
+  .modalContainer {
+    max-height: calc(100dvh - 12px);
+    padding: 16px 12px;
+  }
+}
+
+
+/* ==========================
+   TOUCH DEVICES
+========================== */
+@media (hover: none) {
+  .profilePage .glassCard:hover,
+  .actionBtn.secondary:hover,
+  .actionBtn.danger:hover,
+  .editHeaderBtn:hover,
+  .closeModalBtn:hover,
+  .dangerConfirmBtn:hover {
+    transform: none !important;
+  }
+}
+
+
+/* ==========================
+   REDUCED MOTION
+========================== */
+@media (prefers-reduced-motion: reduce) {
+  .profilePage .glassCard,
+  .actionBtn,
+  .editHeaderBtn,
+  .closeModalBtn,
+  .modalChip,
+  .optionCard,
+  .skinSwatchItem,
+  .inputFieldGroup input,
+  .dangerConfirmBtn {
+    transition: none !important;
   }
 }

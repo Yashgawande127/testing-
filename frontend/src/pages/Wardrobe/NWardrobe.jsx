@@ -15,6 +15,7 @@ import {
   FiShoppingBag,
   FiZap,
 } from "react-icons/fi";
+import { wardrobeClothes } from "../../data/clothingMaster";
 import "./NWardrobe.css";
 
 // Asset Image Imports
@@ -29,6 +30,128 @@ import sunglassesImg from "../../assets/wardrobe_sunglasses.png";
 import scarfImg from "../../assets/wardrobe_silk_scarf.png";
 import compositeImg from "../../assets/wardrobe_outfit_composite.png";
 import showcaseImg from "../../assets/fashion_ai_login_stage.png";
+const INITIAL_GARMENT_ITEMS = [
+  {
+    id: 1,
+    title: "Ivory Tailored Blazer",
+    category: "Outerwear",
+    image: blazerImg,
+    isLiked: false,
+  },
+  {
+    id: 2,
+    title: "Satin Cowl Dress",
+    category: "Dresses",
+    image: dressImg,
+    isLiked: false,
+  },
+  {
+    id: 3,
+    title: "Linen Relaxed Shirt",
+    category: "Tops",
+    image: knitImg,
+    isLiked: false,
+  },
+  {
+    id: 4,
+    title: "Pleated Wide Pants",
+    category: "Bottoms",
+    image: blazerImg,
+    isLiked: false,
+  },
+  {
+    id: 5,
+    title: "Black Evening Gown",
+    category: "Dresses",
+    image: showcaseImg,
+    isLiked: false,
+  },
+  {
+    id: 6,
+    title: "Beige Trench Coat",
+    category: "Outerwear",
+    image: trenchImg,
+    isLiked: false,
+  },
+  {
+    id: 7,
+    title: "Ribbed Knit Top",
+    category: "Tops",
+    image: knitImg,
+    isLiked: false,
+  },
+  {
+    id: 8,
+    title: "Tan Leather Tote",
+    category: "Bags",
+    image: bagImg,
+    isLiked: false,
+  },
+  {
+    id: 9,
+    title: "Nude Pointed Heels",
+    category: "Shoes",
+    image: heelsImg,
+    isLiked: false,
+  },
+  {
+    id: 10,
+    title: "Gold Pendant Necklace",
+    category: "Accessories",
+    image: pendantImg,
+    isLiked: false,
+  },
+  {
+    id: 11,
+    title: "Oversized Sunglasses",
+    category: "Accessories",
+    image: sunglassesImg,
+    isLiked: false,
+  },
+  {
+    id: 12,
+    title: "Silk Printed Scarf",
+    category: "Accessories",
+    image: scarfImg,
+    isLiked: false,
+  },
+
+  /* =========================================================
+     TRADITIONAL ITEMS FROM CLOTHING MASTER
+  ========================================================= */
+
+  ...wardrobeClothes.map((item) => ({
+    id: item.id,
+    title: item.title,
+    category: item.category,
+    subCategory: item.subCategory,
+    style: item.style,
+    occasion: item.occasion,
+    image: item.image,
+    tags: item.tags,
+    isLiked: item.isLiked,
+  })),
+];
+const SIDEBAR_CATEGORIES = [
+  { name: "All Items", count: 133, key: "All", type: "All" },
+  { name: "Tops", count: 22, key: "Tops", type: "Tops" },
+  { name: "Bottoms", count: 18, key: "Bottoms", type: "Bottoms" },
+  { name: "Dresses", count: 16, key: "Dresses", type: "Dresses" },
+  { name: "Outerwear", count: 14, key: "Outerwear", type: "Outerwear" },
+
+  {
+    name: "Traditional",
+    count: wardrobeClothes.length,
+    key: "Traditional",
+    type: "Traditional",
+  },
+
+  { name: "Shoes", count: 12, key: "Shoes", type: "Shoes" },
+  { name: "Bags", count: 8, key: "Bags", type: "Bags" },
+  { name: "Accessories", count: 10, key: "Accessories", type: "Accessories" },
+  { name: "Activewear", count: 8, key: "Activewear", type: "Activewear" },
+];
+
 
 // SVG Category Icons Component
 const CategorySVG = ({ type }) => {
@@ -66,6 +189,13 @@ const CategorySVG = ({ type }) => {
           <path d="M16 2l4 4-2 16H6L4 6l4-4 4 3 4-3zM12 5v17" />
         </svg>
       );
+    case "Traditional":
+      return (
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+          <path d="M8 3h8l2 5-3 13H9L6 8l2-5z" />
+          <path d="M9 8h6" />
+        </svg>
+      );
     case "Shoes":
       return (
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
@@ -95,35 +225,6 @@ const CategorySVG = ({ type }) => {
       return <FiShoppingBag size={16} />;
   }
 };
-
-// 12 Initial Garment Items (Matching reference image 100%)
-const INITIAL_GARMENT_ITEMS = [
-  { id: 1, title: "Ivory Tailored Blazer", category: "Outerwear", image: blazerImg, isLiked: false },
-  { id: 2, title: "Satin Cowl Dress", category: "Dresses", image: dressImg, isLiked: false },
-  { id: 3, title: "Linen Relaxed Shirt", category: "Tops", image: knitImg, isLiked: false },
-  { id: 4, title: "Pleated Wide Pants", category: "Bottoms", image: blazerImg, isLiked: false },
-  { id: 5, title: "Black Evening Gown", category: "Dresses", image: showcaseImg, isLiked: false },
-  { id: 6, title: "Beige Trench Coat", category: "Outerwear", image: trenchImg, isLiked: false },
-  { id: 7, title: "Ribbed Knit Top", category: "Tops", image: knitImg, isLiked: false },
-  { id: 8, title: "Tan Leather Tote", category: "Bags", image: bagImg, isLiked: false },
-  { id: 9, title: "Nude Pointed Heels", category: "Shoes", image: heelsImg, isLiked: false },
-  { id: 10, title: "Gold Pendant Necklace", category: "Accessories", image: pendantImg, isLiked: false },
-  { id: 11, title: "Oversized Sunglasses", category: "Accessories", image: sunglassesImg, isLiked: false },
-  { id: 12, title: "Silk Printed Scarf", category: "Accessories", image: scarfImg, isLiked: false },
-];
-
-// Sidebar Categories List
-const SIDEBAR_CATEGORIES = [
-  { name: "All Items", count: 128, key: "All", type: "All" },
-  { name: "Tops", count: 22, key: "Tops", type: "Tops" },
-  { name: "Bottoms", count: 18, key: "Bottoms", type: "Bottoms" },
-  { name: "Dresses", count: 16, key: "Dresses", type: "Dresses" },
-  { name: "Outerwear", count: 14, key: "Outerwear", type: "Outerwear" },
-  { name: "Shoes", count: 12, key: "Shoes", type: "Shoes" },
-  { name: "Bags", count: 8, key: "Bags", type: "Bags" },
-  { name: "Accessories", count: 10, key: "Accessories", type: "Accessories" },
-  { name: "Activewear", count: 8, key: "Activewear", type: "Activewear" },
-];
 
 // Initial 4 Selected Items for "YOUR SELECTION"
 const INITIAL_SELECTION = [
@@ -159,11 +260,28 @@ export default function NWardrobe() {
     setSelectedItems([]);
   };
 
-  // Filter items by category & search
+  // Filter items by category, tab & search
   const filteredGarments = garments.filter((g) => {
-    const matchesCategory = activeCategory === "All" || g.category === activeCategory;
-    const matchesSearch = g.title.toLowerCase().includes(searchQuery.toLowerCase());
-    return matchesCategory && matchesSearch;
+    const normalizedSearch = searchQuery.trim().toLowerCase();
+
+    const matchesCategory =
+      activeCategory === "All" || g.category === activeCategory;
+
+    const matchesTab =
+      activeTab === "All Items" ||
+      (activeTab === "Favorites" && g.isLiked) ||
+      activeTab === "Recently Added";
+
+    const matchesSearch =
+      normalizedSearch === "" ||
+      g.title?.toLowerCase().includes(normalizedSearch) ||
+      g.category?.toLowerCase().includes(normalizedSearch) ||
+      g.subCategory?.toLowerCase().includes(normalizedSearch) ||
+      g.style?.toLowerCase().includes(normalizedSearch) ||
+      g.occasion?.toLowerCase().includes(normalizedSearch) ||
+      g.tags?.some((tag) => tag.toLowerCase().includes(normalizedSearch));
+
+    return matchesCategory && matchesTab && matchesSearch;
   });
 
   return (
@@ -359,7 +477,10 @@ export default function NWardrobe() {
                 <div className="garmentInfoRow">
                   <div className="garmentText">
                     <strong className="garmentTitle">{item.title}</strong>
-                    <small className="garmentCat">{item.category}</small>
+                    <small className="garmentCat">
+                      {item.category}
+                      {item.occasion && ` • ${item.occasion}`}
+                    </small>
                   </div>
 
                   <button className="optionsBtn" aria-label="Garment options">

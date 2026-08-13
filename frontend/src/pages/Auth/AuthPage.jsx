@@ -40,8 +40,22 @@ export default function AuthPage({ initialMode = "login" }) {
       setTimeout(() => setNotification(null), 3000);
       return;
     }
-    setNotification({ type: "success", message: isSignUp ? "Account created! Starting style setup..." : "Signed in! Starting style setup..." });
-    setTimeout(() => { setNotification(null); setShowOnboarding(true); }, 600);
+
+    localStorage.setItem("isAuthenticated", "true");
+
+    if (isSignUp) {
+      setNotification({ type: "success", message: "Account created! Starting style setup..." });
+      setTimeout(() => {
+        setNotification(null);
+        setShowOnboarding(true);
+      }, 600);
+    } else {
+      setNotification({ type: "success", message: "Signed in successfully! Redirecting to Dashboard..." });
+      setTimeout(() => {
+        setNotification(null);
+        navigate("/dashboard");
+      }, 600);
+    }
   };
 
   return (
@@ -178,7 +192,7 @@ export default function AuthPage({ initialMode = "login" }) {
 
             {!isSignUp && (
               <div className="forgotPasswordWrapper">
-                <button type="button" className="forgotPasswordLink" onClick={() => alert("Password reset instructions have been sent to your email.")}>
+                <button type="button" className="forgotPasswordLink" onClick={() => navigate("/forgot-password")}>
                   Forgot password?
                 </button>
               </div>

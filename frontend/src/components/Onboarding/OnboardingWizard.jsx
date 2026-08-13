@@ -105,6 +105,7 @@ export default function OnboardingWizard({ userEmail = "", onComplete }) {
       
       // Save profile data to localStorage for Dashboard personalization
       localStorage.setItem("userStyleProfile", JSON.stringify(profileData));
+      localStorage.setItem("isAuthenticated", "true");
 
       setTimeout(() => {
         if (onComplete) onComplete(profileData);

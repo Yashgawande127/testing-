@@ -709,40 +709,455 @@
 /* --------------------------------------------------------------------------
    8. RESPONSIVE BREAKPOINTS
    -------------------------------------------------------------------------- */
-@media (max-width: 1200px) {
+
+/* ==========================
+   LARGE LAPTOP
+========================== */
+@media (max-width: 1280px) {
+  .nWardrobePage {
+    width: min(1440px, calc(100% - 48px));
+  }
+
   .nWardrobeLayout {
-    grid-template-columns: 220px 1fr;
+    grid-template-columns: 210px minmax(0, 1fr) 250px;
+    gap: 18px;
+  }
+
+  .garmentsGrid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+  }
+
+  .garmentImageWrapper {
+    height: 180px;
+  }
+
+  .nWardrobePage .glassCard {
+    padding: 16px !important;
+  }
+}
+
+
+/* ==========================
+   LAPTOP / TABLET LANDSCAPE
+========================== */
+@media (max-width: 1120px) {
+  .nWardrobePage {
+    width: min(100% - 40px, 1440px);
+    padding-top: 100px;
+  }
+
+  .nWardrobeLayout {
+    grid-template-columns: 210px minmax(0, 1fr);
+    gap: 18px;
   }
 
   .nWardrobeRight {
     grid-column: 1 / -1;
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
-  }
-}
-
-@media (max-width: 900px) {
-  .nWardrobeLayout {
-    grid-template-columns: 1fr;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
   }
 
   .garmentsGrid {
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .toolbarRow {
+    align-items: stretch;
+  }
+
+  .searchBoxWrapper {
+    min-width: 240px;
+  }
+
+  .filterGroup {
+    flex-wrap: wrap;
+  }
+}
+
+
+/* ==========================
+   TABLET
+========================== */
+@media (max-width: 900px) {
+  .nWardrobePage {
+    width: min(100% - 32px, 1440px);
+    padding: 94px 0 50px;
+  }
+
+  .nWardrobeHeader {
+    margin-bottom: 20px;
+  }
+
+  .nWardrobeLayout {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .nWardrobeSidebar {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+  }
+
+  .nWardrobeSidebar > * {
+    min-width: 0;
+  }
+
+  .nWardrobeSidebar .addNewItemBtn {
+    grid-column: 1 / -1;
+  }
+
+  .categoryList {
+    gap: 6px;
+  }
+
+  .toolbarRow {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .searchBoxWrapper {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .filterGroup {
+    width: 100%;
+  }
+
+  .filterChipBtn,
+  .sortChipBtn {
+    flex: 1 1 140px;
+    justify-content: center;
+  }
+
+  .tabsRow {
+    gap: 18px;
+    overflow-x: auto;
+    overflow-y: hidden;
+    white-space: nowrap;
+    padding-bottom: 10px;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .tabBtn {
+    flex: 0 0 auto;
+  }
+
+  .garmentsGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+  }
+
+  .garmentImageWrapper {
+    height: 240px;
+  }
+
+  .nWardrobeRight {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .nWardrobeRight > *:last-child {
+    grid-column: 1 / -1;
+  }
+
+  .wardrobeBottomBanner {
+    gap: 18px;
+    padding: 16px 22px !important;
+  }
+}
+
+
+/* ==========================
+   LARGE MOBILE
+========================== */
+@media (max-width: 700px) {
+  .nWardrobePage {
+    width: min(100% - 28px, 1440px);
+    padding: 88px 0 44px;
+  }
+
+  .nWardrobeHeader h1 {
+    font-size: clamp(26px, 7vw, 32px);
+    line-height: 1.15;
+    flex-wrap: wrap;
+  }
+
+  .nWardrobeHeader p {
+    font-size: 13px;
+    line-height: 1.55;
+  }
+
+  .nWardrobeSidebar {
+    grid-template-columns: 1fr;
+  }
+
+  .overviewGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .filterGroup {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .filterChipBtn,
+  .sortChipBtn {
+    width: 100%;
+    min-width: 0;
+    padding: 0 12px;
+  }
+
+  .garmentsGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .garmentImageWrapper {
+    height: clamp(280px, 82vw, 430px);
+  }
+
+  .garmentTitle {
+    white-space: normal;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    line-height: 1.35;
   }
 
   .nWardrobeRight {
     grid-template-columns: 1fr;
   }
-}
 
-@media (max-width: 640px) {
-  .garmentsGrid {
-    grid-template-columns: 1fr;
+  .nWardrobeRight > *:last-child {
+    grid-column: auto;
+  }
+
+  .todayOutfitCard,
+  .suggestionsHeader,
+  .selectionHeader {
+    min-width: 0;
+  }
+
+  .selectedItemsRow {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .suggestionsRow {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 
   .wardrobeBottomBanner {
     flex-direction: column !important;
+    align-items: stretch !important;
     gap: 14px;
-    text-align: center;
+    text-align: left;
+    padding: 16px !important;
+  }
+
+  .bannerLeft {
+    width: 100%;
+    align-items: flex-start;
+  }
+
+  .bannerText {
+    min-width: 0;
+  }
+
+  .improveWardrobeBtn {
+    width: 100%;
+    justify-content: center;
+  }
+}
+
+
+/* ==========================
+   SMALL MOBILE
+========================== */
+@media (max-width: 480px) {
+  .nWardrobePage {
+    width: min(100% - 20px, 1440px);
+    padding: 82px 0 38px;
+  }
+
+  .nWardrobeHeader h1 {
+    font-size: 25px;
+  }
+
+  .nWardrobeHeader .titleSparkle {
+    font-size: 17px;
+  }
+
+  .nWardrobeHeader p {
+    font-size: 12.5px;
+  }
+
+  .nWardrobePage .glassCard {
+    padding: 14px !important;
+    border-radius: 18px !important;
+  }
+
+  .sectionSubhead {
+    font-size: 10px;
+    margin-bottom: 10px;
+  }
+
+  .overviewGrid {
+    gap: 10px;
+  }
+
+  .overviewText strong {
+    font-size: 16px;
+  }
+
+  .overviewText small {
+    font-size: 9.5px;
+  }
+
+  .categoryListItem {
+    padding: 10px 11px;
+  }
+
+  .toolbarRow {
+    gap: 10px;
+  }
+
+  .searchBoxWrapper {
+    height: 44px;
+    border-radius: 16px;
+  }
+
+  .filterGroup {
+    grid-template-columns: 1fr;
+  }
+
+  .filterChipBtn,
+  .sortChipBtn {
+    height: 42px;
+    border-radius: 16px;
+  }
+
+  .tabsRow {
+    gap: 14px;
+  }
+
+  .garmentsGrid {
+    gap: 14px;
+  }
+
+  .garmentCard {
+    border-radius: 18px !important;
+  }
+
+  .garmentImageWrapper {
+    height: clamp(250px, 95vw, 390px);
+  }
+
+  .garmentInfoRow {
+    padding: 12px;
+  }
+
+  .selectedItemsRow {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 6px;
+  }
+
+  .suggestionsRow {
+    gap: 6px;
+  }
+
+  .outfitCompositeImageWrapper {
+    height: clamp(190px, 60vw, 260px);
+  }
+
+  .bannerLeft {
+    gap: 10px;
+  }
+
+  .bannerIconCircle {
+    width: 38px;
+    height: 38px;
+    flex-shrink: 0;
+  }
+
+  .bannerText strong {
+    font-size: 13px;
+  }
+
+  .bannerText p {
+    font-size: 11px;
+    line-height: 1.45;
+  }
+}
+
+
+/* ==========================
+   VERY SMALL MOBILE
+========================== */
+@media (max-width: 360px) {
+  .nWardrobePage {
+    width: min(100% - 16px, 1440px);
+  }
+
+  .nWardrobeHeader h1 {
+    font-size: 23px;
+  }
+
+  .overviewGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .selectedItemsRow {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .suggestionsRow {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .suggestionsRow > :last-child {
+    grid-column: 1 / -1;
+  }
+}
+
+
+/* ==========================
+   TOUCH DEVICE OPTIMIZATION
+========================== */
+@media (hover: none) {
+  .garmentCard:hover {
+    transform: none !important;
+  }
+
+  .garmentCard:hover .garmentImg {
+    transform: none;
+  }
+
+  .addNewItemBtn:hover,
+  .generateLookBtn:hover,
+  .improveWardrobeBtn:hover,
+  .filterChipBtn:hover,
+  .sortChipBtn:hover {
+    transform: none;
+  }
+}
+
+
+/* ==========================
+   REDUCED MOTION
+========================== */
+@media (prefers-reduced-motion: reduce) {
+  .garmentCard,
+  .garmentImg,
+  .addNewItemBtn,
+  .generateLookBtn,
+  .improveWardrobeBtn,
+  .filterChipBtn,
+  .sortChipBtn,
+  .categoryListItem,
+  .clearAllBtn {
+    transition: none !important;
   }
 }

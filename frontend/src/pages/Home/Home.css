@@ -1625,3 +1625,667 @@ ul {
 
    font-size: 15px;
 }
+
+/* =========================================================
+   RESPONSIVE BREAKPOINTS
+========================================================= */
+
+/* =========================================================
+   LARGE LAPTOP
+========================================================= */
+@media (max-width: 1280px) {
+   .heroSection {
+      width: min(100% - 48px, 1440px);
+      grid-template-columns: 1fr 1fr;
+      gap: 34px;
+      padding-top: 105px;
+   }
+
+   .heroRight {
+      grid-column: 1 / -1;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+   }
+
+   .heroCenter {
+      min-height: 680px;
+   }
+
+   .fashionShowcase {
+      height: 650px;
+   }
+
+   .fashionArch {
+      width: 430px;
+      height: 570px;
+   }
+
+   .heroCards {
+      left: -40px;
+   }
+
+   .home .heroCards .glassCard {
+      width: 310px;
+      height: 170px;
+   }
+
+   .recommendationSection,
+   .featureSection,
+   .footer {
+      width: min(100% - 48px, 1400px);
+   }
+
+   .recommendationGrid,
+   .featureGrid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+   }
+
+   .recommendationCard.large {
+      grid-column: span 1;
+   }
+
+   .ctaSection {
+      width: min(100% - 48px, 1300px);
+   }
+}
+
+
+/* =========================================================
+   TABLET / SMALL LAPTOP
+========================================================= */
+@media (max-width: 1024px) {
+   .heroSection {
+      grid-template-columns: 1fr;
+      width: min(100% - 40px, 1440px);
+      padding-top: 100px;
+      gap: 42px;
+   }
+
+   .heroLeft {
+      align-items: center;
+      text-align: center;
+   }
+
+   .heroLeft p {
+      max-width: 650px;
+   }
+
+   .heroButtons {
+      justify-content: center;
+      flex-wrap: wrap;
+   }
+
+   .heroCenter {
+      min-height: 680px;
+   }
+
+   .heroCards {
+      left: 20px;
+   }
+
+   .heroRight {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+   }
+
+   .recommendationSection,
+   .featureSection,
+   .ctaSection {
+      margin-top: 100px;
+      margin-bottom: 100px;
+   }
+
+   .sectionHeading,
+   .featureHeader {
+      margin-bottom: 48px;
+   }
+
+   .recommendationCard,
+   .recommendationCard.large,
+   .recommendationCard:not(.large) {
+      min-height: 460px;
+   }
+
+   .featureBox {
+      padding: 30px 24px;
+   }
+
+   .ctaCard {
+      padding: 72px 50px;
+   }
+
+   .footer {
+      margin-top: 90px;
+   }
+}
+
+
+/* =========================================================
+   TABLET PORTRAIT
+========================================================= */
+@media (max-width: 820px) {
+   .heroSection {
+      width: min(100% - 32px, 1440px);
+      padding-top: 94px;
+   }
+
+   .heroLeft h1 {
+      font-size: clamp(46px, 10vw, 70px);
+      margin-bottom: 26px;
+   }
+
+   .heroLeft p {
+      font-size: 18px;
+      margin-bottom: 30px;
+   }
+
+   .primaryBtn,
+   .secondaryBtn {
+      min-height: 54px;
+      height: auto;
+      padding: 12px 26px;
+      font-size: 15px;
+   }
+
+   .heroCenter {
+      min-height: 610px;
+   }
+
+   .fashionShowcase {
+      height: 590px;
+   }
+
+   .fashionArch {
+      width: 390px;
+      height: 530px;
+   }
+
+   .platform {
+      width: 280px;
+   }
+
+   .heroCards {
+      left: 0;
+   }
+
+   .home .heroCards .glassCard {
+      width: 280px;
+      height: 155px;
+      padding: 18px 20px;
+   }
+
+   .scoreCard {
+      left: -20px;
+      top: 95px;
+   }
+
+   .profileCard {
+      left: -20px;
+      top: 290px;
+   }
+
+   .scoreCard h2 {
+      font-size: 46px;
+   }
+
+   .heroRight {
+      grid-template-columns: 1fr;
+   }
+
+   .featureCard {
+      max-width: 680px;
+      width: 100%;
+      margin: 0 auto;
+   }
+
+   .recommendationSection,
+   .featureSection,
+   .footer {
+      width: min(100% - 32px, 1400px);
+   }
+
+   .recommendationGrid,
+   .featureGrid {
+      grid-template-columns: 1fr;
+   }
+
+   .recommendationCard,
+   .recommendationCard.large,
+   .recommendationCard:not(.large) {
+      min-height: 430px;
+   }
+
+   .ctaSection {
+      width: min(100% - 32px, 1300px);
+   }
+
+   .ctaCard {
+      padding: 58px 34px;
+      border-radius: 30px;
+   }
+
+   .footer {
+      flex-direction: column;
+      align-items: flex-start;
+   }
+}
+
+
+/* =========================================================
+   LARGE MOBILE
+========================================================= */
+@media (max-width: 640px) {
+   .heroSection {
+      width: min(100% - 24px, 1440px);
+      padding: 86px 0 10px;
+      gap: 34px;
+   }
+
+   .heroLeft h1 {
+      font-size: clamp(40px, 12vw, 56px);
+      line-height: 1;
+      letter-spacing: -1px;
+   }
+
+   .heroLeft p {
+      font-size: 16px;
+      line-height: 1.6;
+      margin-bottom: 24px;
+   }
+
+   .heroButtons {
+      width: 100%;
+      flex-direction: column;
+      align-items: stretch;
+   }
+
+   .heroButtons .primaryBtn,
+   .heroButtons .secondaryBtn {
+      width: 100%;
+   }
+
+   .heroCenter {
+      min-height: 520px;
+   }
+
+   .fashionShowcase {
+      height: 500px;
+   }
+
+   .fashionArch {
+      width: min(100%, 330px);
+      height: 460px;
+      border-radius: 180px 180px 28px 28px;
+   }
+
+   .fashionArch::before {
+      inset: 14px;
+   }
+
+   .platform {
+      width: 230px;
+      height: 30px;
+      bottom: 24px;
+   }
+
+   .heroCards {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 0;
+      transform: none;
+      pointer-events: none;
+   }
+
+   .home .heroCards .glassCard {
+      width: 210px;
+      height: 125px;
+      padding: 14px 16px;
+      border-radius: 18px;
+      pointer-events: auto;
+   }
+
+   .scoreCard {
+      left: 0;
+      top: 28px;
+   }
+
+   .profileCard {
+      left: auto;
+      right: 0;
+      top: 180px;
+   }
+
+   .scoreCard small {
+      font-size: 10px;
+   }
+
+   .scoreCard h2 {
+      font-size: 34px;
+   }
+
+   .scoreGraph {
+      height: 34px;
+      margin-top: 10px;
+   }
+
+   .profileCard h3 {
+      font-size: 14px;
+      margin-bottom: 7px;
+   }
+
+   .profileCard p {
+      font-size: 10px;
+      margin-bottom: 12px;
+   }
+
+   .palette {
+      gap: 6px;
+   }
+
+   .palette span {
+      width: 18px;
+      height: 18px;
+   }
+
+   .featureCard {
+      padding: 16px;
+      border-radius: 18px;
+   }
+
+   .featureIcon {
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      font-size: 20px;
+   }
+
+   .featureCard h4 {
+      font-size: 16px;
+   }
+
+   .featureCard p {
+      font-size: 12px;
+   }
+
+   .recommendationSection,
+   .featureSection {
+      width: min(100% - 24px, 1400px);
+      margin: 78px auto;
+   }
+
+   .sectionHeading,
+   .featureHeader {
+      margin-bottom: 34px;
+   }
+
+   .sectionTag {
+      padding: 8px 16px;
+      font-size: 11px;
+      margin-bottom: 16px;
+   }
+
+   .sectionHeading h2,
+   .featureHeader h2 {
+      font-size: clamp(32px, 10vw, 44px);
+   }
+
+   .sectionHeading p,
+   .featureHeader p {
+      font-size: 15px;
+      line-height: 1.6;
+   }
+
+   .recommendationCard,
+   .recommendationCard.large,
+   .recommendationCard:not(.large) {
+      min-height: 390px;
+      border-radius: 24px;
+   }
+
+   .cardContent {
+      padding: 20px;
+   }
+
+   .cardContent h3 {
+      font-size: 22px;
+   }
+
+   .cardContent button {
+      width: 46px;
+      height: 46px;
+      font-size: 18px;
+   }
+
+   .featureBox {
+      padding: 24px 20px;
+      border-radius: 24px;
+   }
+
+   .featureBox svg {
+      width: 54px;
+      height: 54px;
+      padding: 13px;
+      margin-bottom: 18px;
+   }
+
+   .featureBox h3 {
+      font-size: 20px;
+      margin-bottom: 10px;
+   }
+
+   .featureBox p {
+      font-size: 14px;
+   }
+
+   .ctaSection {
+      width: min(100% - 24px, 1300px);
+      margin: 86px auto;
+   }
+
+   .ctaCard {
+      padding: 48px 22px;
+      border-radius: 26px;
+   }
+
+   .ctaCard h2 {
+      font-size: clamp(32px, 10vw, 44px);
+   }
+
+   .ctaCard p {
+      font-size: 15px;
+      line-height: 1.6;
+      margin-bottom: 28px;
+   }
+
+   .ctaCard .primaryBtn {
+      width: 100%;
+   }
+
+   .footer {
+      width: min(100% - 24px, 1400px);
+      margin: 72px auto 36px;
+      padding-top: 36px;
+   }
+
+   .footerLinks {
+      width: 100%;
+      flex-wrap: wrap;
+      gap: 16px 22px;
+   }
+
+   .footerLogo {
+      font-size: 28px;
+   }
+
+   .footerLinks a,
+   .footer p {
+      font-size: 14px;
+   }
+}
+
+
+/* =========================================================
+   SMALL MOBILE
+========================================================= */
+@media (max-width: 480px) {
+   .heroSection {
+      width: min(100% - 18px, 1440px);
+      padding-top: 80px;
+   }
+
+   .heroLeft h1 {
+      font-size: 38px;
+   }
+
+   .heroLeft p {
+      font-size: 14px;
+   }
+
+   .heroCenter {
+      min-height: 460px;
+   }
+
+   .fashionShowcase {
+      height: 445px;
+   }
+
+   .fashionArch {
+      width: 290px;
+      height: 410px;
+   }
+
+   .home .heroCards .glassCard {
+      width: 180px;
+      height: 112px;
+      padding: 12px 13px;
+   }
+
+   .scoreCard {
+      top: 22px;
+   }
+
+   .profileCard {
+      top: 155px;
+   }
+
+   .scoreCard h2 {
+      font-size: 29px;
+   }
+
+   .recommendationSection,
+   .featureSection {
+      width: min(100% - 18px, 1400px);
+   }
+
+   .recommendationCard,
+   .recommendationCard.large,
+   .recommendationCard:not(.large) {
+      min-height: 350px;
+   }
+
+   .cardContent {
+      flex-direction: column;
+      align-items: flex-start;
+   }
+
+   .cardContent button {
+      align-self: flex-end;
+   }
+
+   .ctaSection {
+      width: min(100% - 18px, 1300px);
+   }
+
+   .footer {
+      width: min(100% - 18px, 1400px);
+   }
+
+   .footerLinks {
+      flex-direction: column;
+      align-items: flex-start;
+   }
+}
+
+
+/* =========================================================
+   VERY SMALL MOBILE
+========================================================= */
+@media (max-width: 360px) {
+   .heroSection {
+      width: min(100% - 14px, 1440px);
+   }
+
+   .heroLeft h1 {
+      font-size: 34px;
+   }
+
+   .fashionArch {
+      width: 260px;
+      height: 380px;
+   }
+
+   .heroCenter {
+      min-height: 430px;
+   }
+
+   .home .heroCards .glassCard {
+      width: 162px;
+      height: 104px;
+   }
+
+   .scoreCard h2 {
+      font-size: 26px;
+   }
+
+   .recommendationSection,
+   .featureSection,
+   .ctaSection,
+   .footer {
+      width: min(100% - 14px, 1400px);
+   }
+}
+
+
+/* =========================================================
+   TOUCH DEVICES
+========================================================= */
+@media (hover: none) {
+   .primaryBtn:hover,
+   .secondaryBtn:hover,
+   .home .heroCards .glassCard:hover,
+   .fashionArch:hover img,
+   .featureCard:hover,
+   .recommendationCard:hover,
+   .featureBox:hover,
+   .ctaCard .primaryBtn:hover,
+   .cardContent button:hover {
+      transform: none !important;
+   }
+}
+
+
+/* =========================================================
+   REDUCED MOTION
+========================================================= */
+@media (prefers-reduced-motion: reduce) {
+   .floating,
+   .floatingSlow,
+   .heroLeft,
+   .heroCenter,
+   .heroRight,
+   .liveDot {
+      animation: none !important;
+   }
+
+   .primaryBtn,
+   .secondaryBtn,
+   .home .heroCards .glassCard,
+   .fashionArch img,
+   .featureCard,
+   .recommendationCard,
+   .featureBox,
+   .cardContent button {
+      transition: none !important;
+   }
+}
