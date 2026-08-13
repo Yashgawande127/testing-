@@ -245,4 +245,3 @@ GitHub: https://github.com/Sak1162)
 
 LinkedIn: https://linkedin.com/sakshi-parte-
 
-Email: partesakshi01@gmail.com
