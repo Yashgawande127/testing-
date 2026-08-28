@@ -100,7 +100,7 @@ router.post('/', protect, async (req, res) => {
         console.log(`Forwarding images to Python service at ${pythonServiceUrl}...`);
         
         const inferenceController = new AbortController();
-        const inferenceTimeout = setTimeout(() => inferenceController.abort(), 240000); // 4 minutes timeout
+        const inferenceTimeout = setTimeout(() => inferenceController.abort(), 165000); // 2 minutes 45 seconds timeout
 
         const response = await fetch(pythonServiceUrl, {
           method: 'POST',
