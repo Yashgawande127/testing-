@@ -1,5 +1,6 @@
 const express = require('express');
 const router = express.Router();
+const mongoose = require('mongoose');
 const Outfit = require('../models/Outfit');
 const TryOnHistory = require('../models/TryOnHistory');
 const { protect } = require('../middleware/auth');
@@ -69,58 +70,103 @@ router.post('/', protect, async (req, res) => {
       pythonServiceUrl += '/';
     }
 
+    // A. Connectivity Check (Lightweight GET check to Python service root)
+    let isPythonReachable = false;
     try {
-      console.log(`Forwarding images to Python service at ${pythonServiceUrl}...`);
-      const response = await fetch(pythonServiceUrl, {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json'
-        },
-        body: JSON.stringify({
-          personImage: personImageUrl,
-          outfitImage: outfitImageUrl,
-          pipeline: pipeline || undefined,
-          category: category || undefined
-        })
+      const serviceUrlObj = new URL(pythonServiceUrl);
+      const healthCheckUrl = serviceUrlObj.origin + '/';
+      console.log(`Performing quick connectivity check to Python service root: ${healthCheckUrl}`);
+
+      const healthController = new AbortController();
+      const healthTimeout = setTimeout(() => healthController.abort(), 4000); // 4-second quick check
+
+      const healthResponse = await fetch(healthCheckUrl, {
+        method: 'GET',
+        signal: healthController.signal
       });
 
-      if (response.ok) {
-        const data = await response.json();
-        
-        // Map snake_case fields from Python service to camelCase
-        if (data.result_image_url) {
-          data.resultImageUrl = data.result_image_url;
-        }
-        if (data.result_image) {
-          data.resultImage = data.result_image;
-        }
-
-        if (data.resultImageUrl) {
-          resultImageUrl = data.resultImageUrl;
-        } else if (data.resultImage) {
-          console.log('Received result base64 from Python, uploading to Cloudinary...');
-          resultImageUrl = await uploadBase64Image(data.resultImage, 'aistyler_results');
-        } else {
-          throw new Error('No result image field in Python service response');
-        }
-        console.log('Try-on successful via Python service!');
-      } else {
-        throw new Error(`Python service returned status code ${response.status}`);
+      clearTimeout(healthTimeout);
+      if (healthResponse.ok) {
+        isPythonReachable = true;
+        console.log('Python service is alive and reachable.');
       }
-    } catch (error) {
-      console.warn('Python service connection failed:', error.message);
-      console.log('Falling back to simulated/mock try-on result URL...');
-      // Simulated output: user's face/body mixed with the outfit. For fallback, we return the outfit image or person image
+    } catch (err) {
+      console.warn('Python service connectivity check failed:', err.message);
+    }
+
+    if (isPythonReachable) {
+      // B. Full Try-on Inference Request
+      try {
+        console.log(`Forwarding images to Python service at ${pythonServiceUrl}...`);
+        
+        const inferenceController = new AbortController();
+        const inferenceTimeout = setTimeout(() => inferenceController.abort(), 240000); // 4 minutes timeout
+
+        const response = await fetch(pythonServiceUrl, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json'
+          },
+          body: JSON.stringify({
+            personImage: personImageUrl,
+            outfitImage: outfitImageUrl,
+            pipeline: pipeline || undefined,
+            category: category || undefined
+          }),
+          signal: inferenceController.signal
+        });
+
+        clearTimeout(inferenceTimeout);
+
+        if (response.ok) {
+          const data = await response.json();
+          
+          // Map snake_case fields from Python service to camelCase
+          if (data.result_image_url) {
+            data.resultImageUrl = data.result_image_url;
+          }
+          if (data.result_image) {
+            data.resultImage = data.result_image;
+          }
+
+          if (data.resultImageUrl) {
+            resultImageUrl = data.resultImageUrl;
+          } else if (data.resultImage) {
+            console.log('Received result base64 from Python, uploading to Cloudinary...');
+            resultImageUrl = await uploadBase64Image(data.resultImage, 'aistyler_results');
+          } else {
+            throw new Error('No result image field in Python service response');
+          }
+          console.log('Try-on successful via Python service!');
+        } else {
+          throw new Error(`Python service returned status code ${response.status}`);
+        }
+      } catch (error) {
+        console.warn('Python service inference failed:', error.message);
+        console.log('Falling back to simulated/mock try-on result URL...');
+        resultImageUrl = outfitImageUrl;
+      }
+    } else {
+      console.log('Python service not reachable. Falling back to simulated/mock try-on result URL...');
       resultImageUrl = outfitImageUrl;
     }
 
     // 4. Save attempt details to TryOnHistory
-    const tryOnRecord = await TryOnHistory.create({
-      userId: req.user.id,
-      outfitId: outfit ? outfit._id : undefined,
-      personImageUrl,
-      resultImageUrl
-    });
+    let tryOnRecord = null;
+    try {
+      if (mongoose.connection.readyState === 1) {
+        tryOnRecord = await TryOnHistory.create({
+          userId: req.user.id,
+          outfitId: outfit ? outfit._id : undefined,
+          personImageUrl,
+          resultImageUrl
+        });
+      } else {
+        console.warn('MongoDB not connected, skipping try-on history save');
+      }
+    } catch (dbError) {
+      console.warn('Failed to save try-on history record:', dbError.message);
+    }
 
     res.status(200).json({
       success: true,
