@@ -4,7 +4,6 @@ import { useLocation, useNavigate } from "react-router-dom";
 
 import {
   FiUploadCloud,
-  FiImage,
   FiCheck,
   FiRotateCw,
   FiHeart,
@@ -12,25 +11,42 @@ import {
   FiRefreshCw,
   FiTrash2,
   FiChevronDown,
+  FiUser,
 } from "react-icons/fi";
 
 import ThreeTryOn from "../../components/ThreeTryOn";
 import "./TryOnPage.css";
 
+const toBase64 = (file) =>
+  new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.readAsDataURL(file);
+    reader.onload = () => resolve(reader.result);
+    reader.onerror = (error) => reject(error);
+  });
+
 export default function TryOnPage() {
   const navigate = useNavigate();
   const location = useLocation();
 
+  const userFileInputRef = useRef(null);
   const fileInputRef = useRef(null);
 
-  // Outfit received from AI Stylist page
   const stylistOutfit = location.state?.selectedOutfit || null;
 
   const [uploadedOutfit, setUploadedOutfit] = useState(null);
   const [outfitPreview, setOutfitPreview] = useState(null);
 
+  const [userPhoto, setUserPhoto] = useState(null);
+  const [userPreview, setUserPreview] = useState(null);
+
   const [tryOnStatus, setTryOnStatus] = useState("ready");
-  // ready | analyzing | generating | completed
+  // ready | analyzing | generating | completed | error
+  const [tryOnResult, setTryOnResult] = useState(null);
+  const [tryOnError, setTryOnError] = useState("");
+
+  const [selectedPipeline, setSelectedPipeline] = useState("mask-free");
+  const [selectedCategory, setSelectedCategory] = useState("overall");
 
   const [advancedOpen, setAdvancedOpen] = useState(false);
 
@@ -60,27 +76,26 @@ export default function TryOnPage() {
   }, [stylistOutfit]);
 
   // =========================================================
-  // FILE SELECT
+  // OUTFIT FILE HANDLERS
   // =========================================================
 
   const handleFileSelect = (event) => {
     const file = event.target.files?.[0];
-
     if (!file) return;
 
-    const allowedTypes = [
-      "image/jpeg",
-      "image/png",
-      "image/webp",
-    ];
-
+    const allowedTypes = ["image/jpeg", "image/png", "image/webp"];
     if (!allowedTypes.includes(file.type)) {
       alert("Please upload JPG, PNG or WEBP image.");
       return;
     }
 
-    const previewUrl = URL.createObjectURL(file);
+    const MAX_FILE_SIZE = 5 * 1024 * 1024; // 5MB
+    if (file.size > MAX_FILE_SIZE) {
+      alert("Selected image is too large. Please select an image smaller than 5MB.");
+      return;
+    }
 
+    const previewUrl = URL.createObjectURL(file);
     setUploadedOutfit({
       name: file.name,
       category: "Uploaded Outfit",
@@ -89,65 +104,55 @@ export default function TryOnPage() {
       file,
       image: previewUrl,
     });
-
     setOutfitPreview(previewUrl);
-
     setTryOnStatus("ready");
   };
-
-  // =========================================================
-  // DRAG & DROP
-  // =========================================================
-
-  const handleDragOver = (event) => {
-    event.preventDefault();
-  };
-
-  const handleDrop = (event) => {
-    event.preventDefault();
-
-    const file = event.dataTransfer.files?.[0];
-
-    if (!file) return;
-
-    const allowedTypes = [
-      "image/jpeg",
-      "image/png",
-      "image/webp",
-    ];
-
-    if (!allowedTypes.includes(file.type)) {
-      alert("Please upload JPG, PNG or WEBP image.");
-      return;
-    }
-
-    const previewUrl = URL.createObjectURL(file);
-
-    setUploadedOutfit({
-      name: file.name,
-      category: "Uploaded Outfit",
-      subtitle: "Ready for AI Try-On",
-      source: "Upload",
-      file,
-      image: previewUrl,
-    });
-
-    setOutfitPreview(previewUrl);
-
-    setTryOnStatus("ready");
-  };
-
-  // =========================================================
-  // REMOVE OUTFIT
-  // =========================================================
 
   const handleRemoveOutfit = () => {
     setUploadedOutfit(null);
     setOutfitPreview(null);
     setTryOnStatus("ready");
-
     if (fileInputRef.current) {
       fileInputRef.current.value = "";
+    }
+  };
+
+  // =========================================================
+  // USER PHOTO HANDLERS
+  // =========================================================
+
+  const handleUserFileSelect = (event) => {
+    const file = event.target.files?.[0];
+    if (!file) return;
+
+    const allowedTypes = ["image/jpeg", "image/png", "image/webp"];
+    if (!allowedTypes.includes(file.type)) {
+      alert("Please upload JPG, PNG or WEBP image.");
+      return;
+    }
+
+    const MAX_FILE_SIZE = 5 * 1024 * 1024; // 5MB
+    if (file.size > MAX_FILE_SIZE) {
+      alert("Selected portrait image is too large. Please select an image smaller than 5MB.");
+      return;
+    }
+
+    const previewUrl = URL.createObjectURL(file);
+    setUserPhoto({
+      name: file.name,
+      file,
+      image: previewUrl,
+    });
+    setUserPreview(previewUrl);
+    setTryOnStatus("ready");
+  };
+
+  const handleRemoveUserPhoto = () => {
+    setUserPhoto(null);
+    setUserPreview(null);
+    setTryOnStatus("ready");
+    if (userFileInputRef.current) {
+      userFileInputRef.current.value = "";
     }
   };
 
@@ -156,18 +161,76 @@ export default function TryOnPage() {
   // Later replace this with actual API
   // =========================================================
 
-  const handleGenerateTryOn = () => {
-    if (!uploadedOutfit) return;
+  const handleGenerateTryOn = async () => {
+    if (!uploadedOutfit || !userPreview) {
+      alert("Please upload your portrait and select an outfit first.");
+      return;
+    }
 
     setTryOnStatus("analyzing");
+    setTryOnError("");
 
-    setTimeout(() => {
+    try {
+      const token = localStorage.getItem("token");
+      if (!token) {
+        throw new Error("You must be logged in to perform Virtual Try-On.");
+      }
+
+      // Convert person image to Base64
+      let personBase64 = "";
+      if (userPhoto && userPhoto.file) {
+        personBase64 = await toBase64(userPhoto.file);
+      } else {
+        personBase64 = userPreview;
+      }
+
+      // Convert outfit image to Base64 (if custom uploaded)
+      let outfitBase64 = "";
+      if (uploadedOutfit.file) {
+        outfitBase64 = await toBase64(uploadedOutfit.file);
+      }
+
+      const payload = {
+        personImage: personBase64,
+        outfitName: !uploadedOutfit.file ? uploadedOutfit.name : undefined,
+        outfitImage: uploadedOutfit.file ? outfitBase64 : undefined,
+        pipeline: selectedPipeline,
+        category: selectedCategory,
+      };
+
       setTryOnStatus("generating");
-    }, 1200);
 
-    setTimeout(() => {
+      const controller = new AbortController();
+      const timeoutId = setTimeout(() => controller.abort(), 180000); // 3 minutes timeout
+
+      const response = await fetch("http://localhost:5000/api/tryon", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "Authorization": `Bearer ${token}`
+        },
+        body: JSON.stringify(payload),
+        signal: controller.signal
+      });
+
+      clearTimeout(timeoutId);
+      const data = await response.json();
+
+      if (!response.ok) {
+        throw new Error(data.message || "Failed to generate virtual try-on result.");
+      }
+
+      setTryOnResult(data.resultImageUrl);
       setTryOnStatus("completed");
-    }, 3200);
+    } catch (error) {
+      console.error(error);
+      if (error.name === "AbortError") {
+        setTryOnError("Request timed out. Virtual try-on inference took too long. Please try again.");
+      } else {
+        setTryOnError(error.message || "Failed to complete virtual try-on.");
+      }
+      setTryOnStatus("error");
+    }
   };
 
   // =========================================================
@@ -175,6 +238,7 @@ export default function TryOnPage() {
   // =========================================================
 
   const handleResetTryOn = () => {
+    setTryOnResult(null);
     setTryOnStatus("ready");
   };
 
@@ -355,7 +419,7 @@ export default function TryOnPage() {
         >
 
           {/* =================================================
-              UPLOAD OUTFIT
+              UPLOAD USER PHOTO
           ================================================= */}
 
           <div className="controlCard glassCard">
@@ -363,25 +427,23 @@ export default function TryOnPage() {
             <div className="controlCardHeader">
               <div>
                 <span className="sectionEyebrow">
-                  YOUR OUTFIT
+                  YOUR PHOTO
                 </span>
 
                 <h3>
-                  <FiImage />
-                  Upload Outfit
+                  <FiUser />
+                  Upload Your Photo
                 </h3>
               </div>
             </div>
 
 
-            {!outfitPreview ? (
+            {!userPreview ? (
 
               <div
                 className="outfitUploadZone"
-                onDragOver={handleDragOver}
-                onDrop={handleDrop}
                 onClick={() =>
-                  fileInputRef.current?.click()
+                  userFileInputRef.current?.click()
                 }
               >
 
@@ -390,11 +452,11 @@ export default function TryOnPage() {
                 </div>
 
                 <h4>
-                  Upload Your Outfit
+                  Upload Your Portrait
                 </h4>
 
                 <p>
-                  Drag & drop an outfit image here
+                  Drag & drop your portrait photo here
                   or click to browse
                 </p>
 
@@ -404,10 +466,10 @@ export default function TryOnPage() {
                   onClick={(event) => {
                     event.stopPropagation();
 
-                    fileInputRef.current?.click();
+                    userFileInputRef.current?.click();
                   }}
                 >
-                  Browse Outfit
+                  Browse Portrait
                 </button>
 
                 <small>
@@ -416,25 +478,25 @@ export default function TryOnPage() {
 
               </div>
 
-            ) : (
+) : (
 
               <div className="uploadedOutfitCard">
 
                 <div className="uploadedImageWrapper">
 
                   <img
-                    src={outfitPreview}
+                    src={userPreview}
                     alt={
-                      uploadedOutfit?.name ||
-                      "Uploaded outfit"
+                      userPhoto?.name ||
+                      "User portrait"
                     }
                   />
 
                   <button
                     type="button"
                     className="removeOutfitBtn"
-                    onClick={handleRemoveOutfit}
-                    aria-label="Remove outfit"
+                    onClick={handleRemoveUserPhoto}
+                    aria-label="Remove portrait"
                   >
                     <FiTrash2 />
                   </button>
@@ -446,36 +508,22 @@ export default function TryOnPage() {
 
                   <div className="readyStatus">
                     <FiCheck />
-                    Ready for Virtual Try-On
+                    Model Ready
                   </div>
 
                   <h4>
-                    {uploadedOutfit?.name}
+                    {userPhoto?.name}
                   </h4>
-
-                  {uploadedOutfit?.subtitle && (
-                    <p>
-                      {uploadedOutfit.subtitle}
-                    </p>
-                  )}
-
-                  <small>
-                    {uploadedOutfit?.source ===
-                    "AI Stylist"
-                      ? "Imported from AI Stylist"
-                      : "Uploaded from your device"}
-                  </small>
-
 
                   <button
                     type="button"
                     className="replaceOutfitBtn"
                     onClick={() =>
-                      fileInputRef.current?.click()
+                      userFileInputRef.current?.click()
                     }
                   >
                     <FiRefreshCw />
-                    Replace Outfit
+                    Replace Photo
                   </button>
 
                 </div>
@@ -486,14 +534,16 @@ export default function TryOnPage() {
 
 
             <input
-              ref={fileInputRef}
+              ref={userFileInputRef}
               type="file"
               accept="image/png,image/jpeg,image/webp"
               hidden
-              onChange={handleFileSelect}
+              onChange={handleUserFileSelect}
             />
 
           </div>
+
+
 
 
           {/* =================================================
@@ -628,6 +678,61 @@ export default function TryOnPage() {
                   height: "auto",
                 }}
               >
+
+                {/* PIPELINE SELECTION */}
+                <div className="advancedGroup">
+                  <small className="advancedLabel">
+                    Try-On Pipeline Mode
+                  </small>
+                  <div className="advancedOptions">
+                    {[
+                      { id: "mask-free", label: "Mask-Free (Fast)" },
+                      { id: "masked", label: "Masked (Precise)" }
+                    ].map((mode) => (
+                      <button
+                        type="button"
+                        key={mode.id}
+                        className={`advancedChip ${
+                          selectedPipeline === mode.id
+                            ? "active"
+                            : ""
+                        }`}
+                        onClick={() => setSelectedPipeline(mode.id)}
+                      >
+                        {mode.label}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+
+                {/* CATEGORY OVERRIDE */}
+                {selectedPipeline === "masked" && (
+                  <div className="advancedGroup">
+                    <small className="advancedLabel">
+                      Garment Category
+                    </small>
+                    <div className="advancedOptions">
+                      {[
+                        { id: "overall", label: "Full Outfit / Saree" },
+                        { id: "upper", label: "Upper Body / Kurti" },
+                        { id: "lower", label: "Lower Body / Pants" }
+                      ].map((cat) => (
+                        <button
+                          type="button"
+                          key={cat.id}
+                          className={`advancedChip ${
+                            selectedCategory === cat.id
+                              ? "active"
+                              : ""
+                          }`}
+                          onClick={() => setSelectedCategory(cat.id)}
+                        >
+                          {cat.label}
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+                )}
 
                 {/* FABRIC */}
 
@@ -769,6 +874,7 @@ export default function TryOnPage() {
             }`}
             disabled={
               !uploadedOutfit ||
+              !userPreview ||
               tryOnStatus === "analyzing" ||
               tryOnStatus === "generating"
             }
@@ -851,14 +957,26 @@ export default function TryOnPage() {
               </div>
 
 
-              {tryOnStatus === "completed" && (
+              <div className="studioTopActions">
+                {tryOnStatus === "completed" && (
+                  <span className="tryOnCompleteBadge">
+                    <FiCheck />
+                    Try-On Ready
+                  </span>
+                )}
 
-                <span className="tryOnCompleteBadge">
-                  <FiCheck />
-                  Try-On Ready
-                </span>
-
-              )}
+                {uploadedOutfit && (
+                  <button
+                    type="button"
+                    className="changeOutfitBtn"
+                    onClick={() => fileInputRef.current?.click()}
+                    title="Upload different outfit"
+                  >
+                    <FiUploadCloud />
+                    <span>Change Outfit</span>
+                  </button>
+                )}
+              </div>
 
             </div>
 
@@ -866,164 +984,161 @@ export default function TryOnPage() {
             {/* ===============================================
                 3D CANVAS
             =============================================== */}
-
             <div className="studioCanvasContainer">
-
               <ThreeTryOn />
 
+              {/* Laser Scanline for Active Operations */}
+              {(tryOnStatus === "analyzing" || tryOnStatus === "generating") && (
+                <div className="studioScanline" />
+              )}
 
               {/* NO OUTFIT */}
-
               {!uploadedOutfit && (
-
                 <div className="studioStateOverlay emptyState">
-
                   <div className="studioStateIcon">
                     <FiUploadCloud />
                   </div>
-
-                  <h3>
-                    Upload an Outfit to Start
-                  </h3>
-
+                  <h3>Upload or Select Outfit</h3>
                   <p>
-                    Your digital avatar is ready.
-                    Add an outfit image to begin your
-                    virtual try-on.
+                    Your digital avatar is ready. Upload an outfit image here or select one from the AI Stylist recommendations to begin.
                   </p>
-
                   <button
                     type="button"
                     className="studioUploadBtn"
-                    onClick={() =>
-                      fileInputRef.current?.click()
-                    }
+                    onClick={() => fileInputRef.current?.click()}
                   >
                     <FiUploadCloud />
-                    Upload Outfit
+                    <span>Upload Outfit</span>
                   </button>
-
                 </div>
-
               )}
-
 
               {/* READY */}
-
-              {uploadedOutfit &&
-                tryOnStatus === "ready" && (
-
-                  <div className="studioStateOverlay readyState">
-
-                    <div className="selectedGarmentPreview">
-
-                      <img
-                        src={outfitPreview}
-                        alt={uploadedOutfit.name}
-                      />
-
-                    </div>
-
-                    <div className="readyText">
-
-                      <FiCheck />
-
-                      <span>
-                        Outfit Ready
-                      </span>
-
-                    </div>
-
-                    <small>
-                      Click “Try This Outfit On Me”
-                      to generate the virtual fit.
-                    </small>
-
+              {uploadedOutfit && tryOnStatus === "ready" && (
+                <div className="studioStateOverlay readyState">
+                  <div className="selectedGarmentPreview">
+                    <img src={outfitPreview} alt={uploadedOutfit.name} />
                   </div>
-
-                )}
-
+                  <div className="readyText">
+                    <FiCheck />
+                    <span>Garment Detected</span>
+                  </div>
+                  <small>
+                    Click “Try This Outfit On Me” below to generate the virtual look.
+                  </small>
+                </div>
+              )}
 
               {/* ANALYZING */}
-
               {tryOnStatus === "analyzing" && (
-
                 <div className="studioStateOverlay processingState">
-
                   <span className="largeAiSpinner" />
-
-                  <h3>
-                    Analyzing Your Outfit
-                  </h3>
-
+                  <h3>Analyzing Garment Structures</h3>
                   <p>
-                    Detecting garment type, style,
-                    shape and visual details...
+                    Detecting seams, pattern details, visual textures, and dimensions...
                   </p>
-
                   <div className="processingChecklist">
-
                     <span className="active">
                       <FiCheck />
-                      Outfit detected
+                      Garment boundary analysis
                     </span>
-
-                    <span>
-                      Garment analysis
-                    </span>
-
-                    <span>
-                      Preparing avatar
-                    </span>
-
+                    <span>Fabric texture mapping</span>
+                    <span>Avatar alignment setup</span>
                   </div>
-
                 </div>
-
               )}
-
 
               {/* GENERATING */}
-
               {tryOnStatus === "generating" && (
-
                 <div className="studioStateOverlay processingState">
-
                   <span className="largeAiSpinner" />
-
-                  <h3>
-                    Creating Your Look
-                  </h3>
-
+                  <h3>Rendering Virtual Fit</h3>
                   <p>
-                    AI is matching the outfit with
-                    your 3D avatar and generating the
-                    virtual fit.
+                    Generating your try-on... this may take a minute.
                   </p>
-
+                  <p style={{ fontSize: "10px", color: "#9c938a", marginTop: "4px" }}>
+                    Rendering your look. Processing can take up to 2-3 minutes depending on server load.
+                  </p>
                   <div className="processingChecklist">
-
                     <span className="done">
                       <FiCheck />
-                      Outfit analyzed
+                      Garment boundary analysis
                     </span>
-
                     <span className="active">
                       <FiCheck />
-                      Matching proportions
+                      Draping fabric onto mesh
                     </span>
-
-                    <span>
-                      Rendering virtual fit
-                    </span>
-
+                    <span>Final render output</span>
                   </div>
-
                 </div>
-
               )}
 
+              {/* ERROR STATE */}
+              {tryOnStatus === "error" && (
+                <div className="studioStateOverlay errorState" style={{ padding: "20px" }}>
+                  <div className="studioStateIcon" style={{ background: "rgba(239, 68, 68, 0.1)", color: "#ef4444" }}>
+                    <FiRefreshCw style={{ animation: "none" }} />
+                  </div>
+                  <h3>Try-On Failed</h3>
+                  <p style={{ color: "#ef4444", marginBottom: "16px", fontSize: "11.5px", maxWidth: "260px" }}>
+                    {tryOnError}
+                  </p>
+                  <button
+                    type="button"
+                    className="studioUploadBtn"
+                    onClick={handleGenerateTryOn}
+                    style={{ background: "linear-gradient(135deg, #c6a46d 0%, #a88d65 100%)", color: "#fff" }}
+                  >
+                    <FiRefreshCw />
+                    <span>Retry Try-On</span>
+                  </button>
+                </div>
+              )}
+
+              {/* COMPLETED VIRTUAL FIT RESULT */}
+              {tryOnStatus === "completed" && tryOnResult && (
+                <div className="studioStateOverlay completedState">
+                  <div className="tryOnComparisonGrid">
+                    <div className="comparisonCard">
+                      <span className="comparisonLabel">Original Portrait</span>
+                      <div className="comparisonImageWrapper">
+                        <img src={userPreview} alt="Original portrait" />
+                      </div>
+                    </div>
+                    <div className="comparisonCard">
+                      <span className="comparisonLabel">Selected Garment</span>
+                      <div className="comparisonImageWrapper">
+                        <img src={outfitPreview} alt="Selected garment" />
+                      </div>
+                    </div>
+                    <div className="comparisonCard resultCard">
+                      <span className="comparisonLabel highlight">AI Try-On Result</span>
+                      <div className="comparisonImageWrapper resultWrapper">
+                        <img src={tryOnResult} alt="Virtual try-on result" />
+                      </div>
+                    </div>
+                  </div>
+                  <div className="tryOnMetricsGrid">
+                    <div className="metricPill">
+                      <span className="metricLabel">Fabric drape</span>
+                      <span className="metricVal">{selectedFabric} finish</span>
+                    </div>
+                    <div className="metricPill">
+                      <span className="metricLabel">Avatar fit</span>
+                      <span className="metricVal">{selectedFit} fit</span>
+                    </div>
+                  </div>
+                </div>
+              )}
             </div>
+
+            <input
+              ref={fileInputRef}
+              type="file"
+              accept="image/png,image/jpeg,image/webp"
+              hidden
+              onChange={handleFileSelect}
+            />
 
 
             {/* ===============================================
