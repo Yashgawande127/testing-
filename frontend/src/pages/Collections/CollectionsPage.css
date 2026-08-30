@@ -8,7 +8,7 @@
 .collectionsPage {
   width: min(1440px, 94%);
   margin: 0 auto;
-  padding: 112px 0 70px;
+  padding: 40px 0 70px;
 
   position: relative;
   z-index: 1;

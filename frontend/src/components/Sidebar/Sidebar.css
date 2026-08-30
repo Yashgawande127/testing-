@@ -1,0 +1,402 @@
+/* ==========================================================================
+   VERTICAL SIDEBAR STYLES (Sidebar.css)
+   Fixed vertical left sidebar navigation system with collapsible desktop mode
+   and responsive mobile slide-over drawer.
+   ========================================================================== */
+
+.sidebar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  width: 260px;
+  background: #181715;
+  border-right: 1px solid rgba(255, 255, 255, 0.08);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  z-index: 1000;
+  transition: width 0.3s cubic-bezier(0.16, 1, 0.3, 1), transform 0.3s ease;
+  box-shadow: 10px 0 30px rgba(0, 0, 0, 0.25);
+  box-sizing: border-box;
+}
+
+.sidebar.collapsed {
+  width: 80px;
+}
+
+/* --------------------------------------------------------------------------
+   1. SIDEBAR HEADER & BRAND LOGO
+   -------------------------------------------------------------------------- */
+.sidebarHeader {
+  padding: 22px 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.brandWrapper {
+  cursor: pointer;
+  overflow: hidden;
+}
+
+.brandLogo {
+  font-size: 17px;
+  font-weight: 800;
+  color: #ffffff;
+  letter-spacing: 1px;
+  white-space: nowrap;
+}
+
+.brandTagline {
+  font-size: 8.5px;
+  color: #85827c;
+  letter-spacing: 1.2px;
+  font-weight: 600;
+  margin-top: 2px;
+  white-space: nowrap;
+}
+
+.collapseToggleDesktop {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: #dfc59a;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  flex-shrink: 0;
+}
+
+.collapseToggleDesktop:hover {
+  background: #c5a46d;
+  color: #181715;
+}
+
+/* --------------------------------------------------------------------------
+   2. SCROLLABLE NAVIGATION LIST
+   -------------------------------------------------------------------------- */
+.sidebarScrollContainer {
+  flex: 1;
+  overflow-y: auto;
+  padding: 20px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* Custom sleek scrollbar for sidebar */
+.sidebarScrollContainer::-webkit-scrollbar {
+  width: 4px;
+}
+.sidebarScrollContainer::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 4px;
+}
+
+.navSectionTitle {
+  font-size: 9px;
+  font-weight: 700;
+  color: #77746f;
+  text-transform: uppercase;
+  letter-spacing: 1.2px;
+  padding: 0 10px 8px;
+  white-space: nowrap;
+}
+
+.navGroup {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.sidebarItem {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  color: #9e9c98;
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 500;
+  position: relative;
+  transition: all 0.25s ease;
+  white-space: nowrap;
+}
+
+.sidebarItem:hover {
+  background: rgba(255, 255, 255, 0.06);
+  color: #ffffff;
+}
+
+.sidebarItem.active {
+  background: rgba(197, 164, 109, 0.14);
+  color: #dfc59a;
+  font-weight: 600;
+}
+
+.itemIcon {
+  font-size: 17px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 24px;
+}
+
+.itemText {
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.activeIndicator {
+  position: absolute;
+  right: 0;
+  top: 20%;
+  bottom: 20%;
+  width: 3px;
+  background: #c5a46d;
+  border-radius: 4px;
+}
+
+.lockBadge {
+  font-size: 11px;
+  color: #85827c;
+  margin-left: auto;
+  opacity: 0.75;
+  transition: all 0.25s ease;
+}
+
+.sidebarItem.locked:hover .lockBadge {
+  color: #dfc59a;
+  opacity: 1;
+}
+
+/* Collapsed mode layout adjustments */
+.sidebar.collapsed .sidebarHeader {
+  justify-content: center;
+  padding: 22px 10px;
+}
+
+.sidebar.collapsed .brandWrapper {
+  display: none;
+}
+
+.sidebar.collapsed .sidebarItem {
+  justify-content: center;
+  padding: 12px;
+}
+
+.sidebar.collapsed .navSectionTitle {
+  display: none;
+}
+
+/* --------------------------------------------------------------------------
+   3. SIDEBAR FOOTER / USER PROFILE CARD
+   -------------------------------------------------------------------------- */
+.sidebarFooter {
+  padding: 16px 12px;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+  background: rgba(0, 0, 0, 0.2);
+}
+
+.userCard {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  justify-content: space-between;
+}
+
+.userAvatar {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: #c5a46d;
+  color: #181715;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  flex-shrink: 0;
+  box-shadow: 0 4px 10px rgba(197, 164, 109, 0.3);
+}
+
+.userInfo {
+  flex: 1;
+  overflow: hidden;
+}
+
+.userInfo h4 {
+  font-size: 12px;
+  font-weight: 600;
+  color: #ffffff;
+  margin: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.userInfo p {
+  font-size: 9.5px;
+  color: #85827c;
+  margin: 0;
+  display: flex;
+  align-items: center;
+  white-space: nowrap;
+}
+
+.logoutBtn {
+  background: transparent;
+  border: none;
+  color: #85827c;
+  font-size: 16px;
+  cursor: pointer;
+  padding: 6px;
+  border-radius: 8px;
+  transition: color 0.2s ease, background 0.2s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.logoutBtn:hover {
+  color: #ff5252;
+  background: rgba(255, 82, 82, 0.1);
+}
+
+.authPortalBtn {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 14px;
+  border-radius: 30px;
+  background: #c5a46d;
+  color: #181715;
+  font-size: 12px;
+  font-weight: 600;
+  border: none;
+  cursor: pointer;
+  transition: background 0.3s ease;
+  white-space: nowrap;
+}
+
+.authPortalBtn:hover {
+  background: #dfc59a;
+}
+
+.sidebar.collapsed .authPortalBtn span,
+.sidebar.collapsed .userInfo {
+  display: none;
+}
+
+/* --------------------------------------------------------------------------
+   4. MOBILE RESPONSIVE TOP BAR & DRAWER
+   -------------------------------------------------------------------------- */
+.mobileTopHeader {
+  display: none;
+}
+
+.sidebarBackdrop {
+  display: none;
+}
+
+@media (max-width: 768px) {
+  .mobileTopHeader {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 56px;
+    background: #181715;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    padding: 0 20px;
+    z-index: 999;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+  }
+
+  .mobileLogo {
+    font-size: 17px;
+    font-weight: 800;
+    color: #ffffff;
+    letter-spacing: 1px;
+    cursor: pointer;
+  }
+
+  .mobileMenuBtn {
+    background: transparent;
+    border: none;
+    color: #dfc59a;
+    font-size: 22px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+  }
+
+  .sidebar {
+    transform: translateX(-100%);
+    width: 260px !important;
+    top: 56px;
+  }
+
+  .sidebar.mobileOpen {
+    transform: translateX(0);
+  }
+
+  .sidebarBackdrop {
+    display: block;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.6);
+    backdrop-filter: blur(4px);
+    z-index: 998;
+  }
+
+  .collapseToggleDesktop {
+    display: none;
+  }
+}
+
+/* ==========================
+   USER METADATA BLOCK TRANSITIONS
+   ========================== */
+.userMetadataBlock {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex: 1;
+  overflow: hidden;
+  cursor: pointer;
+}
+
+.userMetadataBlock:hover .userAvatar {
+  box-shadow: 0 6px 16px rgba(197, 164, 109, 0.5);
+  transform: scale(1.05);
+}
+
+.userMetadataBlock:hover .userInfo h4 {
+  color: #dfc59a;
+}
+
+.userAvatar {
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.userInfo h4 {
+  transition: color 0.2s ease;
+}

@@ -1,68 +1,73 @@
-import React, { useRef } from "react";
-import { Canvas, useFrame } from "@react-three/fiber";
-import { Float, Environment } from "@react-three/drei";
-
-function CrystalGem() {
-  const crystalRef = useRef();
-
-  useFrame((state) => {
-    const t = state.clock.elapsedTime;
-    if (crystalRef.current) {
-      crystalRef.current.rotation.y = t * 0.6;
-      crystalRef.current.rotation.x = Math.sin(t * 0.4) * 0.2;
-    }
-  });
-
-  return (
-    <group position={[0, -0.1, 0]}>
-      {/* Dark Metallic Pedestal Stand */}
-      <mesh position={[0, -0.75, 0]}>
-        <cylinderGeometry args={[0.5, 0.55, 0.15, 32]} />
-        <meshStandardMaterial color="#2b2622" roughness={0.2} metalness={0.9} />
-      </mesh>
-      <mesh position={[0, -0.65, 0]}>
-        <cylinderGeometry args={[0.35, 0.4, 0.08, 32]} />
-        <meshStandardMaterial color="#d4af37" roughness={0.15} metalness={0.95} />
-      </mesh>
-
-      {/* Faceted Crystal Diamond / Prism Mesh */}
-      <mesh ref={crystalRef} position={[0, 0.05, 0]}>
-        <octahedronGeometry args={[0.65, 0]} />
-        <meshPhysicalMaterial
-          color="#ffffff"
-          emissive="#ffd79e"
-          emissiveIntensity={0.6}
-          transparent
-          opacity={0.85}
-          roughness={0.05}
-          transmission={0.9}
-          ior={2.4}
-          thickness={1.2}
-          clearcoat={1}
-        />
-      </mesh>
-
-      {/* Internal Sparkle Core */}
-      <mesh position={[0, 0.05, 0]}>
-        <icosahedronGeometry args={[0.2, 0]} />
-        <meshBasicMaterial color="#ffffff" transparent opacity={0.9} />
-      </mesh>
-    </group>
-  );
-}
+import React from "react";
 
 export default function ThreeCrystal() {
   return (
-    <div style={{ width: "100%", height: "100%", position: "relative" }}>
-      <Canvas camera={{ position: [0, 0, 2.8], fov: 40 }} gl={{ antialias: true, alpha: true }}>
-        <ambientLight intensity={1.5} />
-        <directionalLight position={[3, 5, 4]} intensity={2.5} />
-        <directionalLight position={[-3, -2, -2]} intensity={0.8} color="#d4af37" />
-        <Float speed={2} rotationIntensity={0.2} floatIntensity={0.3}>
-          <CrystalGem />
-        </Float>
-        <Environment preset="studio" />
-      </Canvas>
+    <div style={{
+      width: "100%",
+      height: "100%",
+      display: "flex",
+      justifyContent: "center",
+      alignItems: "center",
+      position: "relative",
+      overflow: "hidden"
+    }}>
+      {/* Floating Sparkles & Glow */}
+      <style>{`
+        @keyframes floatGem {
+          0% { transform: translateY(0px) rotate(0deg); }
+          50% { transform: translateY(-8px) rotate(3deg); }
+          100% { transform: translateY(0px) rotate(0deg); }
+        }
+        @keyframes pulseGlow {
+          0%, 100% { opacity: 0.4; transform: scale(0.95); }
+          50% { opacity: 0.85; transform: scale(1.05); }
+        }
+        .crystalContainer {
+          animation: floatGem 4s ease-in-out infinite;
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          position: relative;
+          z-index: 2;
+        }
+        .glowBg {
+          position: absolute;
+          width: 140px;
+          height: 140px;
+          background: radial-gradient(circle, rgba(212, 175, 55, 0.22) 0%, transparent 70%);
+          filter: blur(12px);
+          animation: pulseGlow 3s ease-in-out infinite;
+          pointer-events: none;
+          z-index: 1;
+        }
+      `}</style>
+      <div className="glowBg" />
+      <div className="crystalContainer">
+        <svg width="100" height="110" viewBox="0 0 100 110" fill="none" xmlns="http://www.w3.org/2000/svg">
+          {/* Base / Pedestal in 2D */}
+          <ellipse cx="50" cy="100" rx="30" ry="8" fill="#2b2622" />
+          <ellipse cx="50" cy="98" rx="20" ry="5" fill="#d4af37" />
+          
+          {/* Crystal facets */}
+          <polygon points="50,15 75,45 50,90 25,45" fill="url(#crystalGrad)" opacity="0.85" />
+          <polygon points="50,15 75,45 50,45" fill="rgba(255, 255, 255, 0.45)" />
+          <polygon points="50,15 25,45 50,45" fill="rgba(255, 255, 255, 0.2)" />
+          <polygon points="50,90 75,45 50,45" fill="rgba(212, 175, 55, 0.35)" />
+          <polygon points="50,90 25,45 50,45" fill="rgba(212, 175, 55, 0.15)" />
+          
+          {/* Highlights & sparkle center */}
+          <polygon points="50,15 60,45 50,45" fill="rgba(255, 255, 255, 0.65)" />
+          <polygon points="50,90 60,45 50,45" fill="rgba(255, 255, 255, 0.3)" />
+          
+          <defs>
+            <linearGradient id="crystalGrad" x1="50" y1="15" x2="50" y2="90" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stopColor="#ffd79e" />
+              <stop offset="50%" stopColor="#ffffff" />
+              <stop offset="100%" stopColor="#d4af37" />
+            </linearGradient>
+          </defs>
+        </svg>
+      </div>
     </div>
   );
 }

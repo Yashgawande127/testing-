@@ -1,1406 +1,818 @@
 @import "../Home/Common.css";
 
-
 /* =========================================================
    1. MAIN PAGE CONTAINER
-========================================================= */
-
+   ========================================================= */
 .aiStylistPage {
   width: 100%;
   max-width: 1440px;
   margin: 0 auto;
-
-  /* Extra bottom space prevents the fixed input from covering content */
-  padding: 120px 40px 145px;
-
+  padding: 40px 40px 40px;
   position: relative;
   z-index: 1;
-
   box-sizing: border-box;
+  font-family: "Plus Jakarta Sans", "Inter", sans-serif;
 }
 
-
-/* =========================================================
-   GLASS CARD
-========================================================= */
-
+/* Glassmorphism custom styling */
 .aiStylistPage .glassCard {
-  position: relative !important;
-
-  width: 100% !important;
-  height: auto !important;
-
-  padding: 24px !important;
-
-  border-radius: 24px !important;
-
-  background:
-    linear-gradient(
-      135deg,
-      rgba(255, 255, 255, 0.88) 0%,
-      rgba(255, 255, 255, 0.72) 100%
-    ) !important;
-
-  border:
-    1px solid rgba(255, 255, 255, 0.95) !important;
-
-  backdrop-filter:
-    blur(28px)
-    saturate(180%) !important;
-
-  -webkit-backdrop-filter:
-    blur(28px)
-    saturate(180%) !important;
-
-  box-shadow:
-    0 16px 40px rgba(0, 0, 0, 0.05),
-    inset 0 1px 1px rgba(255, 255, 255, 0.95),
-    inset 0 -1px 1px rgba(185, 149, 99, 0.1) !important;
-
-  box-sizing: border-box !important;
-
-  transition:
-    transform 0.35s ease,
-    box-shadow 0.35s ease !important;
-}
-
-
-/* =========================================================
-   2. MAIN LAYOUT
-========================================================= */
-
-.stylistLayout {
-  display: flex;
-  flex-direction: column;
-
-  width: 100%;
-  min-width: 0;
-
   position: relative;
-  z-index: 2;
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.94) 0%,
+    rgba(255, 255, 255, 0.84) 100%
+  );
+  border: 1px solid rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(24px) saturate(180%);
+  -webkit-backdrop-filter: blur(24px) saturate(180%);
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.03),
+    inset 0 1px 0 rgba(255, 255, 255, 0.95);
+  border-radius: 24px;
+  transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.35s ease;
 }
-
 
 /* =========================================================
-   3. CHAT AREA
-========================================================= */
-
-.chatMainArea {
-  display: flex;
-  flex-direction: column;
-
-  gap: 20px;
-
+   2. DUAL-COLUMN LAYOUT
+   ========================================================= */
+.chatbotWrapper {
+  display: grid;
+  grid-template-columns: 1fr 340px;
+  gap: 28px;
   width: 100%;
-  min-width: 0;
-
-  box-sizing: border-box;
+  max-width: 1200px;
+  margin: 0 auto;
+  align-items: flex-start;
 }
 
-
-.chatMessagesList {
-  display: flex;
-  flex-direction: column;
-
-  gap: 18px;
-
-  width: 100%;
-  min-width: 0;
+@media (max-width: 968px) {
+  .chatbotWrapper {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
 }
 
+/* =========================================================
+   3. CHAT INTERFACE COLUMN
+   ========================================================= */
+.chatInterface {
+  display: flex;
+  flex-direction: column;
+  height: 78vh;
+  min-height: 620px;
+  max-height: 880px;
+  position: relative;
+}
 
+/* CHAT HEADER */
+.chatHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 28px;
+  margin-bottom: 16px;
+  flex-shrink: 0;
+}
+
+.botIdentity {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.botAvatar {
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #d8bf95 0%, #b99563 50%, #8b6d46 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #ffffff;
+  font-size: 20px;
+  box-shadow: 0 4px 18px rgba(185, 149, 99, 0.35),
+    inset 0 1px 1px rgba(255, 255, 255, 0.3);
+  position: relative;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.botAvatar::after {
+  content: "";
+  position: absolute;
+  bottom: 1px;
+  right: 1px;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: #10b981; /* active online green dot */
+  border: 2px solid #ffffff;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.botInfo h3 {
+  margin: 0;
+  font-family: "Cormorant Garamond", serif;
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--text, #171717);
+  line-height: 1.1;
+  letter-spacing: 0.3px;
+}
+
+.botTag {
+  display: inline-flex;
+  align-items: center;
+  font-size: 10px;
+  font-weight: 700;
+  color: #8b6d46;
+  background: rgba(185, 149, 99, 0.14);
+  padding: 2px 8px;
+  border-radius: 8px;
+  margin-top: 4px;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+}
+
+.clearConversationBtn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 16px;
+  border-radius: 14px;
+  border: 1px solid rgba(185, 149, 99, 0.15);
+  background: #ffffff;
+  color: #dc2626;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.02);
+}
+
+.clearConversationBtn:hover {
+  background: #fef2f2;
+  border-color: rgba(220, 38, 38, 0.25);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(220, 38, 38, 0.08);
+}
+
+.clearConversationBtn:active {
+  transform: translateY(0);
+}
+
+/* CHAT MESSAGES SCROLL AREA */
+.chatMessageScrollArea {
+  flex-grow: 1;
+  overflow-y: auto;
+  padding: 15px 15px 24px;
+  margin-bottom: 16px;
+  border-radius: 24px;
+  background: rgba(255, 255, 255, 0.45);
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  scrollbar-width: thin;
+  scrollbar-color: rgba(185, 149, 99, 0.2) transparent;
+  box-shadow: inset 0 2px 12px rgba(0, 0, 0, 0.015);
+}
+
+.chatMessageScrollArea::-webkit-scrollbar {
+  width: 6px;
+}
+
+.chatMessageScrollArea::-webkit-scrollbar-thumb {
+  background-color: rgba(185, 149, 99, 0.2);
+  border-radius: 10px;
+}
+
+.messagesContainer {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+/* CHAT MESSAGE ROWS */
 .chatMessageRow {
   display: flex;
   align-items: flex-start;
-
-  gap: 12px;
-
-  width: 100%;
+  gap: 14px;
+  max-width: 85%;
   min-width: 0;
 }
-
 
 .userRow {
-  justify-content: flex-end;
+  align-self: flex-end;
+  flex-direction: row-reverse;
+  max-width: 75%;
 }
-
 
 .aiRow {
-  justify-content: flex-start;
+  align-self: flex-start;
 }
 
+/* AVATARS */
+.aiAvatarMini {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: #ffffff;
+  border: 1px solid rgba(185, 149, 99, 0.25);
+  color: var(--gold, #b99563);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  font-size: 14px;
+  box-shadow: 0 4px 10px rgba(185, 149, 99, 0.1);
+  margin-top: 3px;
+}
 
-/* =========================================================
-   USER MESSAGE
-========================================================= */
+/* MESSAGE BUBBLES */
+.messageContentWrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+  flex-grow: 1;
+}
 
 .userMessageBubble {
-  max-width: 520px;
-
-  background:
-    linear-gradient(
-      135deg,
-      #c5a46d 0%,
-      #a88d65 100%
-    );
-
+  background: linear-gradient(135deg, #c5a46d 0%, #a88d65 100%);
   color: #ffffff;
-
-  padding: 16px 22px;
-
-  border-radius:
-    24px 24px 4px 24px;
-
-  box-shadow:
-    0 10px 24px
-    rgba(185, 149, 99, 0.3);
-
-  overflow-wrap: anywhere;
+  padding: 13px 20px;
+  border-radius: 20px 20px 4px 20px;
+  box-shadow: 0 8px 20px rgba(185, 149, 99, 0.18);
+  font-size: 0.94rem;
+  line-height: 1.6;
+  font-weight: 500;
+  letter-spacing: 0.1px;
 }
-
 
 .userMessageBubble p {
-  margin: 0 0 6px;
-
-  font-size: 14px;
-  line-height: 1.55;
-
-  font-weight: 500;
+  margin: 0;
 }
-
-
-.bubbleTime {
-  display: flex;
-  align-items: center;
-  justify-content: flex-end;
-
-  gap: 4px;
-
-  font-size: 10px;
-
-  color:
-    rgba(255, 255, 255, 0.85);
-}
-
-
-.checkMarks {
-  font-size: 11px;
-
-  color: #ffffff;
-
-  letter-spacing: -2px;
-}
-
-
-/* =========================================================
-   AI RESPONSE
-========================================================= */
-
-.aiAvatarMini {
-  width: 34px;
-  height: 34px;
-
-  flex-shrink: 0;
-
-  display: flex;
-  align-items: center;
-  justify-content: center;
-
-  margin-top: 4px;
-
-  border-radius: 50%;
-
-  background: #ffffff;
-
-  border:
-    1px solid
-    rgba(185, 149, 99, 0.3);
-
-  color:
-    var(--gold, #b99563);
-
-  font-size: 14px;
-
-  box-shadow:
-    0 4px 12px
-    rgba(185, 149, 99, 0.15);
-}
-
 
 .aiMessageBubble {
-  max-width: 550px;
-  min-width: 0;
-
-  border-radius:
-    4px 24px 24px 24px !important;
-
-  overflow-wrap: anywhere;
+  padding: 14px 22px !important;
+  border-radius: 4px 22px 22px 22px !important;
+  font-size: 0.94rem;
+  line-height: 1.6;
+  color: var(--text, #171717);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.02) !important;
 }
-
 
 .aiMessageBubble p {
-  margin: 0 0 6px;
-
-  font-size: 14px;
-
-  line-height: 1.55;
-
-  color:
-    var(--text, #171717);
-}
-
-
-.aiMessageBubble .bubbleTime {
-  justify-content: flex-start;
-
-  color:
-    var(--text-light, #6b6b6b);
-}
-
-
-/* =========================================================
-   4. TOP PICKS RESPONSE CARD
-========================================================= */
-
-.topPicksCard {
-  margin: 0 auto;
-
-  width: 100% !important;
-  max-width: 100%;
-
-  padding: 24px !important;
-
-  min-width: 0;
-  box-sizing: border-box !important;
-}
-
-.picksGrid {
-  display: grid;
-
-  grid-template-columns:
-    repeat(3, minmax(0, 1fr));
-
-  gap: 18px;
-
-  width: 100%;
-
-  /* same space on both sides */
   margin: 0;
-  padding: 0;
-
-  min-width: 0;
-  box-sizing: border-box;
 }
 
+.bubbleTime {
+  display: block;
+  font-size: 10px;
+  color: var(--text-light, #8a8a8a);
+  text-align: right;
+  margin-top: 6px;
+  font-weight: 500;
+}
 
-.topPicksHeader {
+.userMessageBubble .bubbleTime {
+  color: rgba(255, 255, 255, 0.75);
+}
+
+/* SYSTEM STATUS MESSAGES */
+.systemMessageRow {
   display: flex;
-  align-items: center;
-  justify-content: space-between;
-
-  gap: 16px;
-
-  margin-bottom: 18px;
-}
-
-
-.topPicksHeader h3 {
-  margin: 0;
-
-  font-size: 16px;
-
-  font-weight: 700;
-
-  color:
-    var(--text, #171717);
-}
-
-
-.topPicksActions {
-  display: flex;
-  align-items: center;
-
-  gap: 8px;
-
-  flex-shrink: 0;
-}
-
-
-/* =========================================================
-   VIEW ALL
-========================================================= */
-
-.viewAllBtn {
-  padding: 7px 16px;
-
-  border-radius: 14px;
-
-  background: #ffffff;
-
-  border:
-    1px solid
-    rgba(0, 0, 0, 0.08);
-
-  color:
-    var(--text-light, #6b6b6b);
-
-  font-size: 12px;
-  font-weight: 600;
-
-  cursor: pointer;
-
-  transition:
-    all 0.3s ease;
-}
-
-
-.viewAllBtn:hover {
-  border-color: #b99563;
-
-  color: #b99563;
-
-  background: #fdfaf6;
-}
-
-
-/* =========================================================
-   NEXT BUTTON
-========================================================= */
-
-.scrollNextBtn {
-  width: 34px;
-  height: 34px;
-
-  display: flex;
-  align-items: center;
   justify-content: center;
-
-  flex-shrink: 0;
-
-  border-radius: 50%;
-
-  border:
-    1px solid
-    rgba(0, 0, 0, 0.08);
-
-  background: #ffffff;
-
-  color:
-    var(--text, #171717);
-
-  font-size: 16px;
-
-  cursor: pointer;
-
-  box-shadow:
-    0 3px 10px
-    rgba(0, 0, 0, 0.04);
-
-  transition:
-    all 0.3s ease;
-}
-
-
-.scrollNextBtn:hover {
-  border-color: #b99563;
-
-  color: #b99563;
-
-  transform:
-    translateX(2px);
-}
-
-
-/* =========================================================
-   5. OUTFIT GRID
-========================================================= */
-
-.picksGrid {
-  display: grid;
-
-  grid-template-columns:
-    repeat(3, minmax(0, 1fr));
-
-  gap: 18px;
-
   width: 100%;
-  min-width: 0;
+  margin: 10px 0;
 }
 
+.systemTextBubble {
+  font-size: 11px;
+  font-weight: 700;
+  color: #8b6d46;
+  background: rgba(185, 149, 99, 0.08);
+  border: 1px dashed rgba(185, 149, 99, 0.35);
+  padding: 8px 18px;
+  border-radius: 14px;
+  text-align: center;
+  box-shadow: 0 3px 8px rgba(185, 149, 99, 0.02);
+  letter-spacing: 0.2px;
+}
 
 /* =========================================================
-   OUTFIT CARD
-========================================================= */
+   4. INLINE OUTFIT RECOMMENDATION CARDS
+   ========================================================= */
+.inlineOutfitContainer {
+  width: 100%;
+  overflow-x: auto;
+  padding: 4px 0 14px;
+  margin-top: 4px;
+  scrollbar-width: none;
+}
 
-.pickCard {
-  min-width: 0;
+.inlineOutfitContainer::-webkit-scrollbar {
+  display: none;
+}
 
+.inlineOutfitGrid {
+  display: flex;
+  gap: 16px;
+  width: max-content;
+  padding-left: 2px;
+}
+
+.inlineOutfitCard {
+  width: 210px;
+  background: #ffffff;
+  border: 1px solid rgba(0, 0, 0, 0.05);
+  border-radius: 20px;
   overflow: hidden;
-
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.02);
+  transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.35s ease;
   display: flex;
   flex-direction: column;
-
-  background: #ffffff;
-
-  border-radius: 18px;
-
-  border:
-    1px solid
-    rgba(0, 0, 0, 0.06);
-
-  box-shadow:
-    0 6px 18px
-    rgba(0, 0, 0, 0.03);
-
-  transition:
-    transform 0.35s ease,
-    box-shadow 0.35s ease;
 }
 
-
-.pickCard:hover {
-  transform:
-    translateY(-4px);
-
-  box-shadow:
-    0 15px 32px
-    rgba(0, 0, 0, 0.07);
+.inlineOutfitCard:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 30px rgba(185, 149, 99, 0.12);
+  border-color: rgba(185, 149, 99, 0.2);
 }
 
-
-/* =========================================================
-   IMAGE
-========================================================= */
-
-.pickImageWrapper {
+.cardImgWrapper {
   position: relative;
-
   width: 100%;
-  height: 250px;
-
+  height: 190px;
+  background: #f8f5f1;
   overflow: hidden;
-
-  background:
-    #f8f5f1;
 }
 
-
-.pickImg {
-  display: block;
-
+.cardImg {
   width: 100%;
   height: 100%;
-
   object-fit: cover;
-  object-position: center;
-
-  transition:
-    transform 0.5s ease;
+  transition: transform 0.5s ease;
 }
 
-
-.pickCard:hover .pickImg {
-  transform:
-    scale(1.045);
+.inlineOutfitCard:hover .cardImg {
+  transform: scale(1.04);
 }
 
-
-/* =========================================================
-   WISHLIST HEART
-========================================================= */
-
-.pickCard .heartFab {
+.inlineHeartBtn {
   position: absolute;
-
-  top: 12px;
-  right: 12px;
-
-  z-index: 5;
-
-  width: 34px;
-  height: 34px;
-
+  top: 10px;
+  right: 10px;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
   display: flex;
   align-items: center;
   justify-content: center;
-
-  border-radius: 50%;
-
-  background:
-    rgba(255, 255, 255, 0.92);
-
-  backdrop-filter:
-    blur(8px);
-
-  -webkit-backdrop-filter:
-    blur(8px);
-
-  border:
-    1px solid
-    rgba(255, 255, 255, 0.95);
-
   cursor: pointer;
-
-  box-shadow:
-    0 4px 12px
-    rgba(0, 0, 0, 0.08);
-
-  transition:
-    transform 0.25s ease,
-    background 0.25s ease;
+  border: 1px solid rgba(0, 0, 0, 0.04);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+  transition: all 0.25s ease;
+  color: #6b6b6b;
 }
 
-
-.pickCard .heartFab:hover {
-  transform:
-    scale(1.08);
-
+.inlineHeartBtn:hover {
+  transform: scale(1.1);
   background: #ffffff;
+  box-shadow: 0 6px 14px rgba(185, 149, 99, 0.2);
 }
 
-
-.pickCard .heartFab.active {
-  background:
-    #fdf8f2;
+.inlineHeartBtn.active {
+  color: #b99563;
 }
 
-
-/* =========================================================
-   CARD DETAILS
-========================================================= */
-
-.pickDetails {
-  flex: 1;
-
+.cardInfo {
+  padding: 14px;
   display: flex;
   flex-direction: column;
-
-  padding: 15px 16px 16px;
-
   gap: 4px;
-
-  min-width: 0;
+  flex-grow: 1;
 }
 
-
-.pickTitle {
-  font-size: 14px;
-
-  line-height: 1.35;
-
+.cardTitle {
+  margin: 0;
+  font-size: 0.88rem;
   font-weight: 700;
-
-  color:
-    var(--text, #171717);
-
-  overflow-wrap: anywhere;
+  color: var(--text, #171717);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  letter-spacing: 0.1px;
 }
 
-
-.pickSub {
-  margin-bottom: 5px;
-
-  font-size: 11px;
-
-  color:
-    var(--text-light, #6b6b6b);
-
-  overflow-wrap: anywhere;
+.cardSub {
+  font-size: 0.76rem;
+  color: var(--text-light, #6b6b6b);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-weight: 500;
 }
 
-
-/* =========================================================
-   TAG
-========================================================= */
-
-.pickTagRow {
+.cardTagInfo {
   display: flex;
   align-items: center;
-
   gap: 6px;
-
-  min-height: 18px;
+  margin: 4px 0 10px;
 }
 
-
-.pickTagRow .dot {
-  width: 7px;
-  height: 7px;
-
-  flex-shrink: 0;
-
+.cardTagInfo .dot {
+  width: 6px;
+  height: 6px;
   border-radius: 50%;
 }
 
-
-.pickTagRow .tagName {
-  font-size: 11px;
-
-  font-weight: 600;
-
-  color:
-    var(--text-light, #6b6b6b);
+.cardTagInfo .tagName {
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--text-light, #7a7a7a);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
 }
 
-
-/* =========================================================
-   TRY THEM ON ME BUTTON
-========================================================= */
-
-.cardTryOnBtn {
+.inlineViewBtn {
   width: 100%;
-  min-height: 42px;
-
-  margin-top: 13px;
-
+  height: 36px;
+  border-radius: 12px;
+  border: 1px solid rgba(185, 149, 99, 0.35);
+  background: #fdfaf6;
+  color: #8b6d46;
+  font-size: 12px;
+  font-weight: 700;
   display: flex;
   align-items: center;
   justify-content: center;
-
-  gap: 8px;
-
-  padding: 0 14px;
-
-  border-radius: 14px;
-
-  border:
-    1px solid
-    rgba(185, 149, 99, 0.3);
-
-  background:
-    linear-gradient(
-      135deg,
-      #fdfaf6 0%,
-      #faf5ed 100%
-    );
-
-  color:
-    #8b6d46;
-
-  font-size: 12px;
-  font-weight: 700;
-
+  gap: 6px;
   cursor: pointer;
-
-  box-shadow:
-    0 3px 10px
-    rgba(185, 149, 99, 0.08);
-
-  transition:
-    transform 0.3s ease,
-    box-shadow 0.3s ease,
-    background 0.3s ease,
-    color 0.3s ease,
-    border-color 0.3s ease;
+  transition: all 0.25s ease;
 }
 
-
-.cardTryOnBtn:hover {
-  background:
-    linear-gradient(
-      135deg,
-      #c5a46d 0%,
-      #a88d65 100%
-    );
-
+.inlineViewBtn:hover {
+  background: linear-gradient(135deg, #c5a46d 0%, #a88d65 100%);
   color: #ffffff;
-
-  border-color:
-    transparent;
-
-  transform:
-    translateY(-2px);
-
-  box-shadow:
-    0 8px 20px
-    rgba(185, 149, 99, 0.28);
+  border-color: transparent;
+  box-shadow: 0 4px 12px rgba(185, 149, 99, 0.2);
 }
 
-
-.cardTryOnBtn:active {
-  transform:
-    translateY(0)
-    scale(0.98);
+.inlineViewBtn:active {
+  transform: scale(0.98);
 }
-
-
-.cardTryOnBtn svg {
-  width: 15px;
-  height: 15px;
-
-  flex-shrink: 0;
-}
-
 
 /* =========================================================
-   6. ACTION CHIPS
-========================================================= */
-
-.actionChipsRow {
-  margin-left: 46px;
-
-  display: flex;
-  flex-wrap: wrap;
-
-  gap: 10px;
-
-  min-width: 0;
+   5. ANIMATED TYPING INDICATOR
+   ========================================================= */
+.typingIndicatorBubble {
+  padding: 13px 20px !important;
+  border-radius: 4px 20px 20px 20px !important;
+  display: inline-flex;
 }
 
+.typingDots {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  height: 14px;
+}
 
-.actionChipBtn {
+.typingDots .dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: var(--gold, #b99563);
+  animation: typingBounce 1.4s infinite ease-in-out both;
+}
+
+.typingDots .dot:nth-child(1) {
+  animation-delay: -0.32s;
+}
+
+.typingDots .dot:nth-child(2) {
+  animation-delay: -0.16s;
+}
+
+@keyframes typingBounce {
+  0%, 80%, 100% {
+    transform: scale(0.4);
+    opacity: 0.35;
+  }
+  40% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+/* =========================================================
+   6. INPUT BAR & SUGGESTION CHIPS
+   ========================================================= */
+.chatInputWrapper {
+  padding: 18px 24px !important;
+  flex-shrink: 0;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.04),
+    inset 0 1px 0 rgba(255, 255, 255, 0.95) !important;
+}
+
+.suggestionChipsContainer {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 14px;
+  overflow-x: auto;
+  padding-bottom: 4px;
+  scrollbar-width: none;
+}
+
+.suggestionChipsContainer::-webkit-scrollbar {
+  display: none;
+}
+
+.suggestionChip {
+  white-space: nowrap;
+  background: #ffffff;
+  border: 1px solid rgba(185, 149, 99, 0.22);
+  color: #8b6d46;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 9px 16px;
+  border-radius: 14px;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  box-shadow: 0 2px 6px rgba(185, 149, 99, 0.03);
+  letter-spacing: 0.1px;
+}
+
+.suggestionChip:hover {
+  background: #faf5ed;
+  border-color: var(--gold, #b99563);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 10px rgba(185, 149, 99, 0.08);
+}
+
+.suggestionChip:active {
+  transform: translateY(0);
+}
+
+.inputForm {
+  width: 100%;
+}
+
+.inputControl {
   display: flex;
   align-items: center;
-
-  gap: 6px;
-
-  padding: 10px 20px;
-
-  border-radius: 20px;
-
   background: #ffffff;
+  border: 1px solid rgba(185, 149, 99, 0.15);
+  border-radius: 999px;
+  padding: 6px 6px 6px 18px;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.01);
+  gap: 12px;
+  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
 
-  border:
-    1px solid
-    rgba(0, 0, 0, 0.08);
+.inputControl:focus-within {
+  border-color: var(--gold, #b99563);
+  box-shadow: 0 6px 18px rgba(185, 149, 99, 0.1);
+}
 
-  color:
-    var(--text, #171717);
+.sparklePrefix {
+  color: var(--gold, #b99563);
+  font-size: 15px;
+  user-select: none;
+}
 
-  font-size: 12px;
+.inputControl input {
+  flex-grow: 1;
+  border: none;
+  outline: none;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--text, #171717);
+  background: transparent;
+}
 
+.inputControl input::placeholder {
+  color: #a0a0a0;
   font-weight: 500;
+}
 
+.sendButton {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #c5a46d 0%, #a88d65 100%);
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   cursor: pointer;
-
-  box-shadow:
-    0 2px 8px
-    rgba(0, 0, 0, 0.02);
-
-  transition:
-    all 0.3s ease;
+  box-shadow: 0 4px 12px rgba(185, 149, 99, 0.25);
+  transition: all 0.25s ease;
+  border: none;
 }
 
-
-.actionChipBtn:hover {
-  border-color:
-    var(--gold, #b99563);
-
-  color:
-    var(--gold-dark, #8b6d46);
-
-  background:
-    #fcfaf7;
-
-  transform:
-    translateY(-2px);
+.sendButton:hover:not(:disabled) {
+  transform: scale(1.06);
+  box-shadow: 0 6px 18px rgba(185, 149, 99, 0.35);
 }
 
+.sendButton:disabled {
+  background: #f3edd9;
+  color: #cbbcae;
+  box-shadow: none;
+  cursor: not-allowed;
+}
 
 /* =========================================================
-   OLD FOLLOW-UP BUBBLE
-========================================================= */
+   7. SIDEBAR CONTEXT PANEL (RIGHT COLUMN)
+   ========================================================= */
+.contextSidebar {
+  padding: 26px 24px !important;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  height: max-content;
+}
 
-.aiFollowUpBubble {
-  margin-left: 46px;
-
-  max-width: 480px;
-
+.contextSidebarHeader {
   display: flex;
   align-items: center;
   justify-content: space-between;
-
-  gap: 12px;
-
-  border-radius:
-    20px !important;
-
-  padding:
-    14px 20px !important;
-
-  font-size: 13px;
-
-  color:
-    var(--text, #171717);
-
-  min-width: 0;
+  border-bottom: 1px solid rgba(185, 149, 99, 0.15);
+  padding-bottom: 12px;
+  margin-bottom: 2px;
 }
 
-
-/* =========================================================
-   7. INPUT BAR
-========================================================= */
-
-.inputBarWrapper {
-  /* Always visible at the bottom of the browser viewport */
-  position: fixed;
-  left: 50%;
-  bottom: 16px;
-
-  transform: translateX(-50%);
-
-  z-index: 1000;
-
-  width: min(
-    calc(100% - 80px),
-    1360px
-  );
-
+.contextSidebarHeader h3 {
   margin: 0;
-  padding: 8px 0;
-
-  box-sizing: border-box;
-
-  pointer-events: none;
-
-  background: linear-gradient(
-    to bottom,
-    rgba(248, 245, 241, 0),
-    rgba(248, 245, 241, 0.90) 28%,
-    rgba(248, 245, 241, 0.98) 100%
-  );
+  font-family: "Cormorant Garamond", serif;
+  font-size: 1.45rem;
+  font-weight: 700;
+  color: var(--text, #171717);
+  letter-spacing: 0.2px;
 }
 
-/* Input itself must remain clickable */
-.inputBarWrapper .inputPill,
-.inputBarWrapper .inputSubtext {
-  pointer-events: auto;
+.contextSparkle {
+  color: var(--gold, #b99563);
+  font-size: 15px;
 }
 
-
-.inputPill {
-  width: 100% !important;
-
-  box-shadow:
-    0 12px 32px rgba(0, 0, 0, 0.10),
-    0 4px 14px rgba(185, 149, 99, 0.10) !important;
-
-  display: flex !important;
-  align-items: center !important;
-
-  gap: 14px !important;
-
-  padding:
-    10px 14px
-    10px 22px !important;
-
-  border-radius:
-    40px !important;
-
-  box-sizing:
-    border-box !important;
+.contextDescription {
+  font-size: 0.78rem;
+  color: var(--text-light, #6b6b6b);
+  line-height: 1.55;
+  margin: 0;
+  font-weight: 500;
 }
 
-
-.inputSparkleIcon {
-  color:
-    var(--gold, #b99563);
-
-  font-size: 18px;
-
-  flex-shrink: 0;
+/* PREFERENCES DISPLAY LIST */
+.contextParamsList {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
 }
 
+.prefChipRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #ffffff;
+  padding: 12px 16px;
+  border-radius: 16px;
+  border: 1px solid rgba(185, 149, 99, 0.08);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.015);
+  transition: all 0.25s ease;
+}
 
-.inputPill input {
-  flex: 1;
+.prefChipRow:hover {
+  border-color: rgba(185, 149, 99, 0.22);
+  box-shadow: 0 4px 12px rgba(185, 149, 99, 0.04);
+}
 
-  min-width: 0;
+.prefLabel {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--text-light, #6b6b6b);
+  display: flex;
+  align-items: center;
+}
 
+.prefValueChip {
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: #8b6d46;
+  background: rgba(185, 149, 99, 0.07);
+  padding: 4px 10px;
+  border-radius: 10px;
+  border: 1px solid rgba(185, 149, 99, 0.12);
+}
+
+.updatePrefsLink {
   width: 100%;
-
-  border: none;
-  outline: none;
-
-  background:
-    transparent;
-
-  font-size: 14px;
-
-  color:
-    var(--text, #171717);
-}
-
-
-.inputPill input::placeholder {
-  color:
-    var(--text-light, #999999);
-}
-
-
-/* =========================================================
-   SEND
-========================================================= */
-
-.sendBtn {
-  width: 42px;
-  height: 42px;
-
-  flex-shrink: 0;
-
+  height: 38px;
+  border-radius: 14px;
+  border: 1px dashed rgba(185, 149, 99, 0.45);
+  background: transparent;
+  color: #8b6d46;
+  font-size: 12px;
+  font-weight: 700;
   display: flex;
   align-items: center;
   justify-content: center;
-
-  border-radius: 50%;
-
-  border: none;
-
-  background:
-    linear-gradient(
-      135deg,
-      #c5a46d 0%,
-      #a88d65 100%
-    );
-
-  color: #ffffff;
-
-  font-size: 18px;
-
   cursor: pointer;
-
-  box-shadow:
-    0 4px 14px
-    rgba(185, 149, 99, 0.3);
-
-  transition:
-    transform 0.3s ease,
-    box-shadow 0.3s ease;
+  transition: all 0.25s ease;
+  margin-top: 4px;
 }
 
-
-.sendBtn:hover {
-  transform:
-    scale(1.05);
-
-  box-shadow:
-    0 6px 18px
-    rgba(185, 149, 99, 0.36);
+.updatePrefsLink:hover {
+  background: rgba(185, 149, 99, 0.05);
+  border-color: var(--gold, #b99563);
+  color: var(--gold, #b99563);
+  transform: translateY(-1px);
 }
 
-
-.sendBtn:active {
-  transform:
-    scale(0.96);
+/* PREFERENCE EDITING FORM */
+.preferenceForm {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
 }
 
+.formField {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
 
-/* =========================================================
-   INPUT SUBTEXT
-========================================================= */
-
-.inputSubtext {
-  margin-top: 8px;
-
+.formField label {
   font-size: 11px;
-
-  text-align: center;
-
-  color:
-    var(--text-light, #999999);
+  font-weight: 700;
+  color: var(--text, #171717);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
 }
 
-
-/* =========================================================
-   RESPONSIVE - LARGE LAPTOP
-========================================================= */
-
-@media (max-width: 1200px) {
-
-  .aiStylistPage {
-    padding:
-      112px 32px 140px;
-  }
-
-  .picksGrid {
-    grid-template-columns:
-      repeat(3, minmax(0, 1fr));
-
-    gap: 16px;
-  }
-
-  .pickImageWrapper {
-    height: 230px;
-  }
+.formField select {
+  height: 38px;
+  border-radius: 12px;
+  border: 1px solid rgba(185, 149, 99, 0.2);
+  background: #ffffff;
+  padding: 0 12px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text, #171717);
+  outline: none;
+  cursor: pointer;
+  transition: border-color 0.2s ease;
 }
 
-
-/* =========================================================
-   RESPONSIVE - TABLET
-========================================================= */
-
-@media (max-width: 900px) {
-
-  .inputBarWrapper {
-    width: calc(100% - 48px);
-  }
-
-  .aiStylistPage {
-    padding:
-      104px 24px 135px;
-  }
-
-  .aiStylistPage .glassCard {
-    padding: 20px !important;
-    border-radius: 20px !important;
-  }
-
-  .userMessageBubble,
-  .aiMessageBubble {
-    max-width: 78%;
-  }
-
-  .picksGrid {
-    grid-template-columns:
-      repeat(2, minmax(0, 1fr));
-  }
-
-  .pickImageWrapper {
-    height: 250px;
-  }
-
-  .topPicksCard {
-  width: 100% !important;
-  margin-left: 0;
-  margin-right: 0;
-}
+.formField select:focus {
+  border-color: var(--gold, #b99563);
 }
 
-
-/* =========================================================
-   RESPONSIVE - SMALL TABLET
-========================================================= */
-
-@media (max-width: 760px) {
-
-  .inputBarWrapper {
-    width: calc(100% - 40px);
-  }
-
-  .aiStylistPage {
-    padding:
-      98px 20px 130px;
-  }
-
-  .chatMainArea {
-    gap: 16px;
-  }
-
-  .chatMessagesList {
-    gap: 15px;
-  }
-
-  .userMessageBubble,
-  .aiMessageBubble {
-    max-width: 84%;
-  }
-
-  .topPicksCard,
-  .aiFollowUpBubble,
-  .actionChipsRow {
-    margin-left: 0;
-    width: 100% !important;
-    max-width: 100%;
-  }
-
-  .topPicksHeader {
-    flex-wrap: wrap;
-    align-items: flex-start;
-  }
-
-  .actionChipsRow {
-    gap: 8px;
-  }
-
-  .actionChipBtn {
-    flex: 1 1 150px;
-    justify-content: center;
-  }
+.formActions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-top: 8px;
 }
 
-
-/* =========================================================
-   RESPONSIVE - MOBILE
-========================================================= */
-
-@media (max-width: 640px) {
-
-  .aiStylistPage {
-    padding:
-      90px 14px 125px;
-  }
-
-  .aiStylistPage .glassCard {
-    padding: 16px !important;
-    border-radius: 18px !important;
-  }
-
-  .chatMessagesList {
-    gap: 14px;
-  }
-
-  .chatMessageRow {
-    gap: 8px;
-  }
-
-  .userMessageBubble,
-  .aiMessageBubble {
-    max-width: 88%;
-    padding: 13px 16px;
-  }
-
-  .userMessageBubble p,
-  .aiMessageBubble p {
-    font-size: 13px;
-  }
-
-  .aiAvatarMini {
-    width: 30px;
-    height: 30px;
-    font-size: 12px;
-  }
-
-  .topPicksCard,
-  .aiFollowUpBubble,
-  .actionChipsRow {
-    margin-left: 0;
-    width: 100% !important;
-  }
-
-  .aiStylistPage .topPicksCard {
-    padding:
-      15px !important;
-  }
-
-  .topPicksHeader {
-    margin-bottom: 14px;
-  }
-
-  .topPicksHeader h3 {
-    font-size: 15px;
-  }
-
-  .picksGrid {
-    grid-template-columns: 1fr;
-    gap: 16px;
-  }
-
-  .pickImageWrapper {
-    height: clamp(280px, 82vw, 390px);
-  }
-
-  .pickDetails {
-    padding:
-      14px 15px 15px;
-  }
-
-  .cardTryOnBtn {
-    min-height: 44px;
-    font-size: 12px;
-  }
-
-  .actionChipsRow {
-    display: grid;
-    grid-template-columns:
-      repeat(2, minmax(0, 1fr));
-
-    gap: 8px;
-  }
-
-  .actionChipBtn {
-    width: 100%;
-    min-width: 0;
-    justify-content: center;
-
-    padding:
-      9px 12px;
-
-    font-size: 11px;
-  }
-
-  .aiFollowUpBubble {
-    align-items: flex-start;
-    flex-direction: column;
-  }
-
-  .inputBarWrapper {
-    width: calc(100% - 28px);
-    bottom: max(8px, env(safe-area-inset-bottom));
-    padding-bottom: max(6px, env(safe-area-inset-bottom));
-  }
-
-  .inputPill {
-    gap: 10px !important;
-
-    padding:
-      8px 9px
-      8px 14px !important;
-
-    border-radius:
-      28px !important;
-  }
-
-  .inputSparkleIcon {
-    font-size: 16px;
-  }
-
-  .inputPill input {
-    font-size: 13px;
-  }
-
-  .sendBtn {
-    width: 40px;
-    height: 40px;
-    font-size: 16px;
-  }
-
-  .inputSubtext {
-    font-size: 10px;
-  }
+.savePrefsBtn {
+  height: 36px;
+  border-radius: 12px;
+  border: none;
+  background: linear-gradient(135deg, #c5a46d 0%, #a88d65 100%);
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.25s ease;
 }
 
-
-/* =========================================================
-   RESPONSIVE - SMALL MOBILE
-========================================================= */
-
-@media (max-width: 480px) {
-
-  .inputBarWrapper {
-    width: calc(100% - 20px);
-  }
-
-  .aiStylistPage {
-    padding:
-      84px 10px 120px;
-  }
-
-  .userMessageBubble,
-  .aiMessageBubble {
-    max-width: 92%;
-  }
-
-  .topPicksHeader {
-    flex-direction: column;
-    align-items: stretch;
-    gap: 10px;
-  }
-
-  .topPicksActions {
-    width: 100%;
-  }
-
-  .viewAllBtn {
-    flex: 1;
-    min-height: 36px;
-
-    padding:
-      6px 11px;
-
-    font-size: 10px;
-  }
-
-  .scrollNextBtn {
-    width: 36px;
-    height: 36px;
-  }
-
-  .pickImageWrapper {
-    height: clamp(250px, 95vw, 360px);
-  }
-
-  .actionChipsRow {
-    grid-template-columns: 1fr;
-  }
-
-  .inputPill {
-    padding-left: 12px !important;
-  }
-
-  .inputSparkleIcon {
-    display: none;
-  }
+.savePrefsBtn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(185, 149, 99, 0.25);
 }
 
-
-/* =========================================================
-   RESPONSIVE - VERY SMALL MOBILE
-========================================================= */
-
-@media (max-width: 360px) {
-
-  .inputBarWrapper {
-    width: calc(100% - 16px);
-  }
-
-  .aiStylistPage {
-    padding-left: 8px;
-    padding-right: 8px;
-  }
-
-  .aiStylistPage .glassCard {
-    padding: 13px !important;
-    border-radius: 16px !important;
-  }
-
-  .userMessageBubble,
-  .aiMessageBubble {
-    max-width: 94%;
-    padding: 11px 13px;
-  }
-
-  .pickImageWrapper {
-    height: 235px;
-  }
-
-  .pickTitle {
-    font-size: 13px;
-  }
-
-  .inputPill input {
-    font-size: 12px;
-  }
-
-  .sendBtn {
-    width: 38px;
-    height: 38px;
-  }
+.cancelPrefsBtn {
+  height: 36px;
+  border-radius: 12px;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  background: #ffffff;
+  color: var(--text-light, #6b6b6b);
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.25s ease;
 }
 
-
-/* =========================================================
-   TOUCH DEVICES
-========================================================= */
-
-@media (hover: none) {
-
-  .pickCard:hover,
-  .pickCard:hover .pickImg,
-  .pickCard .heartFab:hover,
-  .cardTryOnBtn:hover,
-  .actionChipBtn:hover,
-  .scrollNextBtn:hover,
-  .sendBtn:hover {
-    transform: none;
-  }
-}
-
-
-/* =========================================================
-   REDUCED MOTION
-========================================================= */
-
-@media (prefers-reduced-motion: reduce) {
-
-  .aiStylistPage .glassCard,
-  .viewAllBtn,
-  .scrollNextBtn,
-  .pickCard,
-  .pickImg,
-  .pickCard .heartFab,
-  .cardTryOnBtn,
-  .actionChipBtn,
-  .sendBtn {
-    transition: none !important;
-  }
+.cancelPrefsBtn:hover {
+  background: #fcfcfc;
+  border-color: rgba(0, 0, 0, 0.15);
 }

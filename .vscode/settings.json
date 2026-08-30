@@ -1,3 +1,7 @@
 {
-    "js/ts.experimental.useTsgo": false
+    "js/ts.experimental.useTsgo": false,
+    "python.defaultInterpreterPath": "c:\\Users\\YASH\\Documents\\Final Year Project\\ai-service\\venv\\Scripts\\python.exe",
+    "python.analysis.extraPaths": [
+        "c:\\Users\\YASH\\Documents\\Final Year Project\\ai-service"
+    ]
 }

@@ -13,12 +13,14 @@ import {
   FiMail,
   FiLogOut,
   FiX,
-  FiScissors,
-  FiBriefcase,
-  FiLayers,
   FiStar,
+  FiLayers,
   FiShield,
 } from "react-icons/fi";
+
+import lehengaImg from "../../assets/stylist_lehenga.png";
+import sareeImg from "../../assets/stylist_saree.png";
+import anarkaliImg from "../../assets/stylist_anarkali.png";
 import "./ProfilePage.css";
 
 export default function ProfilePage() {
@@ -26,7 +28,6 @@ export default function ProfilePage() {
 
   // State for Modals
   const [isPreferencesOpen, setIsPreferencesOpen] = useState(false);
-  const [isAccountOpen, setIsAccountOpen] = useState(false);
   const [isLogoutOpen, setIsLogoutOpen] = useState(false);
   const [successToast, setSuccessToast] = useState("");
 
@@ -52,13 +53,34 @@ export default function ProfilePage() {
     };
   });
 
+  const [userName, setUserName] = useState(() => {
+    return localStorage.getItem("userName") || "";
+  });
+  const [userEmail, setUserEmail] = useState(() => {
+    return localStorage.getItem("userEmail") || "";
+  });
+
   // Account Settings Form State
   const [accountForm, setAccountForm] = useState({
-    email: "sakshi@aistyler.com",
+    email: localStorage.getItem("userEmail") || "",
     currentPassword: "",
     newPassword: "",
     confirmPassword: "",
   });
+
+  // Stats state loaded from backend
+  const [stats, setStats] = useState({
+    savedLooksCount: 24,
+    styleMatchScore: 98,
+    collectionsCount: 12
+  });
+
+  // Saved Looks loaded from backend
+  const [savedLooksList, setSavedLooksList] = useState([
+    { id: "look1", title: "Embroidered Lehenga", desc: "Shaadi Collection", img: lehengaImg },
+    { id: "look2", title: "Designer Silk Saree", desc: "Festive Editorial", img: sareeImg },
+    { id: "look3", title: "Anarkali Suit", desc: "Royal Drape", img: anarkaliImg },
+  ]);
 
   // Temporary Edit State for Preferences Modal
   const [editProfile, setEditProfile] = useState(userProfile);
@@ -70,6 +92,53 @@ export default function ProfilePage() {
     }
   }, [isPreferencesOpen, userProfile]);
 
+  // Fetch profile details from backend on mount
+  useEffect(() => {
+    const fetchProfile = async () => {
+      try {
+        const token = localStorage.getItem("token");
+        if (!token) return;
+        const response = await fetch("http://localhost:5000/api/profile", {
+          headers: {
+            "Authorization": `Bearer ${token}`
+          }
+        });
+        const data = await response.json();
+        if (response.ok && data.user) {
+          setUserName(data.user.name);
+          setUserEmail(data.user.email);
+          setAccountForm(prev => ({ ...prev, email: data.user.email }));
+          if (data.user.styleProfile) {
+            setUserProfile(data.user.styleProfile);
+            localStorage.setItem("userStyleProfile", JSON.stringify(data.user.styleProfile));
+          }
+          if (data.user.stats) {
+            setStats(data.user.stats);
+          }
+          if (data.user.savedLooks && data.user.savedLooks.length > 0) {
+            const imageMap = {
+              "Embroidered Lehenga": lehengaImg,
+              "Designer Silk Saree": sareeImg,
+              "Anarkali Suit": anarkaliImg
+            };
+            const mappedLooks = data.user.savedLooks.map((look, i) => ({
+              id: look._id || `look-${i}`,
+              title: look.title,
+              desc: look.desc,
+              img: imageMap[look.title] || lehengaImg
+            }));
+            setSavedLooksList(mappedLooks);
+          }
+          localStorage.setItem("userName", data.user.name);
+          localStorage.setItem("userEmail", data.user.email);
+        }
+      } catch (error) {
+        console.error("Error fetching profile from backend:", error);
+      }
+    };
+    fetchProfile();
+  }, []);
+
   // Handle Toast Notifications
   const triggerToast = (msg) => {
     setSuccessToast(msg);
@@ -77,23 +146,78 @@ export default function ProfilePage() {
   };
 
   // Save Preferences Handler
-  const handleSavePreferences = () => {
-    setUserProfile(editProfile);
-    localStorage.setItem("userStyleProfile", JSON.stringify(editProfile));
-    setIsPreferencesOpen(false);
-    triggerToast("Body type & style preferences updated successfully!");
+  const handleSavePreferences = async () => {
+    try {
+      const token = localStorage.getItem("token");
+      if (!token) throw new Error("No authorization token found");
+      
+      const response = await fetch("http://localhost:5000/api/profile", {
+        method: "PUT",
+        headers: {
+          "Content-Type": "application/json",
+          "Authorization": `Bearer ${token}`
+        },
+        body: JSON.stringify(editProfile)
+      });
+
+      const data = await response.json();
+
+      if (!response.ok) {
+        throw new Error(data.message || "Failed to update style preferences");
+      }
+
+      setUserProfile(editProfile);
+      localStorage.setItem("userStyleProfile", JSON.stringify(editProfile));
+      setIsPreferencesOpen(false);
+      triggerToast("Body type & style preferences updated successfully!");
+    } catch (error) {
+      alert(error.message);
+    }
   };
 
   // Save Account Settings Handler
-  const handleSaveAccount = (e) => {
+  const handleSaveAccount = async (e) => {
     e.preventDefault();
     if (accountForm.newPassword && accountForm.newPassword !== accountForm.confirmPassword) {
       alert("New passwords do not match!");
       return;
     }
-    setIsAccountOpen(false);
-    setAccountForm((prev) => ({ ...prev, currentPassword: "", newPassword: "", confirmPassword: "" }));
-    triggerToast("Account settings updated successfully!");
+
+    try {
+      const token = localStorage.getItem("token");
+      if (!token) throw new Error("No authorization token found");
+
+      const response = await fetch("http://localhost:5000/api/profile/account", {
+        method: "PUT",
+        headers: {
+          "Content-Type": "application/json",
+          "Authorization": `Bearer ${token}`
+        },
+        body: JSON.stringify({
+          email: accountForm.email,
+          currentPassword: accountForm.currentPassword,
+          newPassword: accountForm.newPassword || undefined
+        })
+      });
+
+      const data = await response.json();
+
+      if (!response.ok) {
+        throw new Error(data.message || "Failed to update account credentials");
+      }
+
+      localStorage.setItem("userEmail", accountForm.email);
+      setUserEmail(accountForm.email);
+      setAccountForm((prev) => ({
+        ...prev,
+        currentPassword: "",
+        newPassword: "",
+        confirmPassword: "",
+      }));
+      triggerToast("Account credentials updated successfully!");
+    } catch (error) {
+      alert(error.message);
+    }
   };
 
   // Logout Handler
@@ -101,6 +225,9 @@ export default function ProfilePage() {
     setIsLogoutOpen(false);
     localStorage.removeItem("isAuthenticated");
     localStorage.removeItem("userStyleProfile");
+    localStorage.removeItem("token");
+    localStorage.removeItem("userName");
+    localStorage.removeItem("userEmail");
     navigate("/");
   };
 
@@ -147,124 +274,258 @@ export default function ProfilePage() {
         )}
       </AnimatePresence>
 
-      <div className="profileLayout">
-        {/* Left Column: User Profile Card */}
-        <motion.div
-          className="profileCard glassCard"
+      <div className="profileWorkspace">
+        
+        {/* ===================================================
+            HERO DASHBOARD HEADER
+        =================================================== */}
+        <motion.div 
+          className="profileHeroCard glassCard"
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6 }}
         >
-          <div className="avatarWrapper">
-            <div className="profileAvatar">S</div>
-            <div className="badgeIcon"><FiCheck /></div>
-          </div>
-
-          <h2>Sakshi</h2>
-          <p className="membershipTag"><FiAward /> AI Styler Platinum Member</p>
-
-          <div className="profileStats">
-            <div className="statBox">
-              <strong>24</strong>
-              <small>Saved Looks</small>
+          <div className="heroProfileLeft">
+            <div className="avatarWrapper">
+              <div className="profileAvatar">{userName.charAt(0).toUpperCase()}</div>
+              <div className="badgeIcon"><FiCheck /></div>
             </div>
-            <div className="statBox">
-              <strong>98%</strong>
-              <small>Style Match</small>
-            </div>
-            <div className="statBox">
-              <strong>12</strong>
-              <small>Collections</small>
+            <div className="heroUserMetadata">
+              <h2>{userName}</h2>
+              <p className="heroUserEmail">{userEmail}</p>
+              <div className="heroTierTags">
+                <span className="membershipTag"><FiAward /> AI Styler Platinum</span>
+                <span className="styleDnaMatchTag"><FiStar /> Premium styling algorithm</span>
+              </div>
             </div>
           </div>
-
-          {/* Quick Account Actions */}
-          <div className="accountActionsCol">
-            <button
-              className="actionBtn secondary"
-              onClick={() => setIsPreferencesOpen(true)}
-            >
-              <FiSliders /> Edit Body Type & DNA
-            </button>
-
-            <button
-              className="actionBtn secondary"
-              onClick={() => setIsAccountOpen(true)}
-            >
-              <FiSettings /> Account Settings
-            </button>
-
-            <button
-              className="actionBtn danger"
-              onClick={() => setIsLogoutOpen(true)}
-            >
-              <FiLogOut /> Log Out
-            </button>
+          
+          <div className="heroProfileStats">
+            <div className="statCard">
+              <div className="statIconWrapper"><FiBookmark /></div>
+              <div className="statValue">{stats.savedLooksCount}</div>
+              <div className="statName">Saved Looks</div>
+            </div>
+            <div className="statCard">
+              <div className="statIconWrapper"><FiStar /></div>
+              <div className="statValue">{stats.styleMatchScore}%</div>
+              <div className="statName">Style Match</div>
+            </div>
+            <div className="statCard">
+              <div className="statIconWrapper"><FiLayers /></div>
+              <div className="statValue">{stats.collectionsCount}</div>
+              <div className="statName">Collections</div>
+            </div>
           </div>
         </motion.div>
 
-        {/* Right Column: Style Preferences & DNA Display Card */}
-        <motion.div
-          className="preferencesCard glassCard"
+        {/* ===================================================
+            GRID WORKSPACE
+        =================================================== */}
+        <div className="profileGrid">
+          
+          {/* LEFT COLUMN: STYLE DNA */}
+          <div className="profileGridCol">
+            
+            {/* STYLE DNA CARD */}
+            <motion.div 
+              className="styleDnaCard glassCard"
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, delay: 0.1 }}
+            >
+              <div className="dnaCardHeader">
+                <h3><FiSliders /> Your Style DNA</h3>
+                <button 
+                  className="editDnaBtn" 
+                  onClick={() => setIsPreferencesOpen(true)}
+                >
+                  <FiSliders /> Adjust DNA
+                </button>
+              </div>
+
+              <div className="dnaGrid">
+                <div className="dnaItem">
+                  <span className="dnaLabel">Gender Silhouette</span>
+                  <span className="dnaValue">{userProfile.gender}</span>
+                </div>
+                <div className="dnaItem">
+                  <span className="dnaLabel">Body Shape</span>
+                  <span className="dnaValue">{userProfile.bodyType}</span>
+                </div>
+                <div className="dnaItem">
+                  <span className="dnaLabel">Height</span>
+                  <span className="dnaValue">{userProfile.heightCm} cm</span>
+                </div>
+                <div className="dnaItem">
+                  <span className="dnaLabel">Aesthetic Vibe</span>
+                  <span className="dnaValue">{userProfile.stylePreference}</span>
+                </div>
+              </div>
+
+              <div className="dnaSection">
+                <h4>Skin Undertone Palette</h4>
+                <div className="skinProfileBadge">
+                  <span className="skinColorDot" style={{ background: userProfile.skinTone }} />
+                  <div>
+                    <strong className="skinColorName">{userProfile.skinToneName}</strong>
+                    <span className="skinColorHex">{userProfile.skinTone}</span>
+                  </div>
+                </div>
+              </div>
+
+              <div className="dnaSection">
+                <h4>Curated Color Range</h4>
+                <p className="sectionDescription">Colors aligned with your undertone profile for maximum contrast and elegance.</p>
+                <div className="colorPaletteRow">
+                  {[
+                    { name: "Vanilla Sand", hex: "#f0eae1" },
+                    { name: "Soft Almond", hex: "#d6c3ae" },
+                    { name: "Charcoal Dark", hex: "#383431" },
+                    { name: "Warm Olive", hex: "#7e746b" },
+                  ].map((colorItem) => (
+                    <div className="paletteColorItem" key={colorItem.hex}>
+                      <span className="paletteColorCircle" style={{ background: colorItem.hex }} />
+                      <span className="paletteColorLabel">{colorItem.name}</span>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </motion.div>
+            
+          </div>
+
+          {/* RIGHT COLUMN: ACCOUNT SETTINGS & PREFERENCES */}
+          <div className="profileGridCol">
+            
+            {/* INLINE ACCOUNT SETTINGS */}
+            <motion.div 
+              className="accountSettingsCard glassCard"
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, delay: 0.2 }}
+            >
+              <div className="dnaCardHeader">
+                <h3><FiSettings /> Account Settings</h3>
+                <span className="settingsSecureBadge"><FiShield /> Encrypted session</span>
+              </div>
+
+              <form onSubmit={handleSaveAccount} className="inlineSettingsForm">
+                <div className="formFieldRow">
+                  <div className="inputFieldGroup">
+                    <label><FiMail /> Email Address</label>
+                    <input
+                      type="email"
+                      required
+                      value={accountForm.email}
+                      onChange={(e) => setAccountForm({ ...accountForm, email: e.target.value })}
+                      placeholder="name@example.com"
+                    />
+                  </div>
+                </div>
+
+                <div className="formFieldRow dualFields">
+                  <div className="inputFieldGroup">
+                    <label><FiLock /> Current Password</label>
+                    <input
+                      type="password"
+                      value={accountForm.currentPassword}
+                      onChange={(e) => setAccountForm({ ...accountForm, currentPassword: e.target.value })}
+                      placeholder="Enter current password"
+                    />
+                  </div>
+                  <div className="inputFieldGroup">
+                    <label><FiShield /> New Password</label>
+                    <input
+                      type="password"
+                      value={accountForm.newPassword}
+                      onChange={(e) => setAccountForm({ ...accountForm, newPassword: e.target.value })}
+                      placeholder="Enter new password"
+                    />
+                  </div>
+                </div>
+
+                <div className="formActions">
+                  <button type="submit" className="saveSettingsBtn">
+                    <FiCheck /> Update Account Settings
+                  </button>
+                  
+                  <button 
+                    type="button" 
+                    className="logoutBtn"
+                    onClick={() => setIsLogoutOpen(true)}
+                  >
+                    <FiLogOut /> Log Out
+                  </button>
+                </div>
+              </form>
+            </motion.div>
+
+            {/* CURATED SHORTCUTS */}
+            <motion.div 
+              className="shortcutsCard glassCard"
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, delay: 0.3 }}
+            >
+              <h3>Get Started with Styla</h3>
+              <p>Explore recommended features matching your custom parameters.</p>
+              <div className="shortcutsActionsRow">
+                <button onClick={() => navigate("/ai-stylist")} className="stylistShortcutBtn">
+                  <FiHeart /> Launch AI Chat Stylist
+                </button>
+                <button onClick={() => navigate("/try-on")} className="tryOnShortcutBtn">
+                  <FiSliders /> Open Virtual Try-On
+                </button>
+              </div>
+            </motion.div>
+
+          </div>
+
+        </div>
+
+        {/* ===================================================
+            BOTTOM ROW: RECENT SAVED LOOKS (CAROUSEL GRID)
+        =================================================== */}
+        <motion.div 
+          className="recentLooksCard glassCard"
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.2 }}
+          transition={{ duration: 0.6, delay: 0.4 }}
         >
-          <div className="prefCardHeader">
-            <h3><FiSettings /> Style Preferences & DNA</h3>
-            <button
-              className="editHeaderBtn"
-              onClick={() => setIsPreferencesOpen(true)}
-            >
-              <FiSliders /> Edit
+          <div className="recentLooksHeader">
+            <div>
+              <h3>Saved Style Looks</h3>
+              <p>Your curated outfits generated and saved to your wardrobe.</p>
+            </div>
+            <button onClick={() => navigate("/outfits")} className="viewAllLooksBtn">
+              View All Saved Looks
             </button>
           </div>
 
-          <div className="prefGroup">
-            <h4>Gender & Body Silhouette</h4>
-            <div className="prefBadgeRow">
-              <span className="prefPill">{userProfile.gender}</span>
-              <span className="prefPill">{userProfile.bodyType} Body Shape</span>
-              <span className="prefPill">{userProfile.heightCm} cm</span>
-            </div>
-          </div>
-
-          {/* Skin Tone Profile */}
-          <div className="prefGroup">
-            <h4>Skin Tone & Undertone</h4>
-            <div className="skinToneBadge">
-              <span className="skinDot" style={{ background: userProfile.skinTone }} />
-              <span>{userProfile.skinToneName}</span>
-            </div>
-          </div>
-
-          {/* Style Preference */}
-          <div className="prefGroup">
-            <h4>Primary Style Preference</h4>
-            <div className="stylePrefBadge">
-              <FiSliders />
-              <span>{userProfile.stylePreference}</span>
-            </div>
-          </div>
-
-          <div className="prefGroup">
-            <h4>Curated Color Palette</h4>
-            <div className="colorPalette">
-              <div className="color" style={{ background: "#f0eae1" }} />
-              <div className="color" style={{ background: "#d6c3ae" }} />
-              <div className="color" style={{ background: "#383431" }} />
-              <div className="color" style={{ background: "#7e746b" }} />
-            </div>
-          </div>
-
-          <div className="prefGroup">
-            <h4>Quick Shortcuts</h4>
-            <div className="linkButtons">
-              <button onClick={() => navigate("/outfits")} className="secondaryBtn"><FiBookmark /> Saved Looks</button>
-              <button onClick={() => navigate("/ai-stylist")} className="primaryBtn"><FiHeart /> Get New Styling</button>
-            </div>
+          <div className="looksThumbnailGrid">
+            {savedLooksList.map((look) => (
+              <div className="lookThumbnailCard" key={look.id}>
+                <div className="lookThumbnailImage">
+                  <img src={look.img} alt={look.title} />
+                  <div className="lookThumbnailHover">
+                    <button 
+                      onClick={() => navigate("/try-on", { state: { selectedOutfit: { title: look.title, image: look.img } } })}
+                      className="tryOnThumbnailBtn"
+                    >
+                      Virtual Try-On
+                    </button>
+                  </div>
+                </div>
+                <div className="lookThumbnailMeta">
+                  <h4>{look.title}</h4>
+                  <small>{look.desc}</small>
+                </div>
+              </div>
+            ))}
           </div>
         </motion.div>
+
       </div>
 
       {/* ==========================================================================
@@ -317,8 +578,13 @@ export default function ProfilePage() {
                         className={`optionCard ${editProfile.bodyType === bt.id ? "active" : ""}`}
                         onClick={() => setEditProfile({ ...editProfile, bodyType: bt.id })}
                       >
-                        <strong>{bt.title}</strong>
-                        <small>{bt.desc}</small>
+                        <div className="optionSelectionIndicator">
+                          <span className="indicatorDot" />
+                        </div>
+                        <div className="optionText">
+                          <strong>{bt.title}</strong>
+                          <small>{bt.desc}</small>
+                        </div>
                       </div>
                     ))}
                   </div>
@@ -330,14 +596,21 @@ export default function ProfilePage() {
                     <label className="formLabel">Height (cm)</label>
                     <span className="valueTag">{editProfile.heightCm} cm</span>
                   </div>
-                  <input
-                    type="range"
-                    min="140"
-                    max="210"
-                    value={editProfile.heightCm}
-                    onChange={(e) => setEditProfile({ ...editProfile, heightCm: Number(e.target.value) })}
-                    className="modalRangeInput"
-                  />
+                  <div className="rangeInputWrapper">
+                    <input
+                      type="range"
+                      min="140"
+                      max="210"
+                      value={editProfile.heightCm}
+                      onChange={(e) => setEditProfile({ ...editProfile, heightCm: Number(e.target.value) })}
+                      className="modalRangeInput"
+                    />
+                    <div className="rangeTicks">
+                      <span>140cm</span>
+                      <span>175cm</span>
+                      <span>210cm</span>
+                    </div>
+                  </div>
                 </div>
 
                 {/* Skin Tone Swatches */}
@@ -351,7 +624,7 @@ export default function ProfilePage() {
                         onClick={() => setEditProfile({ ...editProfile, skinTone: st.hex, skinToneName: st.name })}
                       >
                         <span className="swatchCircle" style={{ background: st.hex }} />
-                        <small>{st.name}</small>
+                        <span className="swatchLabel">{st.name}</span>
                       </div>
                     ))}
                   </div>
@@ -367,8 +640,13 @@ export default function ProfilePage() {
                         className={`optionCard ${editProfile.stylePreference === so.id ? "active" : ""}`}
                         onClick={() => setEditProfile({ ...editProfile, stylePreference: so.id })}
                       >
-                        <strong>{so.title}</strong>
-                        <small>{so.desc}</small>
+                        <div className="optionSelectionIndicator">
+                          <span className="indicatorDot" />
+                        </div>
+                        <div className="optionText">
+                          <strong>{so.title}</strong>
+                          <small>{so.desc}</small>
+                        </div>
                       </div>
                     ))}
                   </div>
@@ -383,86 +661,6 @@ export default function ProfilePage() {
                   <FiCheck /> Save Preferences
                 </button>
               </div>
-            </motion.div>
-          </div>
-        )}
-      </AnimatePresence>
-
-      {/* ==========================================================================
-         MODAL 2: ACCOUNT SETTINGS
-         ========================================================================== */}
-      <AnimatePresence>
-        {isAccountOpen && (
-          <div className="modalOverlay">
-            <motion.div
-              className="modalContainer glassCardModal smallModal"
-              initial={{ scale: 0.9, opacity: 0 }}
-              animate={{ scale: 1, opacity: 1 }}
-              exit={{ scale: 0.9, opacity: 0 }}
-              transition={{ duration: 0.3 }}
-            >
-              <div className="modalHeader">
-                <div>
-                  <h3><FiSettings /> Account Settings</h3>
-                  <p>Manage your account credentials and password.</p>
-                </div>
-                <button className="closeModalBtn" onClick={() => setIsAccountOpen(false)}>
-                  <FiX />
-                </button>
-              </div>
-
-              <form onSubmit={handleSaveAccount} className="modalBody">
-                <div className="inputFieldGroup">
-                  <label><FiMail /> Email Address</label>
-                  <input
-                    type="email"
-                    required
-                    value={accountForm.email}
-                    onChange={(e) => setAccountForm({ ...accountForm, email: e.target.value })}
-                    placeholder="name@example.com"
-                  />
-                </div>
-
-                <div className="inputFieldGroup">
-                  <label><FiLock /> Current Password</label>
-                  <input
-                    type="password"
-                    required
-                    value={accountForm.currentPassword}
-                    onChange={(e) => setAccountForm({ ...accountForm, currentPassword: e.target.value })}
-                    placeholder="Enter current password"
-                  />
-                </div>
-
-                <div className="inputFieldGroup">
-                  <label><FiShield /> New Password</label>
-                  <input
-                    type="password"
-                    value={accountForm.newPassword}
-                    onChange={(e) => setAccountForm({ ...accountForm, newPassword: e.target.value })}
-                    placeholder="Enter new password (optional)"
-                  />
-                </div>
-
-                <div className="inputFieldGroup">
-                  <label><FiShield /> Confirm New Password</label>
-                  <input
-                    type="password"
-                    value={accountForm.confirmPassword}
-                    onChange={(e) => setAccountForm({ ...accountForm, confirmPassword: e.target.value })}
-                    placeholder="Re-enter new password"
-                  />
-                </div>
-
-                <div className="modalFooter">
-                  <button type="button" className="secondaryBtn" onClick={() => setIsAccountOpen(false)}>
-                    Cancel
-                  </button>
-                  <button type="submit" className="primaryBtn">
-                    <FiCheck /> Update Account
-                  </button>
-                </div>
-              </form>
             </motion.div>
           </div>
         )}

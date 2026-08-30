@@ -1,270 +1,345 @@
+@import "../Home/Common.css";
+
 /* ==========================================================
-   STYLE QUIZ / STYLEQUICK MODAL
-   Fully Responsive
-========================================================== */
-
-
-/* ==========================
-   QUIZ WRAPPER
-========================== */
-
-.quizCardWrapper {
-  width: 100%;
-  max-width: 680px;
-
+   STYLE QUIZ HUB (2-COLUMN GRID WORKSPACE)
+   ========================================================== */
+.quizPage {
+  width: min(1440px, 94%);
   margin: 0 auto;
+  padding: 40px 0 60px;
+  box-sizing: border-box;
+  font-family: "Plus Jakarta Sans", "Inter", sans-serif;
+}
 
-  padding: 0 16px 80px;
-
+.quizWorkspace {
+  display: grid;
+  grid-template-columns: 320px 1fr;
+  gap: 28px;
+  width: 100%;
+  max-width: 1080px;
+  margin: 0 auto 60px;
+  align-items: start;
   position: relative;
-
-  z-index: 1;
-
+  z-index: 2;
   box-sizing: border-box;
 }
 
+/* ==========================================================
+   LEFT COLUMN: NEURAL CALIBRATOR SIDEBAR
+   ========================================================== */
+.quizCalibratorSidebar {
+  width: 100%;
+}
 
-/* ==========================
-   QUIZ CARD
-========================== */
+.calibratorCard {
+  padding: 24px !important;
+  border-radius: 24px !important;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.calibratorCard h3 {
+  margin: 0 0 4px;
+  font-family: "Cormorant Garamond", serif;
+  font-size: 22px;
+  font-weight: 700;
+  color: #171717;
+}
+
+.calibratorCard p {
+  margin: 0;
+  font-size: 11px;
+  line-height: 1.45;
+  color: #6b6b6b;
+}
+
+.calibrationSteppers {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-top: 10px;
+}
+
+.calibrationStep {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  opacity: 0.45;
+  transition: all 0.35s ease;
+}
+
+.calibrationStep.active,
+.calibrationStep.completed {
+  opacity: 1;
+}
+
+.stepDot {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: #ffffff;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  color: #777;
+  font-size: 10px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-top: 2px;
+  transition: all 0.3s ease;
+}
+
+.calibrationStep.active .stepDot {
+  background: linear-gradient(135deg, #c5a46d 0%, #a88d65 100%);
+  color: #ffffff;
+  border-color: transparent;
+  box-shadow: 0 4px 10px rgba(185, 149, 99, 0.25);
+}
+
+.calibrationStep.completed .stepDot {
+  background: #171717;
+  color: #d8bf95;
+  border-color: #171717;
+  font-size: 14px;
+}
+
+.stepDetails {
+  display: flex;
+  flex-direction: column;
+}
+
+.stepDetails strong {
+  font-size: 12px;
+  color: #171717;
+  font-weight: 700;
+}
+
+.stepDetails small {
+  font-size: 10.5px;
+  color: #8b6d46;
+  font-weight: 500;
+  margin-top: 2px;
+}
+
+.calibrationStep.completed .stepDetails small {
+  color: #171717;
+  font-weight: 700;
+}
+
+.calibrationStatusBox {
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 1px solid rgba(185, 149, 99, 0.12);
+}
+
+.statusPulseLine {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 10px;
+  font-weight: 700;
+  color: #171717;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  margin-bottom: 8px;
+}
+
+.statusPulseDot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #059669;
+  box-shadow: 0 0 8px #10b981;
+  animation: calibrationPulse 1.5s infinite ease-in-out;
+}
+
+@keyframes calibrationPulse {
+  0%, 100% {
+    transform: scale(0.9);
+    opacity: 0.6;
+  }
+  50% {
+    transform: scale(1.15);
+    opacity: 1;
+  }
+}
+
+.neuralFrequencyBar {
+  width: 100%;
+  height: 4px;
+  background: rgba(0, 0, 0, 0.05);
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.neuralFill {
+  height: 100%;
+  background: #c5a46d;
+  transition: width 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* ==========================================================
+   RIGHT COLUMN: QUIZ CARD WRAPPER
+   ========================================================== */
+.quizCardWrapper {
+  width: 100%;
+  padding: 0;
+  margin: 0;
+  box-sizing: border-box;
+}
 
 .quizCard {
   width: 100%;
-
   display: flex;
   flex-direction: column;
-
   gap: 24px;
-
   padding: 36px;
-
   box-sizing: border-box;
 }
 
-
-/* ==========================
-   QUIZ PROGRESS
-========================== */
-
 .quizProgress {
   display: flex;
-
   flex-direction: column;
-
   gap: 8px;
-
   width: 100%;
 }
 
 .quizProgress span {
-  font-size: 12px;
-
+  font-size: 11px;
   color: #8c827a;
-
   font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
 }
-
-
-/* ==========================
-   PROGRESS BAR
-========================== */
 
 .progressBar {
   width: 100%;
-
   height: 6px;
-
   background: rgba(0, 0, 0, 0.06);
-
   border-radius: 4px;
-
   overflow: hidden;
 }
 
 .progressFill {
   height: 100%;
-
   max-width: 100%;
-
   background: #c5a46d;
-
   transition: width 0.3s ease;
 }
 
-
-/* ==========================
-   QUESTION
-========================== */
-
 .quizCard h2 {
   margin: 0;
-
+  font-family: "Plus Jakarta Sans", sans-serif;
   font-size: clamp(19px, 4vw, 22px);
-
   font-weight: 700;
-
   color: #1e1b18;
-
   line-height: 1.4;
-
-  overflow-wrap: break-word;
 }
-
-
-/* ==========================
-   OPTIONS GRID
-========================== */
 
 .optionsGrid {
   display: flex;
-
   flex-direction: column;
-
   gap: 12px;
-
   width: 100%;
 }
 
-
-/* ==========================
-   OPTION BUTTON
-========================== */
-
 .optionBtn {
   width: 100%;
-
-  min-height: 54px;
-
+  min-height: 62px;
   display: flex;
-
   justify-content: space-between;
-
   align-items: center;
-
   gap: 14px;
-
   padding: 16px 20px;
-
   border-radius: 16px;
-
   background: #ffffff;
-
-  border: 1px solid rgba(0, 0, 0, 0.08);
-
-  font-size: 15px;
-
-  line-height: 1.4;
-
+  border: 1px solid rgba(0, 0, 0, 0.06);
   text-align: left;
-
-  color: #1e1b18;
-
-  font-weight: 500;
-
   cursor: pointer;
-
   box-sizing: border-box;
-
-  transition:
-    border-color 0.2s ease,
-    background 0.2s ease,
-    box-shadow 0.2s ease,
-    transform 0.2s ease;
+  transition: border-color 0.2s ease, background 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
 }
 
 .optionBtn:hover {
   border-color: #c5a46d;
-
   background: #faf7f2;
-
   box-shadow: 0 4px 14px rgba(197, 164, 109, 0.15);
-
   transform: translateX(4px);
 }
 
+.optionTextContent {
+  display: flex;
+  flex-direction: column;
+}
+
+.optionTextContent strong {
+  font-size: 13.5px;
+  font-weight: 700;
+  color: #171717;
+  margin-bottom: 2px;
+}
+
+.optionTextContent small {
+  font-size: 11px;
+  color: #6b6b6b;
+  font-weight: 500;
+}
+
 .optionBtn .arrow {
-  color: #8c7247;
-
+  color: #8b6d46;
   font-size: 16px;
-
   flex-shrink: 0;
 }
 
-
-/* ==========================
+/* ==========================================================
    RESULT CARD
-========================== */
-
+   ========================================================== */
 .resultCard {
   width: 100%;
-
   text-align: center;
-
   padding: 40px;
-
   display: flex;
-
   flex-direction: column;
-
   gap: 24px;
-
   box-sizing: border-box;
 }
 
-
-/* ==========================
-   RESULT HEADER
-========================== */
-
 .resultHeader .checkIcon {
   font-size: 40px;
-
   color: #c5a46d;
-
   margin-bottom: 12px;
 }
 
 .resultHeader h2 {
   margin: 0 0 6px;
-
-  font-size: clamp(21px, 4vw, 24px);
-
+  font-family: "Cormorant Garamond", serif;
+  font-size: clamp(22px, 4vw, 26px);
   font-weight: 700;
-
   color: #1e1b18;
+}
+
+.stylePersonaName {
+  color: #8b6d46;
+  font-weight: 700;
 }
 
 .resultHeader p {
   margin: 0;
-
-  font-size: 14px;
-
+  font-size: 13.5px;
   line-height: 1.55;
-
   color: #6e675e;
 }
 
-
-/* ==========================
-   PROFILE SUMMARY
-========================== */
-
 .profileSummary {
   display: grid;
-
-  grid-template-columns:
-    repeat(3, minmax(0, 1fr));
-
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 12px;
-
   width: 100%;
-
   background: rgba(0, 0, 0, 0.03);
-
   padding: 16px;
-
   border-radius: 16px;
-
   box-sizing: border-box;
 }
 
@@ -274,134 +349,79 @@
 
 .summaryItem small {
   display: block;
-
   margin-bottom: 4px;
-
-  font-size: 11px;
-
+  font-size: 10px;
+  font-weight: 700;
   color: #8c827a;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
 }
 
 .summaryItem h4 {
   margin: 0;
-
   font-size: 13px;
-
-  font-weight: 600;
-
+  font-weight: 700;
   color: #1e1b18;
-
-  overflow-wrap: break-word;
 }
-
-
-/* ==========================
-   RESULT 3D / VISUAL AREA
-========================== */
 
 .resultThreeWrapper {
   width: 100%;
-
   height: clamp(180px, 32vw, 220px);
-
   min-height: 180px;
-
   overflow: hidden;
 }
 
-
-/* ==========================
-   RESULT ACTIONS
-========================== */
-
 .resultActions {
   width: 100%;
-
   display: flex;
-
   justify-content: center;
-
   align-items: center;
-
   gap: 14px;
-
   flex-wrap: wrap;
 }
 
 .resultActions .primaryBtn,
 .resultActions .secondaryBtn {
-  min-width: 150px;
-
+  min-width: 160px;
   justify-content: center;
 }
 
-
 /* ==========================================================
-   RESPONSIVE BREAKPOINTS
-========================================================== */
+   RESPONSIVE DESIGN BREAKPOINTS
+   ========================================================== */
 
-
-/* ==========================
-   TABLET
-========================== */
+@media (max-width: 900px) {
+  .quizWorkspace {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+}
 
 @media (max-width: 768px) {
-
-  .quizCardWrapper {
-    max-width: 100%;
-
-    padding:
-      0
-      18px
-      60px;
+  .quizPage {
+    padding: 90px 0 40px;
   }
 
   .quizCard {
     gap: 20px;
-
     padding: 28px;
   }
 
   .resultCard {
     padding: 30px;
-
     gap: 20px;
   }
 
   .profileSummary {
-    grid-template-columns:
-      repeat(2, minmax(0, 1fr));
-  }
-
-  .resultActions {
-    gap: 10px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
-
-/* ==========================
-   MOBILE
-========================== */
-
 @media (max-width: 576px) {
-
-  .quizCardWrapper {
-    padding:
-      0
-      14px
-      45px;
-  }
-
   .quizCard {
     gap: 18px;
-
     padding: 20px;
-
     border-radius: 18px;
-  }
-
-  .quizProgress span {
-    font-size: 11px;
   }
 
   .progressBar {
@@ -410,22 +430,20 @@
 
   .quizCard h2 {
     font-size: 19px;
-
-    line-height: 1.35;
-  }
-
-  .optionsGrid {
-    gap: 10px;
   }
 
   .optionBtn {
-    min-height: 52px;
-
-    padding: 14px 16px;
-
+    min-height: 54px;
+    padding: 12px 16px;
     border-radius: 14px;
+  }
 
-    font-size: 14px;
+  .optionTextContent strong {
+    font-size: 13px;
+  }
+
+  .optionTextContent small {
+    font-size: 10px;
   }
 
   .optionBtn:hover {
@@ -434,190 +452,31 @@
 
   .resultCard {
     padding: 22px;
-
     gap: 18px;
-  }
-
-  .resultHeader .checkIcon {
-    font-size: 36px;
-
-    margin-bottom: 10px;
-  }
-
-  .resultHeader h2 {
-    font-size: 21px;
-  }
-
-  .resultHeader p {
-    font-size: 13px;
   }
 
   .profileSummary {
     grid-template-columns: 1fr;
-
     gap: 10px;
-
-    padding: 14px;
   }
 
   .summaryItem {
-    padding: 8px 0;
-
-    border-bottom:
-      1px solid
-      rgba(0, 0, 0, 0.05);
+    padding-bottom: 8px;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.05);
   }
 
   .summaryItem:last-child {
     border-bottom: none;
   }
 
-  .resultThreeWrapper {
-    height: 190px;
-
-    min-height: 190px;
-  }
-
   .resultActions {
     flex-direction: column;
-
     align-items: stretch;
   }
 
   .resultActions .primaryBtn,
   .resultActions .secondaryBtn {
     width: 100%;
-
     min-width: 0;
-  }
-}
-
-
-/* ==========================
-   SMALL MOBILE
-========================== */
-
-@media (max-width: 420px) {
-
-  .quizCardWrapper {
-    padding:
-      0
-      10px
-      36px;
-  }
-
-  .quizCard {
-    padding: 16px;
-
-    gap: 16px;
-
-    border-radius: 16px;
-  }
-
-  .quizCard h2 {
-    font-size: 18px;
-  }
-
-  .optionBtn {
-    min-height: 50px;
-
-    padding: 13px 14px;
-
-    font-size: 13px;
-
-    border-radius: 13px;
-  }
-
-  .optionBtn .arrow {
-    font-size: 14px;
-  }
-
-  .resultCard {
-    padding: 18px 16px;
-  }
-
-  .resultHeader .checkIcon {
-    font-size: 32px;
-  }
-
-  .resultHeader h2 {
-    font-size: 20px;
-  }
-
-  .resultHeader p {
-    font-size: 12px;
-  }
-
-  .profileSummary {
-    padding: 12px;
-
-    border-radius: 14px;
-  }
-
-  .resultThreeWrapper {
-    height: 170px;
-
-    min-height: 170px;
-  }
-}
-
-
-/* ==========================
-   VERY SMALL MOBILE
-========================== */
-
-@media (max-width: 360px) {
-
-  .quizCardWrapper {
-    padding-left: 8px;
-
-    padding-right: 8px;
-  }
-
-  .quizCard {
-    padding: 14px;
-  }
-
-  .optionBtn {
-    padding: 12px;
-
-    font-size: 12.5px;
-  }
-
-  .resultCard {
-    padding: 16px 14px;
-  }
-
-  .resultThreeWrapper {
-    height: 155px;
-
-    min-height: 155px;
-  }
-}
-
-
-/* ==========================
-   TOUCH DEVICES
-========================== */
-
-@media (hover: none) {
-
-  .optionBtn:hover {
-    transform: none;
-
-    box-shadow: none;
-  }
-}
-
-
-/* ==========================
-   REDUCED MOTION
-========================== */
-
-@media (prefers-reduced-motion: reduce) {
-
-  .progressFill,
-  .optionBtn {
-    transition: none !important;
   }
 }

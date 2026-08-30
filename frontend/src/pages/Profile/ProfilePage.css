@@ -1,346 +1,737 @@
 /* ==========================================================================
    PROFILE PAGE STYLES (ProfilePage.css)
    Controls User Profile Card, Member Badge, Stats, Skin Tone & Preferences,
-   and 3 Luxury Modals (Edit Body Type/Preferences, Account Settings, Logout).
+   and Luxury Modals (Edit Body Type/Preferences, Logout).
    ========================================================================== */
 
 @import "../Home/Common.css";
 
 /* --------------------------------------------------------------------------
-   1. MAIN PAGE CONTAINER & NAVBAR CLEARANCE
-   Controls page max-width, top clearance below fixed Navbar, and margins.
+   1. MAIN PAGE CONTAINER & CLEARANCE
    -------------------------------------------------------------------------- */
 .profilePage {
   width: min(1440px, 94%);
   margin: 0 auto;
-  padding: 140px 0 60px;
+  padding: 40px 0 60px;
   position: relative;
   z-index: 1;
   box-sizing: border-box;
+  font-family: "Plus Jakarta Sans", "Inter", sans-serif;
 }
 
-/* --------------------------------------------------------------------------
-   2. MAIN 2-COLUMN GRID LAYOUT (STABLE AFTER-ANIMATION POSITION)
-   Splits screen into Left User Card (380px) & Right Preferences Panel (1fr).
-   -------------------------------------------------------------------------- */
-.profileLayout {
-  display: grid;
-  grid-template-columns: 380px 1fr;
-  gap: 28px;
-  max-width: 1080px;
-  margin: 0 auto;
-  align-items: start;
-  position: relative;
-  z-index: 2;
-  width: 100%;
-  box-sizing: border-box;
-}
-
-/* Glassmorphic Base Override for Profile Cards */
+/* Glassmorphic Card Base Styling */
 .profilePage .glassCard {
   position: relative !important;
-  top: auto !important;
-  left: auto !important;
-  right: auto !important;
-  bottom: auto !important;
-  width: 100% !important;
-  height: auto !important;
-  min-height: auto !important;
-  max-height: none !important;
   display: flex !important;
   flex-direction: column !important;
-  padding: 34px 30px !important;
   border-radius: 28px !important;
-  background: linear-gradient(135deg, rgba(255, 255, 255, 0.88) 0%, rgba(255, 255, 255, 0.72) 100%) !important;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.94) 0%, rgba(255, 255, 255, 0.84) 100%) !important;
   border: 1px solid rgba(255, 255, 255, 0.95) !important;
   backdrop-filter: blur(28px) saturate(180%) !important;
   -webkit-backdrop-filter: blur(28px) saturate(180%) !important;
-  box-shadow: 0 20px 48px rgba(0, 0, 0, 0.05),
-              inset 0 1px 1px rgba(255, 255, 255, 0.95),
-              inset 0 -1px 1px rgba(185, 149, 99, 0.1) !important;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.03),
+              inset 0 1px 1px rgba(255, 255, 255, 0.95) !important;
   box-sizing: border-box !important;
   overflow: hidden !important;
   transition: transform 0.35s ease, box-shadow 0.35s ease, border-color 0.35s ease !important;
 }
 
 .profilePage .glassCard:hover {
-  transform: translateY(-4px) !important;
-  box-shadow: 0 28px 60px rgba(0, 0, 0, 0.08),
-              inset 0 1px 2px rgba(255, 255, 255, 0.95),
-              inset 0 -1px 1px rgba(185, 149, 99, 0.2) !important;
+  transform: translateY(-2px) !important;
+  box-shadow: 0 24px 48px rgba(0, 0, 0, 0.05),
+              inset 0 1px 1px rgba(255, 255, 255, 0.95) !important;
 }
 
 /* --------------------------------------------------------------------------
-   3. LEFT COLUMN: USER PROFILE CARD
-   Holds Avatar, Name, Platinum Badge, Stats, and Quick Action Buttons.
+   2. PROFILE WORKSPACE LAYOUT
    -------------------------------------------------------------------------- */
-.profileCard {
-  text-align: center;
-  align-items: center !important;
-  gap: 16px !important;
+.profileWorkspace {
+  width: 100%;
+  max-width: 1140px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  box-sizing: border-box;
+}
+
+/* ==========================================================
+   HERO HEADER CARD
+   ========================================================== */
+.profileHeroCard {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 30px;
+  padding: 36px 40px !important;
+  border-radius: 28px !important;
+}
+
+.heroProfileLeft {
+  display: flex;
+  align-items: center;
+  gap: 24px;
 }
 
 .avatarWrapper {
   position: relative;
-  margin-bottom: 4px;
 }
 
 .profileAvatar {
-  width: 98px;
-  height: 98px;
+  width: 90px;
+  height: 90px;
   border-radius: 50%;
   background: linear-gradient(135deg, #1d1b18 0%, #36322e 100%);
   color: var(--gold-light, #d8bf95);
-  font-size: 38px;
+  font-size: 36px;
   font-weight: 700;
   display: flex;
   align-items: center;
   justify-content: center;
   border: 3px solid rgba(255, 255, 255, 0.95);
-  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.16),
-              0 0 0 6px rgba(185, 149, 99, 0.12),
-              inset 0 2px 4px rgba(255, 255, 255, 0.8);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.12),
+              0 0 0 5px rgba(185, 149, 99, 0.1);
 }
 
 .badgeIcon {
   position: absolute;
-  bottom: 2px;
-  right: 2px;
-  width: 28px;
-  height: 28px;
+  bottom: 0px;
+  right: 0px;
+  width: 26px;
+  height: 26px;
   border-radius: 50%;
   background: linear-gradient(135deg, #c5a46d 0%, #8b6d46 100%);
   color: #ffffff;
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 14px;
+  font-size: 13px;
   border: 2px solid #ffffff;
-  box-shadow: 0 4px 12px rgba(185, 149, 99, 0.35);
+  box-shadow: 0 4px 10px rgba(185, 149, 99, 0.25);
 }
 
-.profileCard h2 {
-  font-size: 25px;
-  font-weight: 700;
-  color: var(--text, #171717);
-  letter-spacing: -0.3px;
-}
-
-.membershipTag {
-  font-size: 12px;
-  color: var(--gold-dark, #8b6d46);
-  font-weight: 600;
+.heroUserMetadata {
   display: flex;
-  align-items: center;
-  gap: 6px;
-  padding: 5px 16px;
-  border-radius: 20px;
-  background: rgba(185, 149, 99, 0.12);
-  border: 1px solid rgba(185, 149, 99, 0.28);
+  flex-direction: column;
+  gap: 4px;
 }
 
-.profileStats {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  width: 100%;
-  gap: 10px;
-  background: rgba(255, 255, 255, 0.65);
-  padding: 16px 12px;
-  border-radius: 20px;
-  margin-top: 4px;
-  border: 1px solid rgba(255, 255, 255, 0.85);
-  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.95),
-              0 6px 18px rgba(0, 0, 0, 0.03);
+.heroUserMetadata h2 {
+  font-family: "Cormorant Garamond", serif;
+  font-size: 34px;
+  font-weight: 700;
+  margin: 0;
+  color: #171717;
+  letter-spacing: -0.3px;
+  line-height: 1;
 }
 
-.statBox strong {
-  display: block;
-  font-size: 19px;
-  color: var(--text, #171717);
-  font-weight: 800;
-}
-
-.statBox small {
-  font-size: 11px;
-  color: var(--text-light, #6b6b6b);
+.heroUserEmail {
+  margin: 0;
+  font-size: 13px;
+  color: #6b6b6b;
   font-weight: 500;
 }
 
-/* Quick Account Action Buttons inside Profile Card */
-.accountActionsCol {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  width: 100%;
-  margin-top: 10px;
-  padding-top: 14px;
-  border-top: 1px solid rgba(0, 0, 0, 0.05);
-}
-
-.actionBtn {
-  width: 100%;
-  height: 42px;
-  border-radius: 14px;
-  font-size: 13px;
-  font-weight: 600;
+.heroTierTags {
   display: flex;
   align-items: center;
-  justify-content: center;
   gap: 8px;
-  cursor: pointer;
-  transition: var(--transition, 0.35s ease);
-}
-
-.actionBtn.secondary {
-  background: rgba(255, 255, 255, 0.8);
-  color: var(--text, #171717);
-  border: 1px solid rgba(0, 0, 0, 0.08);
-}
-
-.actionBtn.secondary:hover {
-  background: #ffffff;
-  border-color: var(--gold, #b99563);
-  color: var(--gold-dark, #8b6d46);
-  transform: translateY(-2px);
-  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.04);
-}
-
-.actionBtn.danger {
-  background: rgba(220, 53, 69, 0.08);
-  color: #dc3545;
-  border: 1px solid rgba(220, 53, 69, 0.2);
-}
-
-.actionBtn.danger:hover {
-  background: #dc3545;
-  color: #ffffff;
-  transform: translateY(-2px);
-  box-shadow: 0 4px 14px rgba(220, 53, 69, 0.25);
-}
-
-/* --------------------------------------------------------------------------
-   4. RIGHT COLUMN: STYLE PREFERENCES & DNA CARD
-   -------------------------------------------------------------------------- */
-.preferencesCard {
-  gap: 20px !important;
-}
-
-.prefCardHeader {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding-bottom: 14px;
-  border-bottom: 1px solid rgba(0, 0, 0, 0.05);
-}
-
-.prefCardHeader h3 {
-  font-size: 18px;
-  font-weight: 700;
-  color: var(--text, #171717);
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
-
-.editHeaderBtn {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 6px 14px;
-  border-radius: 20px;
-  background: rgba(185, 149, 99, 0.12);
-  border: 1px solid rgba(185, 149, 99, 0.28);
-  color: var(--gold-dark, #8b6d46);
-  font-size: 12px;
-  font-weight: 600;
-  cursor: pointer;
-  transition: var(--transition, 0.35s ease);
-}
-
-.editHeaderBtn:hover {
-  background: var(--gold, #b99563);
-  color: #ffffff;
-}
-
-.prefGroup h4 {
-  font-size: 11px;
-  color: var(--text-light, #6b6b6b);
-  margin-bottom: 7px;
-  text-transform: uppercase;
-  letter-spacing: 0.6px;
-  font-weight: 600;
-}
-
-.prefBadgeRow {
-  display: flex;
-  gap: 8px;
+  margin-top: 6px;
   flex-wrap: wrap;
 }
 
-.prefPill {
-  display: inline-block;
-  padding: 6px 14px;
-  border-radius: 14px;
-  background: rgba(255, 255, 255, 0.75);
-  border: 1px solid rgba(0, 0, 0, 0.08);
-  font-size: 12px;
-  font-weight: 600;
-  color: var(--text, #171717);
-}
-
-.skinToneBadge,
-.stylePrefBadge {
+.membershipTag {
+  font-size: 10px;
+  color: #8b6d46;
+  font-weight: 700;
   display: inline-flex;
   align-items: center;
-  gap: 10px;
-  padding: 8px 16px;
-  border-radius: 16px;
-  background: rgba(255, 255, 255, 0.75);
-  border: 1px solid rgba(255, 255, 255, 0.95);
-  font-size: 13px;
-  color: var(--text, #171717);
-  font-weight: 500;
-  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.03);
+  gap: 6px;
+  padding: 4px 12px;
+  border-radius: 20px;
+  background: rgba(185, 149, 99, 0.1);
+  border: 1px solid rgba(185, 149, 99, 0.2);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
 }
 
-.skinDot {
-  width: 18px;
-  height: 18px;
-  border-radius: 50%;
-  border: 1px solid rgba(0, 0, 0, 0.12);
-  flex-shrink: 0;
+.styleDnaMatchTag {
+  font-size: 10px;
+  color: #171717;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 12px;
+  border-radius: 20px;
+  background: rgba(0, 0, 0, 0.04);
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
 }
 
-.colorPalette {
+.heroProfileStats {
   display: flex;
-  gap: 10px;
+  align-items: center;
+  gap: 16px;
+}
+
+.statCard {
+  min-width: 105px;
+  background: rgba(255, 255, 255, 0.7);
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.01);
+  border-radius: 18px;
+  padding: 14px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
   align-items: center;
 }
 
-.colorPalette .color {
+.statIconWrapper {
   width: 28px;
   height: 28px;
   border-radius: 50%;
-  border: 1px solid rgba(0, 0, 0, 0.12);
-  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.08);
+  background: rgba(185, 149, 99, 0.1);
+  color: #8b6d46;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  margin-bottom: 6px;
 }
 
-.linkButtons {
+.statValue {
+  font-size: 22px;
+  font-weight: 800;
+  color: #171717;
+  line-height: 1.1;
+}
+
+.statName {
+  font-size: 9px;
+  font-weight: 700;
+  color: #6b6b6b;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-top: 2px;
+}
+
+/* ==========================================================
+   GRID WORKSPACE
+   ========================================================== */
+.profileGrid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 28px;
+  align-items: start;
+}
+
+.profileGridCol {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+/* ==========================================================
+   STYLE DNA CARD & DETAILS
+   ========================================================== */
+.styleDnaCard,
+.accountSettingsCard,
+.shortcutsCard,
+.recentLooksCard {
+  padding: 30px !important;
+  border-radius: 24px !important;
+}
+
+.dnaCardHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 16px;
+  border-bottom: 1px solid rgba(185, 149, 99, 0.12);
+  margin-bottom: 20px;
+}
+
+.dnaCardHeader h3 {
+  font-family: "Cormorant Garamond", serif;
+  font-size: 22px;
+  font-weight: 700;
+  margin: 0;
+  color: #171717;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.editDnaBtn {
+  min-height: 32px;
+  padding: 0 16px;
+  border-radius: 999px;
+  background: rgba(185, 149, 99, 0.1);
+  border: 1px solid rgba(185, 149, 99, 0.2);
+  color: #8b6d46;
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: all 0.2s ease;
+}
+
+.editDnaBtn:hover {
+  background: linear-gradient(135deg, #c5a46d 0%, #a88d65 100%);
+  color: #ffffff;
+  border-color: transparent;
+  transform: translateY(-1px);
+}
+
+.dnaGrid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.dnaItem {
+  background: rgba(255, 255, 255, 0.6);
+  border: 1px solid rgba(0, 0, 0, 0.04);
+  padding: 14px 16px;
+  border-radius: 16px;
+}
+
+.dnaLabel {
+  display: block;
+  font-size: 9px;
+  font-weight: 700;
+  color: #6b6b6b;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  margin-bottom: 4px;
+}
+
+.dnaValue {
+  display: block;
+  font-size: 14px;
+  font-weight: 700;
+  color: #171717;
+}
+
+.dnaSection {
+  margin-top: 18px;
+  padding-top: 18px;
+  border-top: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+.dnaSection h4 {
+  font-size: 11px;
+  font-weight: 700;
+  color: #6b6b6b;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  margin: 0 0 10px;
+}
+
+.sectionDescription {
+  font-size: 11px;
+  color: #777;
+  line-height: 1.45;
+  margin: -4px 0 12px;
+}
+
+.skinProfileBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  background: rgba(255, 255, 255, 0.75);
+  border: 1px solid rgba(255, 255, 255, 0.95);
+  padding: 10px 16px;
+  border-radius: 16px;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.02);
+}
+
+.skinColorDot {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: 1.5px solid #ffffff;
+  outline: 1.5px solid rgba(0, 0, 0, 0.06);
+  flex-shrink: 0;
+}
+
+.skinColorName {
+  display: block;
+  font-size: 13px;
+  font-weight: 700;
+  color: #171717;
+  line-height: 1.2;
+}
+
+.skinColorHex {
+  display: block;
+  font-size: 10px;
+  color: #8b6d46;
+  font-weight: 600;
+}
+
+.colorPaletteRow {
   display: flex;
   gap: 12px;
-  margin-top: 8px;
+  flex-wrap: wrap;
 }
 
-.linkButtons .primaryBtn,
-.linkButtons .secondaryBtn {
+.paletteColorItem {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: #ffffff;
+  border: 1px solid rgba(0, 0, 0, 0.05);
+  padding: 8px 12px;
+  border-radius: 12px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.01);
+}
+
+.paletteColorCircle {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  border: 1px solid rgba(0, 0, 0, 0.06);
+}
+
+.paletteColorLabel {
+  font-size: 11px;
+  font-weight: 600;
+  color: #171717;
+}
+
+/* ==========================================================
+   INLINE ACCOUNT SETTINGS FORM
+   ========================================================= */
+.settingsSecureBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px;
+  border-radius: 20px;
+  background: rgba(16, 185, 129, 0.08);
+  color: #059669;
+  font-size: 9px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.inlineSettingsForm {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.formFieldRow {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.formFieldRow.dualFields {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14px;
+}
+
+.inputFieldGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.inputFieldGroup label {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text, #171717);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.inputFieldGroup input {
   height: 44px;
-  padding: 0 22px;
+  padding: 0 14px;
+  border-radius: 14px;
+  background: #ffffff;
+  border: 1px solid rgba(0, 0, 0, 0.08);
   font-size: 13px;
+  color: var(--text, #171717);
+  outline: none;
+  transition: all 0.3s ease;
+}
+
+.inputFieldGroup input:focus {
+  border-color: var(--gold, #b99563);
+  box-shadow: 0 0 0 3px rgba(185, 149, 99, 0.12);
+}
+
+.formActions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  margin-top: 14px;
+  padding-top: 18px;
+  border-top: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+.saveSettingsBtn {
+  min-height: 40px;
+  padding: 0 20px;
+  border: none;
+  border-radius: 12px;
+  background: #171717;
+  color: #d8bf95;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+  transition: all 0.2s ease;
+}
+
+.saveSettingsBtn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.18);
+}
+
+.logoutBtn {
+  min-height: 40px;
+  padding: 0 18px;
+  border-radius: 12px;
+  background: rgba(220, 53, 69, 0.08);
+  color: #dc3545;
+  border: 1px solid rgba(220, 53, 69, 0.25);
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: all 0.2s ease;
+}
+
+.logoutBtn:hover {
+  background: #dc3545;
+  color: #ffffff;
+  border-color: transparent;
+  transform: translateY(-1px);
+}
+
+/* ==========================================================
+   SHORTCUTS CARD
+   ========================================================== */
+.shortcutsCard h3 {
+  font-family: "Cormorant Garamond", serif;
+  font-size: 22px;
+  margin: 0 0 4px;
+  font-weight: 700;
+  color: #171717;
+}
+
+.shortcutsCard p {
+  font-size: 12px;
+  color: #6b6b6b;
+  margin: 0 0 16px;
+  font-weight: 500;
+}
+
+.shortcutsActionsRow {
+  display: flex;
+  gap: 12px;
+}
+
+.stylistShortcutBtn,
+.tryOnShortcutBtn {
+  flex: 1;
+  min-height: 42px;
+  border-radius: 12px;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: all 0.2s ease;
+}
+
+.stylistShortcutBtn {
+  background: linear-gradient(135deg, #c5a46d 0%, #a88d65 100%);
+  color: #ffffff;
+  border: none;
+  box-shadow: 0 4px 14px rgba(185, 149, 99, 0.2);
+}
+
+.stylistShortcutBtn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 18px rgba(185, 149, 99, 0.28);
+}
+
+.tryOnShortcutBtn {
+  background: #ffffff;
+  color: #8b6d46;
+  border: 1px solid rgba(185, 149, 99, 0.28);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.015);
+}
+
+.tryOnShortcutBtn:hover {
+  background: rgba(185, 149, 99, 0.04);
+  border-color: #b99563;
+  transform: translateY(-1px);
+}
+
+/* ==========================================================
+   BOTTOM ROW: RECENT SAVED LOOKS
+   ========================================================= */
+.recentLooksHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  padding-bottom: 16px;
+  border-bottom: 1px solid rgba(185, 149, 99, 0.12);
+  margin-bottom: 22px;
+}
+
+.recentLooksHeader h3 {
+  font-family: "Cormorant Garamond", serif;
+  font-size: 24px;
+  font-weight: 700;
+  margin: 0 0 3px;
+  color: #171717;
+}
+
+.recentLooksHeader p {
+  font-size: 12px;
+  color: #6b6b6b;
+  margin: 0;
+  font-weight: 500;
+}
+
+.viewAllLooksBtn {
+  min-height: 32px;
+  padding: 0 16px;
   border-radius: 999px;
+  background: #ffffff;
+  color: #8b6d46;
+  border: 1px solid rgba(185, 149, 99, 0.28);
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.viewAllLooksBtn:hover {
+  background: rgba(185, 149, 99, 0.04);
+  border-color: #b99563;
+}
+
+.looksThumbnailGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.lookThumbnailCard {
+  background: rgba(255, 255, 255, 0.4);
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  border-radius: 18px;
+  padding: 8px;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.015);
+  display: flex;
+  flex-direction: column;
+}
+
+.lookThumbnailImage {
+  position: relative;
+  width: 100%;
+  height: 240px;
+  border-radius: 12px;
+  overflow: hidden;
+  background: #f8f5f1;
+}
+
+.lookThumbnailImage img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  transition: transform 0.4s ease;
+}
+
+.lookThumbnailCard:hover .lookThumbnailImage img {
+  transform: scale(1.04);
+}
+
+.lookThumbnailHover {
+  position: absolute;
+  inset: 0;
+  background: rgba(23, 21, 20, 0.45);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.lookThumbnailImage:hover .lookThumbnailHover {
+  opacity: 1;
+}
+
+.tryOnThumbnailBtn {
+  min-height: 36px;
+  padding: 0 18px;
+  border-radius: 999px;
+  border: none;
+  background: linear-gradient(135deg, #c5a46d 0%, #a88d65 100%);
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 6px 16px rgba(185, 149, 99, 0.3);
+  transition: all 0.2s ease;
+}
+
+.tryOnThumbnailBtn:hover {
+  transform: translateY(-1px);
+}
+
+.lookThumbnailMeta {
+  padding: 10px 4px 4px;
+}
+
+.lookThumbnailMeta h4 {
+  font-size: 13px;
+  font-weight: 700;
+  color: #171717;
+  margin: 0 0 2px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.lookThumbnailMeta small {
+  font-size: 10px;
+  color: #6b6b6b;
+  font-weight: 600;
+  display: block;
 }
 
 /* --------------------------------------------------------------------------
-   5. TOAST NOTIFICATION STYLES
+   3. TOAST NOTIFICATION STYLES
    -------------------------------------------------------------------------- */
 .toastNotification {
   position: fixed;
@@ -367,10 +758,8 @@
 }
 
 /* --------------------------------------------------------------------------
-   6. LUXURY GLASS MODALS (PREFERENCES, ACCOUNT SETTINGS & LOGOUT)
+   4. MODALS (EDIT BODY TYPE & PREFERENCES, LOGOUT)
    -------------------------------------------------------------------------- */
-
-/* Backdrop Overlay */
 .modalOverlay {
   position: fixed;
   inset: 0;
@@ -387,7 +776,6 @@
   box-sizing: border-box;
 }
 
-/* Main Modal Card Container */
 .modalContainer {
   position: relative;
   width: 100%;
@@ -402,11 +790,6 @@
   box-sizing: border-box;
 }
 
-.modalContainer.smallModal {
-  max-width: 480px;
-}
-
-/* Modal Header Bar */
 .modalHeader {
   display: flex;
   justify-content: space-between;
@@ -429,6 +812,7 @@
 .modalHeader p {
   font-size: 12px;
   color: var(--text-light, #6b6b6b);
+  margin: 0;
 }
 
 .closeModalBtn {
@@ -443,14 +827,13 @@
   justify-content: center;
   font-size: 16px;
   cursor: pointer;
-  transition: var(--transition, 0.35s ease);
+  transition: all 0.2s ease;
 }
 
 .closeModalBtn:hover {
   background: rgba(0, 0, 0, 0.1);
 }
 
-/* Modal Form Sections */
 .modalBody {
   display: flex;
   flex-direction: column;
@@ -464,8 +847,8 @@
 }
 
 .formLabel {
-  font-size: 12px;
-  font-weight: 600;
+  font-size: 11px;
+  font-weight: 700;
   color: var(--text, #171717);
   text-transform: uppercase;
   letter-spacing: 0.5px;
@@ -483,146 +866,189 @@
   color: var(--gold-dark, #8b6d46);
 }
 
-/* Chip Selector Buttons */
 .chipGroup {
   display: flex;
-  gap: 10px;
+  background: rgba(0, 0, 0, 0.04);
+  padding: 4px;
+  border-radius: 14px;
+  border: 1px solid rgba(0, 0, 0, 0.04);
+  gap: 0px;
 }
 
 .modalChip {
-  padding: 8px 18px;
-  border-radius: 20px;
-  background: #ffffff;
-  border: 1px solid rgba(0, 0, 0, 0.08);
-  font-size: 13px;
-  font-weight: 500;
-  color: var(--text-light, #6b6b6b);
+  flex: 1;
+  padding: 10px 18px;
+  border-radius: 10px;
+  background: transparent;
+  border: none;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #6b6b6b;
   cursor: pointer;
-  transition: var(--transition, 0.35s ease);
+  transition: all 0.25s ease;
 }
 
 .modalChip.active {
-  background: #171717;
-  color: var(--gold-light, #d8bf95);
-  border-color: #171717;
+  background: #ffffff;
+  color: #171717;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
 }
 
-/* Grid Option Cards (Body Type & Style Aesthetic) */
 .optionsGrid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
-  gap: 10px;
+  gap: 12px;
 }
 
 .optionCard {
-  padding: 12px 14px;
-  border-radius: 16px;
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 18px;
+  border-radius: 18px;
   background: #ffffff;
-  border: 1px solid rgba(0, 0, 0, 0.08);
+  border: 1px solid rgba(0, 0, 0, 0.06);
   cursor: pointer;
-  transition: var(--transition, 0.35s ease);
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .optionCard.active {
-  border-color: var(--gold, #b99563);
+  border-color: #b99563;
   background: #fcfaf7;
-  box-shadow: 0 4px 14px rgba(185, 149, 99, 0.15);
+  box-shadow: 0 6px 20px rgba(185, 149, 99, 0.12);
 }
 
-.optionCard strong {
-  display: block;
-  font-size: 13px;
-  font-weight: 600;
-  color: var(--text, #171717);
-  margin-bottom: 2px;
+.optionSelectionIndicator {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(0, 0, 0, 0.15);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-top: 2px;
+  background: #ffffff;
+  transition: all 0.25s ease;
 }
 
-.optionCard small {
-  font-size: 10px;
-  color: var(--text-light, #6b6b6b);
-  display: block;
+.optionCard.active .optionSelectionIndicator {
+  border-color: #b99563;
+  background: #b99563;
+}
+
+.indicatorDot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #ffffff;
+  transform: scale(0);
+  transition: transform 0.25s ease;
+}
+
+.optionCard.active .indicatorDot {
+  transform: scale(1);
+}
+
+.optionText {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.optionText strong {
+  font-size: 13.5px;
+  font-weight: 700;
+  color: #171717;
+  line-height: 1.2;
+}
+
+.optionText small {
+  font-size: 10.5px;
+  color: #6b6b6b;
   line-height: 1.35;
 }
 
-/* Slider Range Input */
 .modalRangeInput {
   width: 100%;
-  accent-color: var(--gold-dark, #8b6d46);
+  height: 5px;
+  background: rgba(0, 0, 0, 0.06);
+  border-radius: 99px;
+  outline: none;
+  accent-color: #b99563;
   cursor: pointer;
 }
 
-/* Skin Swatches Row */
-.skinSwatchesRow {
+.rangeInputWrapper {
   display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 4px;
+}
+
+.rangeTicks {
+  display: flex;
+  justify-content: space-between;
+  font-size: 10px;
+  font-weight: 600;
+  color: #8c827a;
+  padding: 0 2px;
+}
+
+.skinSwatchesRow {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
   gap: 10px;
-  flex-wrap: wrap;
 }
 
 .skinSwatchItem {
   display: flex;
+  flex-direction: column;
   align-items: center;
-  gap: 8px;
-  padding: 6px 12px;
+  justify-content: center;
+  gap: 10px;
+  padding: 14px 10px;
   border-radius: 16px;
   background: #ffffff;
-  border: 1px solid rgba(0, 0, 0, 0.08);
+  border: 1px solid rgba(0, 0, 0, 0.05);
   cursor: pointer;
-  transition: var(--transition, 0.35s ease);
+  transition: all 0.3s ease;
+  text-align: center;
+}
+
+.skinSwatchItem:hover {
+  transform: translateY(-2px);
+  border-color: rgba(185, 149, 99, 0.4);
 }
 
 .skinSwatchItem.active {
-  border-color: var(--gold, #b99563);
+  border-color: #b99563;
   background: #fcfaf7;
-  box-shadow: 0 4px 12px rgba(185, 149, 99, 0.15);
+  box-shadow: 0 4px 14px rgba(185, 149, 99, 0.12);
 }
 
 .swatchCircle {
-  width: 18px;
-  height: 18px;
+  width: 32px;
+  height: 32px;
   border-radius: 50%;
-  border: 1px solid rgba(0, 0, 0, 0.1);
+  border: 2px solid #ffffff;
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.1);
+  transition: all 0.25s ease;
 }
 
-.skinSwatchItem small {
-  font-size: 11px;
-  font-weight: 500;
-  color: var(--text, #171717);
+.skinSwatchItem.active .swatchCircle {
+  box-shadow: 0 0 0 2px #b99563;
+  transform: scale(1.05);
 }
 
-/* Input Fields (Account Settings) */
-.inputFieldGroup {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-}
-
-.inputFieldGroup label {
-  font-size: 12px;
+.swatchLabel {
+  font-size: 10.5px;
   font-weight: 600;
-  color: var(--text, #171717);
-  display: flex;
-  align-items: center;
-  gap: 6px;
+  color: #171717;
+  line-height: 1.2;
 }
 
-.inputFieldGroup input {
-  height: 44px;
-  padding: 0 14px;
-  border-radius: 14px;
-  background: #ffffff;
-  border: 1px solid rgba(0, 0, 0, 0.1);
-  font-size: 13px;
-  color: var(--text, #171717);
-  outline: none;
-  transition: var(--transition, 0.35s ease);
-}
-
-.inputFieldGroup input:focus {
-  border-color: var(--gold, #b99563);
-  box-shadow: 0 0 0 3px rgba(185, 149, 99, 0.15);
-}
-
-/* Modal Footer Action Buttons */
 .modalFooter {
   display: flex;
   justify-content: flex-end;
@@ -640,7 +1066,7 @@
   border-radius: 999px;
 }
 
-/* Logout Modal Card */
+/* Logout Modal */
 .logoutModal {
   max-width: 440px;
   text-align: center;
@@ -673,7 +1099,7 @@
   font-size: 13px;
   color: var(--text-light, #6b6b6b);
   line-height: 1.55;
-  margin-bottom: 24px;
+  margin: 0 0 24px;
 }
 
 .logoutActions {
@@ -695,7 +1121,7 @@
   color: #ffffff;
   border: none;
   cursor: pointer;
-  transition: var(--transition, 0.35s ease);
+  transition: all 0.3s ease;
 }
 
 .dangerConfirmBtn:hover {
@@ -704,536 +1130,97 @@
 }
 
 /* --------------------------------------------------------------------------
-   7. RESPONSIVE BREAKPOINTS
+   5. RESPONSIVE MEDIA QUERIES
    -------------------------------------------------------------------------- */
 
-/* ==========================
-   LARGE LAPTOP
-========================== */
-@media (max-width: 1200px) {
-  .profilePage {
-    width: min(100% - 48px, 1440px);
-    padding: 125px 0 55px;
-  }
-
-  .profileLayout {
-    grid-template-columns: 340px minmax(0, 1fr);
-    gap: 24px;
-    max-width: 1000px;
-  }
-
-  .profilePage .glassCard {
-    padding: 30px 26px !important;
-  }
-}
-
-
-/* ==========================
-   TABLET
-========================== */
-@media (max-width: 900px) {
-  .profilePage {
-    width: min(100% - 36px, 1440px);
-    padding: 115px 0 50px;
-  }
-
-  .profileLayout {
+@media (max-width: 1024px) {
+  .profileGrid {
     grid-template-columns: 1fr;
-    gap: 22px;
-    max-width: 760px;
+    gap: 24px;
   }
 
-  .profileCard {
-    max-width: 100%;
+  .profileHeroCard {
+    padding: 30px 24px !important;
   }
 
-  .profileStats {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-
-  .preferencesCard {
-    gap: 18px !important;
-  }
-
-  .optionsGrid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .chipGroup {
-    flex-wrap: wrap;
-  }
-
-  .linkButtons {
-    flex-wrap: wrap;
-  }
-
-  .modalContainer {
-    max-width: min(620px, calc(100vw - 40px));
+  .looksThumbnailGrid {
+    grid-template-columns: repeat(2, 1fr);
   }
 }
 
-
-/* ==========================
-   SMALL TABLET
-========================== */
 @media (max-width: 768px) {
   .profilePage {
-    width: min(100% - 28px, 1440px);
-    padding: 105px 0 44px;
+    padding: 90px 0 40px;
   }
 
-  .profilePage .glassCard {
-    padding: 24px 22px !important;
-    border-radius: 22px !important;
+  .profileHeroCard {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 20px;
   }
 
-  .profileAvatar {
-    width: 88px;
-    height: 88px;
-    font-size: 34px;
+  .heroProfileStats {
+    width: 100%;
+    justify-content: space-between;
   }
 
-  .badgeIcon {
-    width: 26px;
-    height: 26px;
-    font-size: 13px;
-  }
-
-  .profileCard h2 {
-    font-size: 23px;
-  }
-
-  .prefCardHeader {
-    gap: 12px;
-    flex-wrap: wrap;
-  }
-
-  .prefCardHeader h3 {
-    font-size: 17px;
-  }
-
-  .colorPalette {
-    flex-wrap: wrap;
-  }
-
-  .toastNotification {
-    top: 92px;
-    max-width: calc(100% - 32px);
-    text-align: center;
-    justify-content: center;
-  }
-
-  .modalOverlay {
-    padding: 16px;
-    align-items: center;
-  }
-
-  .modalContainer {
-    max-width: 100%;
-    max-height: calc(100dvh - 32px);
-    padding: 24px;
-    border-radius: 22px;
-  }
-
-  .modalHeader {
-    gap: 12px;
-  }
-
-  .optionsGrid {
-    grid-template-columns: 1fr;
-  }
-
-  .modalFooter {
-    flex-wrap: wrap;
-  }
-}
-
-
-/* ==========================
-   MOBILE
-========================== */
-@media (max-width: 640px) {
-  .profilePage {
-    width: min(100% - 20px, 1440px);
-    padding: 96px 0 38px;
-  }
-
-  .profileLayout {
-    gap: 16px;
-  }
-
-  .profilePage .glassCard {
-    padding: 20px 18px !important;
-    border-radius: 20px !important;
-  }
-
-  .profilePage .glassCard:hover {
-    transform: none !important;
-  }
-
-  .profileAvatar {
-    width: 82px;
-    height: 82px;
-    font-size: 31px;
-  }
-
-  .profileCard {
-    gap: 14px !important;
-  }
-
-  .profileCard h2 {
-    font-size: 21px;
-  }
-
-  .membershipTag {
-    font-size: 11px;
-    padding: 5px 12px;
-    text-align: center;
-    flex-wrap: wrap;
-    justify-content: center;
-  }
-
-  .profileStats {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 6px;
-    padding: 14px 8px;
-    border-radius: 16px;
-  }
-
-  .statBox {
+  .statCard {
+    flex: 1;
     min-width: 0;
   }
 
-  .statBox strong {
-    font-size: 17px;
+  .formFieldRow.dualFields {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 580px) {
+  .looksThumbnailGrid {
+    grid-template-columns: 1fr;
   }
 
-  .statBox small {
-    font-size: 10px;
-    line-height: 1.25;
-    display: block;
-  }
-
-  .actionBtn {
-    min-height: 44px;
-    height: auto;
-    padding: 10px 14px;
-  }
-
-  .prefCardHeader {
-    align-items: flex-start;
-  }
-
-  .prefCardHeader h3 {
-    font-size: 16px;
-    line-height: 1.35;
-  }
-
-  .editHeaderBtn {
-    min-height: 36px;
-    padding: 7px 12px;
-    flex-shrink: 0;
-  }
-
-  .prefBadgeRow {
-    gap: 7px;
-  }
-
-  .prefPill,
-  .skinToneBadge,
-  .stylePrefBadge {
-    max-width: 100%;
-    white-space: normal;
-    overflow-wrap: anywhere;
-  }
-
-  .skinToneBadge,
-  .stylePrefBadge {
+  .heroProfileStats {
+    flex-direction: column;
+    align-items: stretch;
     width: 100%;
   }
 
-  .linkButtons {
+  .statCard {
+    flex-direction: row;
+    justify-content: space-between;
+    padding: 10px 16px;
+    min-height: 44px;
+  }
+
+  .statIconWrapper {
+    margin-bottom: 0;
+  }
+
+  .formActions {
     flex-direction: column;
     align-items: stretch;
   }
 
-  .linkButtons .primaryBtn,
-  .linkButtons .secondaryBtn {
+  .saveSettingsBtn,
+  .logoutBtn {
     width: 100%;
-    min-height: 44px;
-    height: auto;
-    padding: 10px 16px;
-  }
-
-  .toastNotification {
-    top: 82px;
-    width: calc(100% - 24px);
-    max-width: 420px;
-    padding: 10px 16px;
-    font-size: 12px;
-    border-radius: 18px;
-  }
-
-  .modalOverlay {
-    padding: 10px;
-    align-items: flex-end;
-  }
-
-  .modalContainer {
-    width: 100%;
-    max-height: calc(100dvh - 20px);
-    padding: 20px 16px;
-    border-radius: 22px 22px 12px 12px;
-  }
-
-  .modalContainer.smallModal,
-  .logoutModal {
-    max-width: 100%;
-  }
-
-  .modalHeader {
-    margin-bottom: 16px;
-    padding-bottom: 14px;
-  }
-
-  .modalHeader h3 {
-    font-size: 16px;
-  }
-
-  .modalHeader p {
-    font-size: 11px;
-    line-height: 1.45;
-  }
-
-  .closeModalBtn {
-    width: 34px;
-    height: 34px;
-    flex-shrink: 0;
-  }
-
-  .modalBody {
-    gap: 16px;
+    justify-content: center;
   }
 
   .chipGroup {
-    gap: 8px;
+    flex-wrap: wrap;
   }
 
   .modalChip {
-    flex: 1 1 auto;
-    min-height: 38px;
-    padding: 8px 12px;
+    flex: 1;
     text-align: center;
   }
 
-  .optionCard {
-    padding: 12px;
-  }
-
-  .skinSwatchesRow {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 8px;
-  }
-
-  .skinSwatchItem {
-    width: 100%;
-    min-width: 0;
-  }
-
-  .inputFieldGroup input {
-    width: 100%;
-    min-width: 0;
-  }
-
-  .modalFooter {
-    flex-direction: column-reverse;
-    align-items: stretch;
-  }
-
-  .modalFooter .primaryBtn,
-  .modalFooter .secondaryBtn {
-    width: 100%;
-    min-height: 44px;
-    height: auto;
-  }
-
-  .logoutModal {
-    padding-top: 24px;
-    padding-bottom: 24px;
-  }
-
-  .logoutActions {
-    flex-direction: column-reverse;
-  }
-
-  .logoutActions button {
-    width: 100%;
-    min-height: 44px;
-    height: auto;
-  }
-}
-
-
-/* ==========================
-   SMALL MOBILE
-========================== */
-@media (max-width: 480px) {
-  .profilePage {
-    width: min(100% - 16px, 1440px);
-    padding: 88px 0 32px;
-  }
-
-  .profilePage .glassCard {
-    padding: 18px 14px !important;
-    border-radius: 18px !important;
-  }
-
-  .profileAvatar {
-    width: 76px;
-    height: 76px;
-    font-size: 28px;
-  }
-
-  .badgeIcon {
-    width: 24px;
-    height: 24px;
-    font-size: 12px;
-  }
-
-  .profileCard h2 {
-    font-size: 20px;
-  }
-
-  .profileStats {
+  .optionsGrid {
     grid-template-columns: 1fr;
-    gap: 8px;
-    padding: 12px;
-  }
-
-  .statBox {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-    text-align: left;
-    padding-bottom: 8px;
-    border-bottom: 1px solid rgba(0, 0, 0, 0.05);
-  }
-
-  .statBox:last-child {
-    border-bottom: none;
-    padding-bottom: 0;
-  }
-
-  .statBox strong {
-    font-size: 16px;
-  }
-
-  .prefCardHeader {
-    flex-direction: column;
-  }
-
-  .editHeaderBtn {
-    width: 100%;
-    justify-content: center;
-  }
-
-  .prefPill {
-    width: 100%;
-    text-align: center;
   }
 
   .skinSwatchesRow {
     grid-template-columns: 1fr;
-  }
-
-  .modalContainer {
-    padding: 18px 14px;
-  }
-
-  .modalHeader h3 {
-    font-size: 15px;
-  }
-
-  .logoutIconCircle {
-    width: 54px;
-    height: 54px;
-    font-size: 21px;
-  }
-
-  .logoutModal h3 {
-    font-size: 18px;
-  }
-
-  .logoutModal p {
-    font-size: 12px;
-  }
-}
-
-
-/* ==========================
-   VERY SMALL MOBILE
-========================== */
-@media (max-width: 360px) {
-  .profilePage {
-    width: min(100% - 12px, 1440px);
-  }
-
-  .profilePage .glassCard {
-    padding-left: 12px !important;
-    padding-right: 12px !important;
-  }
-
-  .profileAvatar {
-    width: 70px;
-    height: 70px;
-    font-size: 25px;
-  }
-
-  .membershipTag {
-    font-size: 10px;
-  }
-
-  .modalOverlay {
-    padding: 6px;
-  }
-
-  .modalContainer {
-    max-height: calc(100dvh - 12px);
-    padding: 16px 12px;
-  }
-}
-
-
-/* ==========================
-   TOUCH DEVICES
-========================== */
-@media (hover: none) {
-  .profilePage .glassCard:hover,
-  .actionBtn.secondary:hover,
-  .actionBtn.danger:hover,
-  .editHeaderBtn:hover,
-  .closeModalBtn:hover,
-  .dangerConfirmBtn:hover {
-    transform: none !important;
-  }
-}
-
-
-/* ==========================
-   REDUCED MOTION
-========================== */
-@media (prefers-reduced-motion: reduce) {
-  .profilePage .glassCard,
-  .actionBtn,
-  .editHeaderBtn,
-  .closeModalBtn,
-  .modalChip,
-  .optionCard,
-  .skinSwatchItem,
-  .inputFieldGroup input,
-  .dangerConfirmBtn {
-    transition: none !important;
   }
 }

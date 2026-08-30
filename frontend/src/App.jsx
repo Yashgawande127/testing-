@@ -1,18 +1,20 @@
-import React from "react";
+import React, { useState } from "react";
 import { useLocation } from "react-router-dom";
-import Navbar from "./components/Navbar";
+import Sidebar from "./components/Sidebar/Sidebar";
 import AppRoutes from "./routes/Route";
 import "./App.css";
-import CollectionsPage from "./pages/Collections/CollectionsPage";
 
 export default function App() {
+  const [isCollapsed, setIsCollapsed] = useState(false);
   const location = useLocation();
-  const isAuthPage = ["/login", "/signup", "/forgot-password", "/forget-password"].includes(location.pathname);
+
+  // Hide Sidebar on Home page ("/") and Auth pages
+  const isNoSidebarPage = ["/", "/login", "/signup", "/forgot-password", "/forget-password"].includes(location.pathname);
 
   return (
     <div className="appWrapper">
-      {!isAuthPage && <Navbar />}
-      <div className={isAuthPage ? "appContentAuth" : "appContent"}>
+      {!isNoSidebarPage && <Sidebar isCollapsed={isCollapsed} setIsCollapsed={setIsCollapsed} />}
+      <div className={isNoSidebarPage ? "appContentAuth" : `appContent ${isCollapsed ? "sidebarCollapsed" : ""}`}>
         <AppRoutes />
       </div>
     </div>

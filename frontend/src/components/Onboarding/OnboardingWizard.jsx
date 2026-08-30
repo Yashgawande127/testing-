@@ -96,7 +96,7 @@ export default function OnboardingWizard({ userEmail = "", onComplete }) {
     }
   };
 
-  const handleNext = () => {
+  const handleNext = async () => {
     if (currentStep < 4) {
       setCurrentStep(currentStep + 1);
     } else {
@@ -106,6 +106,34 @@ export default function OnboardingWizard({ userEmail = "", onComplete }) {
       // Save profile data to localStorage for Dashboard personalization
       localStorage.setItem("userStyleProfile", JSON.stringify(profileData));
       localStorage.setItem("isAuthenticated", "true");
+
+      // Sync with backend API
+      try {
+        const token = localStorage.getItem("token");
+        if (token) {
+          const { bodyImage, ...apiPayload } = profileData;
+          const response = await fetch("http://localhost:5000/api/profile", {
+            method: "PUT",
+            headers: {
+              "Content-Type": "application/json",
+              "Authorization": `Bearer ${token}`
+            },
+            body: JSON.stringify(apiPayload)
+          });
+
+          if (!response.ok) {
+            console.error("Failed to sync onboarding style profile to backend database.");
+          } else {
+            const data = await response.json();
+            // Update local storage with the response user data if needed
+            if (data.user && data.user.styleProfile) {
+              localStorage.setItem("userStyleProfile", JSON.stringify(data.user.styleProfile));
+            }
+          }
+        }
+      } catch (error) {
+        console.error("Error syncing profile with backend:", error);
+      }
 
       setTimeout(() => {
         if (onComplete) onComplete(profileData);

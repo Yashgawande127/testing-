@@ -39,7 +39,7 @@ export default function ForgetPassword() {
   // Account Settings Modal State
   const [isAccountModalOpen, setIsAccountModalOpen] = useState(false);
   const [accountForm, setAccountForm] = useState({
-    username: "Sakshi",
+    username: "",
     email: "",
     phone: "",
     newPassword: "",
@@ -144,7 +144,7 @@ export default function ForgetPassword() {
   };
 
   // Save Account Settings & Reset Password
-  const handleSaveAccountSettings = (e) => {
+  const handleSaveAccountSettings = async (e) => {
     if (e && e.preventDefault) e.preventDefault();
     if (accountForm.newPassword && accountForm.newPassword.length < 6) {
       triggerToast("Password must be at least 6 characters.", "error");
@@ -155,9 +155,41 @@ export default function ForgetPassword() {
       return;
     }
 
-    localStorage.setItem("isAuthenticated", "true");
-    setIsAccountModalOpen(false);
-    navigate("/dashboard");
+    try {
+      const emailOrPhone = method === "phone" ? phoneNumber.trim() : emailAddress.trim();
+      const response = await fetch("http://localhost:5000/api/auth/reset-password", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          emailOrPhone,
+          newPassword: accountForm.newPassword,
+        }),
+      });
+
+      const data = await response.json();
+
+      if (!response.ok) {
+        throw new Error(data.message || "Failed to reset password");
+      }
+
+      localStorage.setItem("token", data.token);
+      localStorage.setItem("isAuthenticated", "true");
+      localStorage.setItem("userEmail", data.user.email);
+      localStorage.setItem("userName", data.user.name);
+      if (data.user.styleProfile) {
+        localStorage.setItem("userStyleProfile", JSON.stringify(data.user.styleProfile));
+      }
+
+      triggerToast("Password updated successfully!");
+      setTimeout(() => {
+        setIsAccountModalOpen(false);
+        navigate("/dashboard");
+      }, 1000);
+    } catch (error) {
+      triggerToast(error.message, "error");
+    }
   };
 
   return (
@@ -165,17 +197,10 @@ export default function ForgetPassword() {
       {/* Soft Background Accent Lighting */}
       <div className="bgGlowBlob glowTopLeft"></div>
       <div className="bgGlowBlob glowBottomRight"></div>
-
-      {/* Top Back / Exit Button */}
-      <button
-        className="authCloseBtn"
-        onClick={() => navigate("/login")}
-        title="Back to Sign In"
-      >
-        <FiX />
-      </button>
-
-      {/* Toast Notification */}
+      {/* Top Left Back to Home Button */}
+      <button className="authBackBtn" onClick={() => navigate("/")} title="Back to Home">
+        <FiArrowLeft />
+      </button>      {/* Toast Notification */}
       <AnimatePresence>
         {notification && (
           <motion.div

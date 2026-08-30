@@ -1,12 +1,12 @@
 @import "../Home/Common.css";
 
 /* --------------------------------------------------------------------------
-   1. MAIN PAGE CONTAINER & NAVBAR CLEARANCE
+   1. MAIN PAGE CONTAINER & CLEARANCE
    -------------------------------------------------------------------------- */
 .wishlistPage {
   width: min(1440px, 94%);
   margin: 0 auto;
-  padding: 105px 0 60px;
+  padding: 40px 0 60px;
   position: relative;
   z-index: 1;
   box-sizing: border-box;

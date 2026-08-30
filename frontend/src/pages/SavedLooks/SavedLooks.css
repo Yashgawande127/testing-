@@ -7,7 +7,7 @@ PAGE
 .savedLooksPage{
     width:min(1500px,95%);
     margin:auto;
-    padding:120px 20px 60px;
+    padding:40px 20px 60px;
     min-height:100vh;
     position:relative;
 }
@@ -441,7 +441,7 @@ RESPONSIVE
 @media(max-width:640px){
 
 .savedLooksPage{
-    padding:100px 16px 40px;
+    padding:40px 16px 40px;
 }
 /* =========================================================
 RESPONSIVE
@@ -455,7 +455,7 @@ LARGE LAPTOP
 
     .savedLooksPage{
         width:min(100% - 40px,1500px);
-        padding:110px 10px 55px;
+        padding:40px 10px 55px;
     }
 
     .savedGallery{
@@ -494,7 +494,7 @@ TABLET / SMALL LAPTOP
 
     .savedLooksPage{
         width:min(100% - 32px,1500px);
-        padding:105px 8px 50px;
+        padding:40px 8px 50px;
     }
 
     .savedHeader{

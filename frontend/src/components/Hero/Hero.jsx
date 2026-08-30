@@ -7,6 +7,7 @@ import {
   FiUser,
   FiTag,
   FiCpu,
+  FiArrowRight,
 } from "react-icons/fi";
 
 import "./Hero.css";
@@ -41,19 +42,17 @@ export default function Hero() {
           <button
             type="button"
             className="primaryBtn"
-            onClick={() => navigate("/try-on")}
+            onClick={() => {
+              const element = document.querySelector(".playgroundSection");
+              if (element) {
+                element.scrollIntoView({ behavior: "smooth" });
+              } else {
+                navigate("/collections");
+              }
+            }}
           >
-            Virtual Try On
-            <FiStar style={{ marginLeft: 8 }} />
-          </button>
-
-          <button
-            type="button"
-            className="secondaryBtn"
-            onClick={() => navigate("/quiz")}
-          >
-            Get Your Style
-            <FiSliders style={{ marginLeft: 8 }} />
+            Explore Collections
+            <FiArrowRight style={{ marginLeft: 8 }} />
           </button>
         </div>
       </motion.div>
@@ -134,45 +133,6 @@ export default function Hero() {
                   strokeLinejoin="round"
                 />
               </svg>
-            </div>
-          </motion.div>
-
-          {/* STYLE PROFILE CARD */}
-          <motion.div
-            className="heroGlassCard dashboard-card profileCard styleProfile floatingSlow"
-            initial={{ opacity: 0, x: -40 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ delay: 0.6, duration: 0.8 }}
-            onClick={() => navigate("/profile")}
-            role="button"
-            tabIndex={0}
-            onKeyDown={(event) => {
-              if (event.key === "Enter" || event.key === " ") {
-                navigate("/profile");
-              }
-            }}
-          >
-            <h4>Style Profile</h4>
-
-            <p>Minimal • Modern • Elegant</p>
-
-            <div className="colorPalette">
-              <div
-                className="color"
-                style={{ backgroundColor: "#f0eae1" }}
-              />
-              <div
-                className="color"
-                style={{ backgroundColor: "#d6c3ae" }}
-              />
-              <div
-                className="color"
-                style={{ backgroundColor: "#383431" }}
-              />
-              <div
-                className="color"
-                style={{ backgroundColor: "#7e746b" }}
-              />
             </div>
           </motion.div>
         </div>

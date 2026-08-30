@@ -70,20 +70,22 @@ body {
 
 
 /* ==========================
-   MAIN APP CONTENT
+   MAIN APP CONTENT (WITH SIDEBAR OFFSET)
 ========================== */
 
 .appContent {
-  width: 100%;
-  max-width: 100%;
-
+  width: calc(100% - 260px);
+  margin-left: 260px;
   min-width: 0;
-
   position: relative;
-
   z-index: 1;
-
   overflow-x: hidden;
+  transition: margin-left 0.3s cubic-bezier(0.16, 1, 0.3, 1), width 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.appContent.sidebarCollapsed {
+  width: calc(100% - 80px);
+  margin-left: 80px;
 }
 
 
@@ -130,8 +132,8 @@ body {
    FLEX / GRID SAFETY
 ========================== */
 
-.appContent > *,
-.appContentAuth > * {
+.appContent>*,
+.appContentAuth>* {
   min-width: 0;
   max-width: 100%;
 }
@@ -185,14 +187,24 @@ body {
 @media (max-width: 768px) {
   .appWrapper {
     min-height: 100dvh;
-
     overflow-x: hidden;
   }
 
-  .appContent,
+  .appContent {
+    width: 100% !important;
+    margin-left: 0 !important;
+    padding-top: 56px;
+    min-width: 0;
+    overflow-x: hidden;
+  }
+
+  .appContent.sidebarCollapsed {
+    width: 100% !important;
+    margin-left: 0 !important;
+  }
+
   .appContentAuth {
     min-width: 0;
-
     overflow-x: hidden;
   }
 }
@@ -219,6 +231,7 @@ body {
 ========================== */
 
 @media (prefers-reduced-motion: reduce) {
+
   *,
   *::before,
   *::after {

@@ -11,7 +11,7 @@
    Tight padding (10px 7% 40px) reduces excessive whitespace below Hero section.
    -------------------------------------------------------------------------- */
 .featureSection {
-   padding: 10px 7% 40px;
+   padding: 6px 7% 8px;
    background: transparent;
    position: relative;
    z-index: 2;
@@ -28,12 +28,12 @@
    display: flex;
    justify-content: space-between;
    align-items: center;
-   margin-bottom: 24px;
+   margin-bottom: 18px;
 }
 
 /* Section Title: "Style made just for you +" */
 .sectionHeader h2 {
-   font-size: clamp(22px, 2.2vw, 28px);
+   font-size: clamp(18px, 1.8vw, 22px);
    font-weight: 600;
    color: #1a1917;
    display: flex;
@@ -52,13 +52,13 @@
    display: flex;
    align-items: center;
    gap: 6px;
-   padding: 8px 18px;
+   padding: 6px 14px;
    border: 1px solid rgba(0, 0, 0, 0.1);
    border-radius: 30px;
    background: rgba(255, 255, 255, 0.6);
    backdrop-filter: blur(12px);
    color: #333;
-   font-size: 13px;
+   font-size: 12px;
    font-weight: 500;
    cursor: pointer;
    transition: transform 0.3s ease, background 0.3s ease, box-shadow 0.3s ease;
@@ -79,31 +79,50 @@
 .featureGrid {
    display: grid;
    grid-template-columns: repeat(4, 1fr);
-   gap: 20px;
+   gap: 16px;
    width: 100%;
 }
 
 /* Dark Feature Card Outer Container */
 .featureCard {
-   background: #181715;
-   border: 1px solid rgba(255, 255, 255, 0.08);
-   border-radius: 22px;
-   padding: 24px;
+   background: radial-gradient(circle at top left, #201e1b, #151413);
+   border: 1px solid rgba(255, 255, 255, 0.06);
+   border-radius: 20px;
+   padding: 14px 14px 12px;
    display: flex;
    justify-content: space-between;
    align-items: flex-start;
-   min-height: 230px;
+   min-height: 158px;
    position: relative;
    overflow: hidden;
-   box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
-   transition: transform 0.35s ease, box-shadow 0.35s ease, border-color 0.35s ease;
+   box-shadow: 0 15px 35px rgba(0, 0, 0, 0.25);
+   transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.4s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.4s cubic-bezier(0.16, 1, 0.3, 1);
    box-sizing: border-box;
 }
 
-/* Hover effect on Feature Card */
+/* Glassmorphic glow backdrop behind illustrations */
+.featureCard::after {
+   content: "";
+   position: absolute;
+   width: 120px;
+   height: 120px;
+   background: radial-gradient(circle, rgba(197, 164, 109, 0.07) 0%, transparent 70%);
+   right: -20px;
+   bottom: -20px;
+   filter: blur(12px);
+   pointer-events: none;
+   transition: background 0.4s ease;
+   z-index: 0;
+}
+
+/* Hover effects on Feature Card */
 .featureCard:hover {
-   box-shadow: 0 20px 45px rgba(0, 0, 0, 0.25);
-   border-color: rgba(197, 164, 109, 0.3);
+   border-color: rgba(212, 175, 55, 0.45);
+   box-shadow: 0 20px 40px rgba(0, 0, 0, 0.35), 0 10px 25px rgba(212, 175, 55, 0.06);
+}
+
+.featureCard:hover::after {
+   background: radial-gradient(circle, rgba(197, 164, 109, 0.16) 0%, transparent 75%);
 }
 
 /* Left Text Column inside Card: Holds icon, title, description, and arrow button */
@@ -113,56 +132,62 @@
    height: 100%;
    justify-content: space-between;
    z-index: 2;
-   width: 55%;
+   width: 58%;
 }
 
 /* Top Feature Icon (Star, User, Tag, Heart) */
 .cardIcon {
-   font-size: 20px;
+   font-size: 16px;
    color: #dfc59a;
-   margin-bottom: 14px;
+   margin-bottom: 8px;
+   transition: transform 0.3s ease;
+}
+
+.featureCard:hover .cardIcon {
+   transform: scale(1.1);
 }
 
 /* Feature Title Text (e.g. "AI Stylist", "Virtual Try On") */
 .cardTextSide h3 {
-   font-size: 18px;
+   font-size: 15px;
    font-weight: 600;
    color: #ffffff;
-   margin-bottom: 6px;
+   margin-bottom: 4px;
    line-height: 1.2;
 }
 
 /* Feature Description Paragraph */
 .cardTextSide p {
-   font-size: 12px;
+   font-size: 11px;
    color: #9e9c98;
-   line-height: 1.45;
-   margin-bottom: 20px;
+   line-height: 1.4;
+   margin-bottom: 12px;
 }
 
 /* Circle Chevron Button inside Card */
 .cardArrowBtn {
-   width: 34px;
-   height: 34px;
+   width: 28px;
+   height: 28px;
    border-radius: 50%;
-   background: rgba(255, 255, 255, 0.1);
-   border: 1px solid rgba(255, 255, 255, 0.15);
+   background: rgba(255, 255, 255, 0.08);
+   border: 1px solid rgba(255, 255, 255, 0.12);
    color: #ffffff;
    display: flex;
    justify-content: center;
    align-items: center;
-   font-size: 16px;
+   font-size: 13px;
    cursor: pointer;
-   transition: all 0.3s ease;
+   transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-.cardArrowBtn:hover {
-   background: #c5a46d;
-   border-color: #c5a46d;
+.featureCard:hover .cardArrowBtn {
+   background: #dfc59a;
+   border-color: #dfc59a;
    color: #181715;
+   transform: translateX(4px);
 }
 
-/* Right 3D Model Showcase Container inside Card */
+/* Right Showcase Container inside Card */
 .cardThreeSide {
    width: 48%;
    height: 180px;
@@ -171,6 +196,53 @@
    bottom: 0px;
    z-index: 1;
    pointer-events: none;
+   transition: transform 0.4s ease;
+}
+
+/* INTERACTIVE PARENT-HOVER ANIMATIONS FOR 2D ILLUSTRATIONS */
+
+/* 1. AI Stylist: Spins gold rings faster on card hover */
+.featureCard:hover .outerRing {
+   animation-duration: 3s !important;
+}
+.featureCard:hover .innerRing {
+   animation-duration: 2s !important;
+}
+
+/* 2. Virtual Try On: Phone floats higher, dress glows brighter */
+.featureCard:hover .phoneFrame {
+   transform: translateY(-4px) scale(1.02);
+   border-color: rgba(223, 197, 154, 0.5);
+   box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5), inset 0 0 12px rgba(223, 197, 154, 0.1);
+}
+.featureCard:hover .dressWireframe {
+   stroke: #ffffff;
+   animation-duration: 3.5s !important;
+   filter: drop-shadow(0 0 4px #dfc59a);
+}
+
+/* 3. My Wardrobe: Cabinet frame scales up, LEDs shine brighter */
+.featureCard:hover .cabinetFrame {
+   transform: translateY(-4px) scale(1.02);
+   border-color: #2a2018;
+   box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+}
+.featureCard:hover .ledStrip {
+   box-shadow: 0 0 12px #fff3e0, 0 0 20px #ffd59e;
+   background: #ffffff;
+}
+
+/* 4. Curated Outfits: Arches hover together, rims shine */
+.featureCard:hover .archesContainer {
+   transform: translateY(-4px);
+}
+.featureCard:hover .outerArch {
+   border-color: #ffd59e;
+   background: rgba(212, 175, 55, 0.08);
+}
+.featureCard:hover .frontArchRing {
+   box-shadow: 0 0 10px #ffd59e;
+   border-width: 2px;
 }
 
 /* --------------------------------------------------------------------------
